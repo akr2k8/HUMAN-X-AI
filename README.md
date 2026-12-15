@@ -13,4 +13,4 @@ npm run dev
 `npm run build` type-checks and builds into `dist/`.
 
 ## Status
-Foundation and a placeholder homepage only. The intro film, authentication and ALLY are not built yet.
+Foundation, placeholder homepage and intro film player. The film is not in the repository yet: add it as `public/videos/intro.mp4`. Until then the intro shows Retry and Skip Introduction. Authentication and ALLY are not built yet.
