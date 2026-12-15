@@ -14,3 +14,94 @@ body {
     transition: none !important;
   }
 }
+
+/* ---------- HUMAN X AI cinematic world ---------- */
+.scene-fixed { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #05060a; }
+.scene-camera { position: absolute; inset: 0; transform-origin: 62% 55%; }
+.scene-entering { animation: camera-push 3.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes camera-push {
+  from { transform: scale(1.5); filter: brightness(1.9) blur(6px); }
+  to   { transform: scale(1);   filter: brightness(1) blur(0); }
+}
+.scene-flash {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 34% 64%, #ffe9b8, #d9b25f 35%, transparent 75%);
+  animation: flash-out 2.8s ease-out both;
+}
+@keyframes flash-out { from { opacity: .95; } to { opacity: 0; } }
+
+/* Image is 16:9. The stage always covers the screen, and every effect is
+   positioned in % of the stage, so effects stay on their spot. */
+.scene-stage {
+  --tx: -50%;
+  position: absolute; left: 50%; top: 50%;
+  width: max(100vw, 177.78vh); height: max(56.25vw, 100vh);
+  transform: translate(var(--tx), calc(-50% - var(--p, 0) * 6vh)) scale(calc(1.04 + var(--p, 0) * .14));
+  will-change: transform;
+}
+@media (max-aspect-ratio: 1/1) { .scene-stage { --tx: -64%; } }
+.scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene-stars { position: absolute; left: 0; top: 0; width: 100%; height: 45%; mix-blend-mode: screen; }
+.scene-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5,6,10,.72) 0%, rgba(5,6,10,.35) 38%, transparent 65%),
+    linear-gradient(0deg, rgba(5,6,10,.65) 0%, transparent 30%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(5,6,10,.6) 100%);
+}
+.fx { position: absolute; pointer-events: none; }
+
+.fx-cloud { filter: blur(14px); opacity: .28; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,190,140,.9), rgba(120,110,160,.4) 55%, transparent 72%); }
+.fx-cloud-a { left: -10%; top: 30%; width: 38%; height: 9%; animation: drift 70s linear infinite alternate; }
+.fx-cloud-b { left: 20%; top: 20%; width: 30%; height: 7%; animation: drift 95s linear infinite alternate-reverse; }
+@keyframes drift { from { transform: translateX(-8%); } to { transform: translateX(26%); } }
+
+.fx-sun { left: 24%; top: 50%; width: 20%; height: 28%;
+  background: radial-gradient(circle, rgba(255,214,150,.55), transparent 62%);
+  mix-blend-mode: screen; animation: sun 7s ease-in-out infinite alternate; }
+@keyframes sun { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+
+.fx-mist { left: 0; top: 66%; width: 100%; height: 14%; filter: blur(12px); opacity: .22;
+  background: linear-gradient(90deg, transparent, rgba(220,225,255,.9) 25%, transparent 50%, rgba(255,220,180,.8) 75%, transparent);
+  background-size: 200% 100%; animation: mist 60s linear infinite; }
+@keyframes mist { from { background-position: 0 0; } to { background-position: -200% 0; } }
+
+.fx-water { left: 17%; top: 77%; width: 73%; height: 20%; opacity: .22; mix-blend-mode: soft-light;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.0) 0 5px, rgba(255,235,200,.9) 5px 6px, rgba(255,255,255,0) 6px 14px);
+  background-size: 100% 28px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 80%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 25%, #000 80%, transparent);
+  animation: water 9s linear infinite; }
+@keyframes water { from { background-position: 0 0; transform: translateX(0); } to { background-position: 0 28px; transform: translateX(1.2%); } }
+
+.fx-fall { opacity: .42; mix-blend-mode: screen;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(235,245,255,.95) 14px, rgba(255,255,255,0) 30px);
+  background-size: 100% 60px; animation: fall 1.6s linear infinite; }
+.fx-fall-a { left: 55.4%; top: 66%; width: 2.3%; height: 11%; }
+.fx-fall-b { left: 61%;   top: 65.5%; width: 4%; height: 11%; animation-duration: 1.9s; }
+.fx-fall-c { left: 71.8%; top: 63.5%; width: 5%; height: 9.5%; animation-duration: 1.7s; }
+@keyframes fall { from { background-position: 0 0; } to { background-position: 0 60px; } }
+
+.fx-drone { width: .5%; height: .5%; border-radius: 50%; background: #bff3ff; box-shadow: 0 0 8px 2px rgba(120,220,255,.8); }
+.fx-drone-a { left: 20%; top: 40%; animation: fly-a 40s linear infinite, blink 1.4s ease-in-out infinite; }
+.fx-drone-b { left: 46%; top: 50%; animation: fly-b 55s linear infinite, blink 1.9s ease-in-out infinite; }
+@keyframes fly-a { from { transform: translate(0,0); } to { transform: translate(1100%, -260%); } }
+@keyframes fly-b { from { transform: translate(0,0); } to { transform: translate(-900%, 120%); } }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* Page text fades in after the camera arrives */
+.rise { animation: rise 1.4s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-stage { transform: translate(var(--tx), -50%) scale(1.04); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .scene-shade {
+    background:
+      linear-gradient(0deg, rgba(5,6,10,.9) 0%, rgba(5,6,10,.6) 45%, rgba(5,6,10,.15) 75%, transparent 100%),
+      radial-gradient(ellipse at center, transparent 55%, rgba(5,6,10,.6) 100%);
+  }
+}

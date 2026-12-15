@@ -1,23 +1,23 @@
 import type { ReactNode } from 'react';
 
 const links = [
+  { href: '#top', label: 'Home' },
   { href: '#about', label: 'About' },
-  { href: '#vision', label: 'Vision' },
   { href: '#ally', label: 'ALLY' },
 ];
 
-export default function MainLayout({ children }: { children: ReactNode }) {
+export default function MainLayout({ children, entering }: { children: ReactNode; entering: boolean }) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-void/80 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-          <a href="#top" className="font-display text-sm tracking-[0.25em] text-gold">
-            AKR GENESIS
+    <div className="relative z-10 flex min-h-screen flex-col">
+      <header className={`fixed inset-x-0 top-0 z-20 ${entering ? 'opacity-0' : 'rise'}`} style={entering ? undefined : { animationDelay: '0s' }}>
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <a href="#top" className="font-display text-sm tracking-[0.3em] text-white">
+            AKR <span className="text-white/60">GENESIS</span>
           </a>
-          <ul className="flex gap-5 text-xs tracking-widest text-white/70">
+          <ul className="flex gap-6 text-[11px] tracking-[0.25em] text-white/75">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="py-2 hover:text-cyan focus-visible:text-cyan">
+                <a href={l.href} className="py-2 hover:text-gold focus-visible:text-gold">
                   {l.label.toUpperCase()}
                 </a>
               </li>
@@ -26,7 +26,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main className="flex-1">{children}</main>
-      <footer className="border-t border-white/10 py-6 text-center text-xs text-white/50">
+      <footer className="border-t border-white/10 bg-void/70 py-6 text-center text-xs text-white/50 backdrop-blur-sm">
         AKR Genesis © All Rights Reserved.
       </footer>
     </div>
