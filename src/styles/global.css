@@ -75,13 +75,18 @@ body {
   animation: water 9s linear infinite; }
 @keyframes water { from { background-position: 0 0; transform: translateX(0); } to { background-position: 0 28px; transform: translateX(1.2%); } }
 
-.fx-fall { opacity: .42; mix-blend-mode: screen;
-  background: repeating-linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(235,245,255,.95) 14px, rgba(255,255,255,0) 30px);
-  background-size: 100% 60px; animation: fall 1.6s linear infinite; }
+.fx-fall { opacity: .3; mix-blend-mode: screen;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 2px, rgba(255,255,255,.55) 2px 3px, rgba(255,255,255,0) 3px 7px),
+    repeating-linear-gradient(180deg, rgba(255,255,255,0) 0, rgba(235,245,255,.9) 16px, rgba(255,255,255,0) 34px);
+  background-size: 100% 100%, 100% 68px; animation: fall 1.8s linear infinite;
+  /* soft edges so no rectangle is ever visible */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 25%, transparent 100%);
+          mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 25%, transparent 100%); }
 .fx-fall-a { left: 55.4%; top: 66%; width: 2.3%; height: 11%; }
 .fx-fall-b { left: 61%;   top: 65.5%; width: 4%; height: 11%; animation-duration: 1.9s; }
 .fx-fall-c { left: 71.8%; top: 63.5%; width: 5%; height: 9.5%; animation-duration: 1.7s; }
-@keyframes fall { from { background-position: 0 0; } to { background-position: 0 60px; } }
+@keyframes fall { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 0 68px; } }
 
 .fx-drone { width: .5%; height: .5%; border-radius: 50%; background: #bff3ff; box-shadow: 0 0 8px 2px rgba(120,220,255,.8); }
 .fx-drone-a { left: 20%; top: 40%; animation: fly-a 40s linear infinite, blink 1.4s ease-in-out infinite; }
