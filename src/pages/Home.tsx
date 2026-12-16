@@ -1,6 +1,7 @@
 import Layer from '../sections/Layer';
 import NeuralCanvas from '../sections/NeuralCanvas';
-import { AllyOrb, ConvergeArcs } from '../sections/Art';
+import { ConvergeArcs } from '../sections/Art';
+import AllyPlayer from '../components/AllyPlayer';
 import { useReveal } from '../hooks/useLayers';
 import { useEffect } from 'react';
 
@@ -144,7 +145,7 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
               ALLY chat is being built. It will open here when it is ready. ALLY is our only active assistant.
             </p>
           </div>
-          <AllyOrb />
+          <AllyPlayer />
         </div>
       </Layer>
 
