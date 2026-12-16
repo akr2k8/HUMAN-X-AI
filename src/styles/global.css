@@ -110,3 +110,44 @@ body {
       radial-gradient(ellipse at center, transparent 55%, rgba(5,6,10,.6) 100%);
   }
 }
+
+/* ---------- Seven layers: the world changes mood as you scroll ---------- */
+.scene-tint, .scene-dim { position: absolute; inset: 0; pointer-events: none;
+  transition: background-color 1.6s ease, opacity 1.6s ease; }
+.scene-tint { background-color: transparent; mix-blend-mode: soft-light; opacity: 1; }
+.scene-dim  { background-color: #05060a; opacity: 0; }
+html[data-layer="2"] .scene-tint { background-color: rgba(217,178,95,.55); }
+html[data-layer="3"] .scene-tint { background-color: rgba(79,216,232,.5); }
+html[data-layer="4"] .scene-tint { background-color: rgba(30,70,170,.7); }
+html[data-layer="5"] .scene-tint { background-color: rgba(230,150,80,.5); }
+html[data-layer="6"] .scene-tint { background-color: rgba(130,80,200,.6); }
+html[data-layer="7"] .scene-tint { background-color: rgba(217,178,95,.4); }
+html[data-layer="2"] .scene-dim { opacity: .52; }
+html[data-layer="3"] .scene-dim { opacity: .58; }
+html[data-layer="4"] .scene-dim { opacity: .7; }
+html[data-layer="5"] .scene-dim { opacity: .6; }
+html[data-layer="6"] .scene-dim { opacity: .68; }
+html[data-layer="7"] .scene-dim { opacity: .74; }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.scroll-line { animation: scroll-line 2s ease-in-out infinite; transform-origin: top; }
+@keyframes scroll-line { 0% { transform: scaleY(0); opacity: 0; } 40% { opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Philosophy art, ALLY placeholder */
+.arc { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 3.2s ease-out .3s forwards; }
+.arc2 { animation-delay: .6s; } .arc3 { stroke-dasharray: 220; stroke-dashoffset: 220; animation-delay: 2.2s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.pulse-dot { animation: sun 2.4s ease-in-out infinite alternate; transform-origin: 200px 80px; }
+.orb-ring { animation: spin 22s linear infinite; border-style: dashed; }
+.orb-ring2 { animation-duration: 34s; animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.eye { animation: blink-eye 5s ease-in-out infinite; }
+@keyframes blink-eye { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .arc, .arc3 { stroke-dashoffset: 0; animation: none; }
+  .scroll-line, .pulse-dot, .orb-ring, .eye { animation: none; }
+}
