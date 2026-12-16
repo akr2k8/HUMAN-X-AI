@@ -1,22 +1,58 @@
-import type { ReactNode } from 'react';
+import Layer from '../sections/Layer';
+import NeuralCanvas from '../sections/NeuralCanvas';
+import { AllyOrb, ConvergeArcs } from '../sections/Art';
+import { useReveal } from '../hooks/useLayers';
+import { useEffect } from 'react';
 
-function Panel({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section id={id} className="mx-auto max-w-3xl scroll-mt-20 px-5 py-10">
-      <div className="rounded-2xl border border-white/10 bg-void/55 p-7 backdrop-blur-md sm:p-10">
-        <h2 className="font-display text-2xl tracking-wide text-gold sm:text-3xl">{title}</h2>
-        <div className="mt-5 space-y-4 font-light leading-relaxed text-white/85">{children}</div>
-      </div>
-    </section>
-  );
-}
+const h2 = 'reveal mt-5 font-display text-3xl leading-tight tracking-wide text-white sm:text-5xl';
+const body = 'reveal mt-5 max-w-xl font-light leading-relaxed text-white/80';
+
+const pillars = [
+  ['Communicate', 'Humans and AI understand each other clearly.'],
+  ['Learn', 'People and AI learn from one another.'],
+  ['Create', 'New ideas are built together.'],
+  ['Work', 'Each does what it does best, side by side.'],
+];
+
+const uses = [
+  ['Education and learning', 'Explaining hard ideas in a way each learner can follow.'],
+  ['Engineering and innovation', 'Helping builders test, debug and improve designs.'],
+  ['Healthcare support', 'Sharing general information, always alongside real professionals.'],
+  ['Business and productivity', 'Planning, drafting and organising everyday work.'],
+  ['Creativity and design', 'Exploring concepts and refining creative ideas.'],
+  ['Sports and performance', 'Understanding training, technique and routines.'],
+  ['Agriculture and nature', 'Learning about plants, farming and the environment.'],
+  ['Geography and exploration', 'Discovering places, cultures and the wider world.'],
+  ['Everyday household help', 'Small daily tasks made simpler.'],
+];
+
+const future = [
+  ['ARIES', 'Education and learning', 'To make learning clearer, more personal and more curious.', 'A patient study companion.', 'Understand a hard topic and learn at your own pace.'],
+  ['FORGE', 'Engineering and technical innovation', 'To support builders and problem-solvers.', 'A technical thinking partner.', 'Plan, debug and improve ideas into working designs.'],
+  ['NOVA', 'Creativity and design', 'To spark and shape creative work.', 'A creative collaborator.', 'Explore concepts and bring ideas to life.'],
+  ['VITAL', 'Health and wellness', 'To share general wellness information.', 'A supportive guide, never a replacement for a doctor.', 'Understand wellness basics and know when to seek professional help.'],
+  ['ATLAS', 'Business and productivity', 'To help people organise work and ideas.', 'A planning and productivity partner.', 'Plan projects and make steady progress.'],
+  ['APEX', 'Universe and exploration', 'To bring space and science closer.', 'An exploration guide.', 'Follow your curiosity about the cosmos.'],
+  ['BOLT', 'Sports and performance', 'To support fitness and sport.', 'A training companion.', 'Understand sport and build better routines.'],
+  ['SPROUT', 'Nature and agriculture', 'To help people understand and care for the living world.', 'A nature and growing guide.', 'Learn about plants, farming and the environment.'],
+  ['TERRALORE', 'Places and geography', 'To make places and cultures easier to discover.', 'A guide to the world.', 'Explore regions, history and travel ideas.'],
+];
 
 export default function Home({ onWatch, entering }: { onWatch: () => void; entering: boolean }) {
-  // Text waits for the camera to arrive, then rises in.
+  useReveal();
+  // Layer 1 text waits for the camera to arrive, then rises in.
   const show = entering ? 'opacity-0' : 'rise';
+  useEffect(() => {
+    document.documentElement.dataset.layer = '1';
+    return () => {
+      delete document.documentElement.dataset.layer;
+    };
+  }, []);
+
   return (
     <>
-      <section id="top" className="flex min-h-screen flex-col justify-center px-6 pb-16 pt-24 sm:px-14">
+      {/* 01 — THE UNIVERSE */}
+      <section id="top" data-layer={1} className="relative flex min-h-screen flex-col justify-center px-6 pb-24 pt-24 sm:px-14">
         <div className={`max-w-2xl ${show}`}>
           <p className="flex items-center gap-4 text-[11px] tracking-[0.4em] text-white/70">
             <span className="h-px w-10 bg-white/40" />
@@ -26,12 +62,10 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
             HUMAN <span className="text-gold">X</span> AI
           </h1>
           <div className="mt-4 h-px w-64 bg-gradient-to-r from-gold via-gold/60 to-transparent" />
-          <p className="mt-6 text-xs tracking-[0.35em] text-white/85 sm:text-sm">
-            INTELLIGENCE AMPLIFIED BY HUMANITY
-          </p>
+          <p className="mt-6 text-xs tracking-[0.35em] text-white/85 sm:text-sm">INTELLIGENCE AMPLIFIED BY HUMANITY</p>
           <p className="mt-5 max-w-md font-light leading-relaxed text-white/75">
-            A new era of coexistence — where humans, robots and AI advance together, build together,
-            and dream together.
+            A new era of coexistence — where humans, robots and AI advance together, build together, and dream
+            together.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <button
@@ -41,40 +75,176 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
               ▶ WATCH THE JOURNEY
             </button>
             <a
-              href="#about"
+              href="#philosophy"
               className="rounded-full border border-white/30 bg-void/30 px-7 py-3 text-xs tracking-[0.25em] text-white/90 backdrop-blur-sm hover:border-white/60"
             >
               EXPLORE OUR WORLD
             </a>
           </div>
         </div>
-        <p className={`absolute bottom-6 left-6 text-[10px] tracking-[0.35em] text-white/60 sm:left-14 ${show}`}>
-          RESEARCH &nbsp;|&nbsp; INNOVATE &nbsp;|&nbsp; CO-CREATE
-        </p>
+        <a href="#philosophy" aria-label="Scroll down" className={`absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] tracking-[0.35em] text-white/60 ${show}`}>
+          SCROLL
+          <span className="scroll-line h-8 w-px bg-gradient-to-b from-white/70 to-transparent" />
+        </a>
       </section>
 
-      <Panel id="about" title="What is HUMAN X AI?">
-        <p>
-          HUMAN X AI is the first project from AKR Genesis, a technology company building a future in
-          which people and artificial intelligence grow together instead of apart.
+      {/* 02 — OUR PHILOSOPHY */}
+      <Layer n={2} id="philosophy" title="OUR PHILOSOPHY">
+        <h2 className={h2}>
+          The future is not humans versus machines.
+          <span className="block text-gold">It is humans and AI advancing together.</span>
+        </h2>
+        <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:items-center">
+          <ul className="space-y-5">
+            {pillars.map(([t, d]) => (
+              <li key={t} className="reveal border-l border-gold/60 pl-5">
+                <p className="font-display text-lg tracking-widest text-white">{t.toUpperCase()}</p>
+                <p className="mt-1 font-light text-white/70">{d}</p>
+              </li>
+            ))}
+          </ul>
+          <ConvergeArcs />
+        </div>
+        <p className={body}>
+          We believe AI should be developed responsibly and meaningfully, with people guiding where it goes.
         </p>
-        <p>
-          AI is already part of everyday life. HUMAN X AI explores how it can stay useful, understandable
-          and human-centred.
-        </p>
-        <p className="text-sm text-white/50">Draft wording. The founder will replace it with the final text.</p>
-      </Panel>
+      </Layer>
 
-      <Panel id="ally" title="Meet ALLY">
-        <p>
-          ALLY is the official assistant of AKR Genesis: a genderless, robot-like companion made to help
-          you explore HUMAN X AI and ask questions.
+      {/* 03 — MEET ALLY */}
+      <Layer n={3} id="ally" title="MEET ALLY">
+        <div className="mt-2 grid gap-10 sm:grid-cols-2 sm:items-center">
+          <div>
+            <h2 className={h2}>
+              Meet <span className="text-cyan">ALLY</span>
+            </h2>
+            <p className={body}>
+              ALLY is the first AI assistant of HUMAN X AI and the official assistant of AKR Genesis: a genderless,
+              robot-like companion — professional, friendly and easy to talk to.
+            </p>
+            <ul className="reveal mt-5 space-y-2 font-light text-white/75">
+              <li>• Answers your questions and explains ideas simply</li>
+              <li>• Helps you learn and explore</li>
+              <li>• Guides you around AKR Genesis and HUMAN X AI</li>
+            </ul>
+            <p className="reveal mt-5 text-sm text-white/55">White armour, black mechanical details, cyan light.</p>
+            <button
+              disabled
+              aria-disabled="true"
+              className="reveal mt-7 cursor-not-allowed rounded-full border border-cyan/40 bg-cyan/5 px-7 py-3 text-xs tracking-[0.25em] text-cyan/80"
+            >
+              CHAT OPENS SOON
+            </button>
+            <p className="reveal mt-3 text-xs text-white/50">
+              ALLY chat is being built. It will open here when it is ready. ALLY is our only active assistant.
+            </p>
+          </div>
+          <AllyOrb />
+        </div>
+      </Layer>
+
+      {/* 04 — THE INTELLIGENCE */}
+      <Layer n={4} id="intelligence" title="THE INTELLIGENCE">
+        <h2 className={h2}>How ALLY thinks</h2>
+        <div className="mt-6 grid gap-10 sm:grid-cols-2 sm:items-center">
+          <div className="space-y-4 font-light leading-relaxed text-white/80">
+            <p className="reveal">
+              ALLY is powered by large language models: AI systems trained on huge amounts of text so they can
+              understand and write language.
+            </p>
+            <p className="reveal">
+              HUMAN X AI connects those models to our own guidance, knowledge and safeguards, so that ALLY speaks and
+              behaves the way we intend. People stay in charge of how it is built, tested and improved.
+            </p>
+            <p className="reveal text-sm text-white/55">
+              We use AI models from leading providers through secure connections. We have not trained our own model.
+            </p>
+            <ul className="reveal grid grid-cols-2 gap-x-4 gap-y-2 pt-2 text-sm tracking-wide text-gold">
+              <li>Language models</li>
+              <li>Secure APIs</li>
+              <li>Human-guided design</li>
+              <li>Continuous improvement</li>
+            </ul>
+          </div>
+          <div className="reveal flex justify-center">
+            <NeuralCanvas />
+          </div>
+        </div>
+      </Layer>
+
+      {/* 05 — HUMANITY IN ACTION */}
+      <Layer n={5} id="action" title="HUMANITY IN ACTION">
+        <h2 className={h2}>Where humans and AI can work together</h2>
+        <p className={body}>Practical ways coexistence can look in everyday life and across industries.</p>
+        <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
+          {uses.map(([t, d]) => (
+            <li key={t} className="reveal border-t border-white/15 py-4">
+              <p className="font-display tracking-widest text-gold">{t.toUpperCase()}</p>
+              <p className="mt-1 text-sm font-light text-white/70">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </Layer>
+
+      {/* 06 — THE FUTURE OF HUMAN X AI */}
+      <Layer n={6} id="future" title="THE FUTURE OF HUMAN X AI">
+        <h2 className={h2}>Our upcoming AI vision</h2>
+        <p className={body}>
+          Nine specialist AI concepts are planned for the future. They are under development and are not available
+          today. ALLY is the only active assistant.
         </p>
-        <p className="rounded-lg border border-cyan/30 bg-cyan/5 px-4 py-3 text-sm text-cyan">
-          ALLY is not live yet. Chat is being built and will open here.
+        <ul className="mt-10 grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+          {future.map(([name, field, purpose, role, help]) => (
+            <li key={name} className="reveal border-t border-white/15 py-5">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="font-display text-xl tracking-[0.2em] text-white">{name}</p>
+                <span className="text-[9px] tracking-[0.25em] text-gold/90">COMING IN THE FUTURE</span>
+              </div>
+              <p className="mt-1 text-xs tracking-widest text-cyan">{field.toUpperCase()}</p>
+              <p className="mt-3 text-sm font-light text-white/80">{purpose}</p>
+              <p className="mt-2 text-sm font-light text-white/60">Role: {role}</p>
+              <p className="mt-2 text-sm font-light text-white/60">May help you: {help}</p>
+              <p className="mt-3 text-[10px] tracking-[0.25em] text-white/35">CONCEPT ART COMING · UNDER DEVELOPMENT</p>
+            </li>
+          ))}
+        </ul>
+      </Layer>
+
+      {/* 07 — AKR GENESIS */}
+      <Layer n={7} id="genesis" title="AKR GENESIS">
+        <h2 className={`${h2} tracking-[0.15em]`}>
+          AKR <span className="text-gold">GENESIS</span>
+        </h2>
+        <p className="reveal mt-2 text-xs tracking-[0.4em] text-white/60">INNOVATION · INTELLIGENCE · INFINITY</p>
+        <p className={body}>
+          AKR Genesis is the parent company. HUMAN X AI is its first major project, and ALLY is the first AI
+          assistant within HUMAN X AI.
         </p>
-      </Panel>
-      <div className="h-10" />
+        <div className="mt-10 grid gap-10 sm:grid-cols-2">
+          <div className="reveal">
+            <p className="text-xs tracking-[0.3em] text-cyan">VISION</p>
+            <p className="mt-2 font-light text-white/80">A future where humans and AI advance together.</p>
+            <p className="mt-6 text-xs tracking-[0.3em] text-cyan">MISSION</p>
+            <p className="mt-2 font-light text-white/80">To build intelligent products that amplify human potential.</p>
+            <p className="mt-6 text-xs tracking-[0.3em] text-cyan">AMBITION</p>
+            <p className="mt-2 font-light text-white/80">
+              Starting with HUMAN X AI and ALLY, to keep building technology that serves people.
+            </p>
+          </div>
+          <div className="reveal">
+            <p className="text-xs tracking-[0.3em] text-cyan">FOUNDER</p>
+            <p className="mt-2 font-display text-xl tracking-wide text-white">Adith Kumar C. (AKR)</p>
+            <p className="font-light text-white/60">Founder, AKR Genesis</p>
+            <p className="mt-6 text-xs tracking-[0.3em] text-cyan">CONNECT</p>
+            <p className="mt-2 font-light text-white/80">
+              <a className="text-gold underline-offset-4 hover:underline" href="https://www.instagram.com/akrgenesis" target="_blank" rel="noopener noreferrer">
+                Instagram · @akrgenesis
+              </a>
+            </p>
+            <p className="mt-2 text-sm text-white/50">Contact details will be added here.</p>
+          </div>
+        </div>
+        <p className="reveal mt-14 font-display text-sm tracking-[0.3em] text-white/70">BUILT BY HUMANS. ACCELERATED BY AI.</p>
+      </Layer>
     </>
   );
 }

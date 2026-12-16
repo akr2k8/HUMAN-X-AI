@@ -13,7 +13,8 @@ export default function Scene({ entering }: { entering: boolean }) {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const p = Math.min(1, window.scrollY / Math.max(1, window.innerHeight * 2));
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, window.scrollY / max);
       document.documentElement.style.setProperty('--p', p.toFixed(3));
     };
     const onScroll = () => {
@@ -78,6 +79,8 @@ export default function Scene({ entering }: { entering: boolean }) {
           <div className="fx fx-drone fx-drone-b" />
         </div>
         <div className="scene-shade" />
+        <div className="scene-tint" />
+        <div className="scene-dim" />
       </div>
       {entering && <div className="scene-flash" />}
     </div>
