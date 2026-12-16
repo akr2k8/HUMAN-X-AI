@@ -1,6 +1,7 @@
 import Layer from '../sections/Layer';
 import NeuralCanvas from '../sections/NeuralCanvas';
-import { AllyOrb, ConvergeArcs } from '../sections/Art';
+import { ConvergeArcs } from '../sections/Art';
+import AllyPlayer from '../components/AllyPlayer';
 import { useReveal } from '../hooks/useLayers';
 import { useEffect } from 'react';
 
@@ -24,6 +25,12 @@ const uses = [
   ['Agriculture and nature', 'Learning about plants, farming and the environment.'],
   ['Geography and exploration', 'Discovering places, cultures and the wider world.'],
   ['Everyday household help', 'Small daily tasks made simpler.'],
+];
+
+const social: [string, string][] = [
+  ['Instagram · @akr.genesis', 'https://www.instagram.com/akr.genesis'],
+  ['Facebook · Akr Genesis', 'https://www.facebook.com/akr.genesis'],
+  ['X · @AKRGENESIS', 'https://x.com/AKRGENESIS'],
 ];
 
 const future = [
@@ -138,7 +145,7 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
               ALLY chat is being built. It will open here when it is ready. ALLY is our only active assistant.
             </p>
           </div>
-          <AllyOrb />
+          <AllyPlayer />
         </div>
       </Layer>
 
@@ -189,21 +196,21 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
       <Layer n={6} id="future" title="THE FUTURE OF HUMAN X AI">
         <h2 className={h2}>Our upcoming AI vision</h2>
         <p className={body}>
-          Nine specialist AI concepts are planned for the future. They are under development and are not available
-          today. ALLY is the only active assistant.
+          Nine specialist AI projects are planned for the future. They are under development and are not available
+          yet.
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
           {future.map(([name, field, purpose, role, help]) => (
             <li key={name} className="reveal border-t border-white/15 py-5">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-display text-xl tracking-[0.2em] text-white">{name}</p>
-                <span className="text-[9px] tracking-[0.25em] text-gold/90">COMING IN THE FUTURE</span>
+                <span className="text-[9px] tracking-[0.25em] text-gold/90">COMING SOON</span>
               </div>
               <p className="mt-1 text-xs tracking-widest text-cyan">{field.toUpperCase()}</p>
               <p className="mt-3 text-sm font-light text-white/80">{purpose}</p>
               <p className="mt-2 text-sm font-light text-white/60">Role: {role}</p>
               <p className="mt-2 text-sm font-light text-white/60">May help you: {help}</p>
-              <p className="mt-3 text-[10px] tracking-[0.25em] text-white/35">CONCEPT ART COMING · UNDER DEVELOPMENT</p>
+              <p className="mt-3 text-[10px] tracking-[0.25em] text-white/35">UNDER DEVELOPMENT</p>
             </li>
           ))}
         </ul>
@@ -235,12 +242,21 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
             <p className="mt-2 font-display text-xl tracking-wide text-white">Adith Kumar C. (AKR)</p>
             <p className="font-light text-white/60">Founder, AKR Genesis</p>
             <p className="mt-6 text-xs tracking-[0.3em] text-cyan">CONNECT</p>
+            <ul className="mt-2 space-y-1 font-light text-white/80">
+              {social.map(([label, href]) => (
+                <li key={label}>
+                  <a className="text-gold underline-offset-4 hover:underline" href={href} target="_blank" rel="noopener noreferrer">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-xs tracking-[0.3em] text-cyan">CONTACT AND BUSINESS ENQUIRIES</p>
             <p className="mt-2 font-light text-white/80">
-              <a className="text-gold underline-offset-4 hover:underline" href="https://www.instagram.com/akrgenesis" target="_blank" rel="noopener noreferrer">
-                Instagram · @akrgenesis
+              <a className="text-gold underline-offset-4 hover:underline" href="mailto:akr.genesis0@gmail.com">
+                akr.genesis0@gmail.com
               </a>
             </p>
-            <p className="mt-2 text-sm text-white/50">Contact details will be added here.</p>
           </div>
         </div>
         <p className="reveal mt-14 font-display text-sm tracking-[0.3em] text-white/70">BUILT BY HUMANS. ACCELERATED BY AI.</p>

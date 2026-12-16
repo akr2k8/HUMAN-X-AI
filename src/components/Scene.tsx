@@ -82,6 +82,18 @@ export default function Scene({ entering }: { entering: boolean }) {
         <div className="scene-tint" />
         <div className="scene-dim" />
       </div>
+      {[2, 4, 5].map((n) => (
+        <div key={n} className={`bd bd-${n}`}>
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcSet={`/images/layer${n}-tall.webp`} />
+            <img src={`/images/layer${n}-wide.webp`} alt="" className="bd-img" decoding="async" />
+          </picture>
+          <div className="bd-fx bd-fx-a" />
+          <div className="bd-fx bd-fx-b" />
+          <div className="bd-dust" />
+          <div className="bd-shade" />
+        </div>
+      ))}
       {entering && <div className="scene-flash" />}
     </div>
   );
