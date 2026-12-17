@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../hooks/useAuth';
 
 export const TRAVEL_FLAG = 'hxai-travel';
@@ -19,6 +19,26 @@ export default function Portal() {
   const unmark = () => {
     try { sessionStorage.removeItem(TRAVEL_FLAG); } catch { /* ignore */ }
   };
+
+  // Coming back with the Back button (page restored from memory) must not stay on "PLEASE WAIT".
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        setBusy(false);
+        unmark();
+      }
+    };
+    window.addEventListener('pageshow', onShow);
+    // Google or Supabase can send us back with an error in the address: show it kindly.
+    const q = new URLSearchParams(window.location.hash.replace(/^#/, '') || window.location.search);
+    if (q.get('error') || q.get('error_description')) {
+      unmark();
+      setTab('in');
+      setMsg('Google sign-in did not finish. Please try again.');
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    return () => window.removeEventListener('pageshow', onShow);
+  }, []);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
