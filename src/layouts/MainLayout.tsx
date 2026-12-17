@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useActiveLayer } from '../hooks/useLayers';
+import { useAuth } from '../hooks/useAuth';
 
 const links = [
   { href: '#top', label: 'Home', layer: 1 },
@@ -9,6 +10,7 @@ const links = [
 
 export default function MainLayout({ children, entering }: { children: ReactNode; entering: boolean }) {
   const layer = useActiveLayer();
+  const { user, signOut } = useAuth();
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
 
@@ -43,8 +45,8 @@ export default function MainLayout({ children, entering }: { children: ReactNode
           <a href="#top" className="font-display text-sm tracking-[0.3em] text-white">
             AKR <span className="text-white/60">GENESIS</span>
           </a>
-          <ul className="flex gap-5 text-[11px] tracking-[0.25em] text-white/75 sm:gap-7">
-            {links.map((l) => (
+          <ul className="flex gap-4 whitespace-nowrap text-[10px] tracking-[0.2em] text-white/75 sm:gap-7 sm:text-[11px] sm:tracking-[0.25em]">
+            {links.map((l) => ({ ...l, href: l.layer === 3 && !user ? '#gateway' : l.href })).map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
@@ -57,6 +59,13 @@ export default function MainLayout({ children, entering }: { children: ReactNode
                 </a>
               </li>
             ))}
+            {user && (
+              <li>
+                <button onClick={signOut} className="block py-2 text-white/55 hover:text-gold">
+                  LOG OUT
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       </header>

@@ -10,16 +10,23 @@ export function useActiveLayer() {
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            const n = Number((e.target as HTMLElement).dataset.layer);
-            setLayer(n);
-            document.documentElement.dataset.layer = String(n);
+            const raw = (e.target as HTMLElement).dataset.layer ?? '';
+            document.documentElement.dataset.layer = raw; // 'gate' is the login portal
+            if (!Number.isNaN(Number(raw))) setLayer(Number(raw));
           }
         }
       },
       { rootMargin: '-45% 0px -45% 0px' },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // layers that appear later (after login) are picked up too
+    const mo = watchDom(() =>
+      document.querySelectorAll<HTMLElement>('[data-layer]').forEach((el) => io.observe(el)),
+    );
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, []);
   return layer;
 }
@@ -40,6 +47,26 @@ export function useReveal() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const mo = watchDom(() =>
+      document.querySelectorAll<HTMLElement>('.reveal:not(.in)').forEach((el) => io.observe(el)),
+    );
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, []);
+}
+
+/** Runs `scan` (once per frame at most) whenever the page content changes. */
+function watchDom(scan: () => void): MutationObserver {
+  let raf = 0;
+  const mo = new MutationObserver(() => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      scan();
+    });
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  return mo;
 }

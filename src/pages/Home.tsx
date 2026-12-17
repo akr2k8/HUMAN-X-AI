@@ -1,9 +1,11 @@
 import Layer from '../sections/Layer';
 import NeuralCanvas from '../sections/NeuralCanvas';
 import { ConvergeArcs } from '../sections/Art';
-import AllyPlayer from '../components/AllyPlayer';
+import AllySection from '../sections/AllySection';
+import Portal, { PortalTravel, TRAVEL_FLAG } from '../sections/Portal';
+import { useAuth } from '../hooks/useAuth';
 import { useReveal } from '../hooks/useLayers';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const h2 = 'reveal mt-5 font-display text-3xl leading-tight tracking-wide text-white sm:text-5xl';
 const body = 'reveal mt-5 max-w-xl font-light leading-relaxed text-white/80';
@@ -47,6 +49,33 @@ const future = [
 
 export default function Home({ onWatch, entering }: { onWatch: () => void; entering: boolean }) {
   useReveal();
+  const { user, loading } = useAuth();
+  const [phase, setPhase] = useState<'locked' | 'travel' | 'open'>('locked');
+  const [arrive, setArrive] = useState(false);
+
+  // The gate only opens for a signed-in user. (This is for the visitor's experience;
+  // real protection comes from checking the login on the server when ALLY chats.)
+  useEffect(() => {
+    if (loading) return;
+    if (!user) {
+      setPhase('locked');
+      return;
+    }
+    let fresh = false;
+    try {
+      fresh = sessionStorage.getItem(TRAVEL_FLAG) === '1';
+      sessionStorage.removeItem(TRAVEL_FLAG);
+    } catch { /* ignore */ }
+    if (!fresh) {
+      setPhase('open');
+      return;
+    }
+    setPhase('travel');
+    setArrive(true);
+    const t1 = setTimeout(() => setPhase('open'), 2300);
+    const t2 = setTimeout(() => document.getElementById('ally')?.scrollIntoView({ behavior: 'auto' }), 2500);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [user, loading]);
   // Layer 1 text waits for the camera to arrive, then rises in.
   const show = entering ? 'opacity-0' : 'rise';
   useEffect(() => {
@@ -117,37 +146,17 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
         </p>
       </Layer>
 
-      {/* 03 — MEET ALLY */}
-      <Layer n={3} id="ally" title="MEET ALLY">
-        <div className="mt-2 grid gap-10 sm:grid-cols-2 sm:items-center">
-          <div>
-            <h2 className={h2}>
-              Meet <span className="text-cyan">ALLY</span>
-            </h2>
-            <p className={body}>
-              ALLY is the first AI assistant of HUMAN X AI and the official assistant of AKR Genesis: a genderless,
-              robot-like companion — professional, friendly and easy to talk to.
-            </p>
-            <ul className="reveal mt-5 space-y-2 font-light text-white/75">
-              <li>• Answers your questions and explains ideas simply</li>
-              <li>• Helps you learn and explore</li>
-              <li>• Guides you around AKR Genesis and HUMAN X AI</li>
-            </ul>
-            <p className="reveal mt-5 text-sm text-white/55">White armour, black mechanical details, cyan light.</p>
-            <button
-              disabled
-              aria-disabled="true"
-              className="reveal mt-7 cursor-not-allowed rounded-full border border-cyan/40 bg-cyan/5 px-7 py-3 text-xs tracking-[0.25em] text-cyan/80"
-            >
-              CHAT OPENS SOON
-            </button>
-            <p className="reveal mt-3 text-xs text-white/50">
-              ALLY chat is being built. It will open here when it is ready. ALLY is our only active assistant.
-            </p>
-          </div>
-          <AllyPlayer />
-        </div>
-      </Layer>
+      {/* THE GATEWAY: login portal, between layers 2 and 3 */}
+      <Portal />
+
+      {phase === 'travel' && <PortalTravel />}
+
+      {phase === 'locked' ? (
+        <PublicContact />
+      ) : (
+        <>
+          {/* 03 — MEET ALLY (after login only) */}
+          <AllySection arrive={arrive} />
 
       {/* 04 — THE INTELLIGENCE */}
       <Layer n={4} id="intelligence" title="THE INTELLIGENCE">
@@ -261,6 +270,32 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
         </div>
         <p className="reveal mt-14 font-display text-sm tracking-[0.3em] text-white/70">BUILT BY HUMANS. ACCELERATED BY AI.</p>
       </Layer>
+        </>
+      )}
     </>
+  );
+}
+
+/** Visible to everyone before login: official contact and copyright stay public. */
+function PublicContact() {
+  return (
+    <section className="relative mx-auto max-w-5xl px-6 py-16 text-center sm:px-10">
+      <p className="text-[11px] tracking-[0.4em] text-cyan">AKR GENESIS</p>
+      <p className="mt-3 text-xs tracking-[0.35em] text-white/60">INNOVATION · INTELLIGENCE · INFINITY</p>
+      <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 font-light text-white/80">
+        {social.map(([label, href]) => (
+          <li key={label}>
+            <a className="text-gold underline-offset-4 hover:underline" href={href} target="_blank" rel="noopener noreferrer">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 font-light text-white/80">
+        <a className="text-gold underline-offset-4 hover:underline" href="mailto:akr.genesis0@gmail.com">
+          akr.genesis0@gmail.com
+        </a>
+      </p>
+    </section>
   );
 }
