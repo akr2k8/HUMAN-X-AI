@@ -18,13 +18,13 @@ const FILE: Record<string, string> = {
 const LIFE = ['explore', 'curious', 'happy', 'read'];
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
-export default function AllyPlayer({ mode = 'life' }: { mode?: AllyMode }) {
+export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: AllyMode; arrive?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const vids = [useRef<HTMLVideoElement>(null), useRef<HTMLVideoElement>(null)];
   const front = useRef(0); // which video element is showing
   const missing = useRef(new Set<string>());
   const visible = useRef(false);
-  const welcomed = useRef(false);
+  const stage = useRef(0); // 0 = nothing yet, 1 = jumped, 2 = said hi
   const idleCount = useRef(0);
   const modeRef = useRef(mode);
   const [shown, setShown] = useState(0);
@@ -34,13 +34,19 @@ export default function AllyPlayer({ mode = 'life' }: { mode?: AllyMode }) {
   const next = useCallback((): string => {
     const m = modeRef.current;
     if (m !== 'life') return m;
-    if (!welcomed.current) { welcomed.current = true; return 'welcome'; }
+    if (stage.current === 0) {
+      // arriving through the gateway: ALLY jumps in, then says hi
+      if (arrive) { stage.current = 1; return 'happy'; }
+      stage.current = 2;
+      return 'welcome';
+    }
+    if (stage.current === 1) { stage.current = 2; return 'welcome'; }
     idleCount.current += 1;
     const lives = LIFE.filter((k) => !missing.current.has(k));
     // idle a couple of times, then a random life clip
     if (lives.length && idleCount.current >= 2) { idleCount.current = 0; return pick(lives); }
     return 'idle';
-  }, []);
+  }, [arrive]);
 
   const play = useCallback((key: string) => {
     if (missing.current.has(key)) key = 'idle';
@@ -90,7 +96,8 @@ export default function AllyPlayer({ mode = 'life' }: { mode?: AllyMode }) {
     const key = vids[i].current?.dataset.key;
     if (!key) return;
     missing.current.add(key);
-    if (i === 1 - front.current || !vids[front.current].current?.src) play(key === 'idle' ? 'idle' : 'idle');
+    if (key === 'idle') { setFailed(true); return; }
+    play(next());
   };
 
   if (failed) return <AllyOrb />;
