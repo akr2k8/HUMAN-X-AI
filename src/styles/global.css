@@ -236,3 +236,23 @@ html[data-layer="gate"] .scene-dim { opacity: .66; }
 .intro-icon { animation: sun 2.4s ease-in-out infinite alternate; text-shadow: 0 0 14px rgba(217,178,95,.8); }
 .intro-caret { animation: blink 0.9s steps(1) infinite; color: #4fd8e8; }
 @media (prefers-reduced-motion: reduce) { .portal-ring, .portal-core, .portal-sparks, .travel-ring, .intro-icon { animation: none !important; } .travel { animation-duration: .01s, .01s; } }
+
+/* ---------- ALLY's home (layer 3): ALLY lives in the background, not in a box ---------- */
+.ally-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity 1.6s ease; background: #05060a; }
+html[data-layer="3"] .ally-stage { opacity: 1; }
+.ally-stage picture, .ally-still, .ally-vids, .ally-vid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ally-still, .ally-vid { object-fit: cover; object-position: 50% 30%; }
+.ally-vid { transition: opacity .5s ease; }
+.ally-shade { position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(5,6,10,.92) 0%, rgba(5,6,10,.72) 28%, rgba(5,6,10,.1) 55%, transparent 100%); }
+/* computers: the same picture fills the wide screen, blurred, and ALLY's own frame sits on the right, edges melted away */
+@media (min-aspect-ratio: 1/1) {
+  .ally-still { filter: blur(16px) brightness(.8) saturate(1.15); transform: scale(1.12); object-position: 50% 50%; }
+  .ally-vids { inset: 0 6% 0 auto; width: calc(100vh * 9 / 16); height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+            mask-composite: intersect; }
+  .ally-vid { object-position: 50% 50%; }
+  .ally-shade { background: linear-gradient(90deg, rgba(5,6,10,.78) 0%, rgba(5,6,10,.4) 45%, transparent 70%); }
+}

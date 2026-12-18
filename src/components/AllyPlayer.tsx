@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AllyOrb } from '../sections/Art';
 
 /**
  * ALLY lives in her habitat. Short clips (all start and end in the same pose)
@@ -28,8 +27,7 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
   const idleCount = useRef(0);
   const modeRef = useRef(mode);
   const [shown, setShown] = useState(0);
-  const [failed, setFailed] = useState(false);
-  modeRef.current = mode;
+    modeRef.current = mode;
 
   const next = useCallback((): string => {
     const m = modeRef.current;
@@ -50,7 +48,7 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
 
   const play = useCallback((key: string) => {
     if (missing.current.has(key)) key = 'idle';
-    if (missing.current.has('idle') && key === 'idle') { setFailed(true); return; }
+    if (missing.current.has('idle') && key === 'idle') return;
     const back = 1 - front.current;
     const v = vids[back].current;
     if (!v) return;
@@ -67,20 +65,23 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
     v.addEventListener('canplay', ready);
   }, []);
 
+  // ALLY's home is only "awake" while layer 3 is on screen
   useEffect(() => {
-    const io = new IntersectionObserver(
-      ([e]) => {
-        visible.current = e.isIntersecting;
-        const cur = vids[front.current].current;
-        if (e.isIntersecting) {
-          if (cur && cur.src && cur.paused) cur.play().catch(() => {});
-          else if (!cur?.src) play(next());
-        } else cur?.pause();
-      },
-      { threshold: 0.25 },
-    );
-    if (box.current) io.observe(box.current);
-    return () => io.disconnect();
+    const html = document.documentElement;
+    const check = () => {
+      const v = html.dataset.layer === '3';
+      if (v === visible.current) return;
+      visible.current = v;
+      const cur = vids[front.current].current;
+      if (v) {
+        if (cur && cur.src && cur.paused) cur.play().catch(() => {});
+        else if (!cur?.src) play(next());
+      } else cur?.pause();
+    };
+    const mo = new MutationObserver(check);
+    mo.observe(html, { attributes: true, attributeFilter: ['data-layer'] });
+    check();
+    return () => mo.disconnect();
   }, [play, next]);
 
   // chat mode change: switch at once
@@ -96,32 +97,32 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
     const key = vids[i].current?.dataset.key;
     if (!key) return;
     missing.current.add(key);
-    if (key === 'idle') { setFailed(true); return; }
+    if (key === 'idle') return;
     play(next());
   };
 
-  if (failed) return <AllyOrb />;
   return (
-    <div
-      ref={box}
-      className="reveal ally-frame relative mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden rounded-2xl border border-cyan/30 bg-black sm:max-w-[360px]"
-      role="img"
-      aria-label="ALLY, the white robot, standing in its home"
-    >
-      {[0, 1].map((i) => (
-        <video
-          key={i}
-          ref={vids[i]}
-          muted
-          playsInline
-          preload="auto"
-          onEnded={() => onEnded(i)}
-          onError={() => onError(i)}
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
-          style={{ opacity: shown === i ? 1 : 0 }}
-        />
-      ))}
-      <div className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_40px_rgba(79,216,232,.18)]" />
+    <div ref={box} className="ally-stage" role="img" aria-label="ALLY, the white robot, in its home">
+      <picture>
+        <source media="(min-aspect-ratio: 1/1)" srcSet="/images/ally-home-wide.webp" />
+        <img src="/images/ally-home.webp" alt="" className="ally-still" decoding="async" />
+      </picture>
+      <div className="ally-vids">
+        {[0, 1].map((i) => (
+          <video
+            key={i}
+            ref={vids[i]}
+            muted
+            playsInline
+            preload="auto"
+            onEnded={() => onEnded(i)}
+            onError={() => onError(i)}
+            className="ally-vid"
+            style={{ opacity: shown === i ? 1 : 0 }}
+          />
+        ))}
+      </div>
+      <div className="ally-shade" />
     </div>
   );
 }
