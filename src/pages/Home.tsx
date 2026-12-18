@@ -279,7 +279,7 @@ export default function Home({ onWatch, entering }: { onWatch: () => void; enter
 /** Visible to everyone before login: official contact and copyright stay public. */
 function PublicContact() {
   return (
-    <section className="relative mx-auto max-w-5xl px-6 py-16 text-center sm:px-10">
+    <section id="contact" className="relative mx-auto max-w-5xl scroll-mt-24 px-6 py-16 text-center sm:px-10">
       <p className="text-[11px] tracking-[0.4em] text-cyan">AKR GENESIS</p>
       <p className="mt-3 text-xs tracking-[0.35em] text-white/60">INNOVATION · INTELLIGENCE · INFINITY</p>
       <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 font-light text-white/80">
