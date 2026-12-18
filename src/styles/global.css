@@ -192,31 +192,79 @@ html[data-layer="2"] .bd-2, html[data-layer="4"] .bd-4, html[data-layer="5"] .bd
 .bd-5 .bd-shade, .bd-2 .bd-shade { background: linear-gradient(90deg, rgba(5,6,10,.88) 0%, rgba(5,6,10,.6) 55%, rgba(5,6,10,.2) 100%), linear-gradient(0deg, rgba(5,6,10,.7) 0%, transparent 40%); }
 @media (max-aspect-ratio: 1/1) { .bd-5 .bd-shade, .bd-2 .bd-shade { background: linear-gradient(0deg, rgba(5,6,10,.9) 0%, rgba(5,6,10,.7) 55%, rgba(5,6,10,.4) 100%); } }
 
-/* ---------- The Gateway (login portal) ---------- */
-html[data-layer="gate"] .scene-tint { background-color: rgba(120,90,220,.55); }
-html[data-layer="gate"] .scene-dim { opacity: .66; }
-.portal { min-height: 30rem; }
-.portal-ring { position: absolute; left: 50%; top: 50%; width: min(118vw, 640px); aspect-ratio: 1; transform: translate(-50%,-50%);
-  border-radius: 50%; pointer-events: none;
-  background: conic-gradient(from 0deg, #d9b25f, #fff3c9, #d9b25f 25%, #8a6a22 40%, #d9b25f 55%, #fff3c9 75%, #d9b25f);
-  -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%, #000 66%, transparent 67%);
-          mask: radial-gradient(circle, transparent 60%, #000 61%, #000 66%, transparent 67%);
-  filter: drop-shadow(0 0 14px rgba(217,178,95,.7)); animation: portal-spin 28s linear infinite; }
-.portal-ring2 { width: min(98vw, 540px); filter: drop-shadow(0 0 12px rgba(79,216,232,.8));
-  background: conic-gradient(from 90deg, #4fd8e8, #0a2a50, #4fd8e8 30%, #bff3ff 50%, #0a2a50 70%, #4fd8e8);
-  animation: portal-spin 18s linear infinite reverse; }
-.portal-core { position: absolute; left: 50%; top: 50%; width: min(86vw, 470px); aspect-ratio: 1; transform: translate(-50%,-50%);
-  border-radius: 50%; pointer-events: none; opacity: .9;
-  background: radial-gradient(circle, rgba(8,20,48,.96) 0%, rgba(30,70,170,.55) 55%, rgba(79,216,232,.35) 72%, transparent 74%);
-  animation: portal-pulse 5s ease-in-out infinite alternate; }
-.portal-sparks { position: absolute; left: 50%; top: 50%; width: min(118vw, 640px); aspect-ratio: 1; transform: translate(-50%,-50%);
-  pointer-events: none; mix-blend-mode: screen; animation: portal-spin 60s linear infinite;
+/* ---------- The Gateway (login scene) ---------- */
+html[data-layer="gate"] .scene-dim { opacity: .9; }
+.gate { background: #03050b; isolation: isolate; }
+.gate-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.gate-stars { position: absolute; inset: 0; opacity: .9;
   background-image:
-    radial-gradient(2px 2px at 10% 50%, #ffe9b0, transparent 60%), radial-gradient(2px 2px at 90% 40%, #bff3ff, transparent 60%),
-    radial-gradient(2px 2px at 50% 8%, #fff, transparent 60%), radial-gradient(2px 2px at 45% 94%, #ffe9b0, transparent 60%),
-    radial-gradient(1.5px 1.5px at 22% 80%, #bff3ff, transparent 60%), radial-gradient(1.5px 1.5px at 78% 18%, #ffe9b0, transparent 60%); }
-@keyframes portal-spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
-@keyframes portal-pulse { from { opacity: .7; transform: translate(-50%,-50%) scale(.97); } to { opacity: 1; transform: translate(-50%,-50%) scale(1.03); } }
+    radial-gradient(1.5px 1.5px at 8% 12%, #fff, transparent 60%), radial-gradient(1px 1px at 22% 30%, #bff3ff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 37% 8%, #fff, transparent 60%), radial-gradient(1px 1px at 51% 22%, #ffe9b0, transparent 60%),
+    radial-gradient(1.5px 1.5px at 66% 14%, #fff, transparent 60%), radial-gradient(1px 1px at 79% 33%, #bff3ff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 92% 9%, #fff, transparent 60%), radial-gradient(1px 1px at 14% 55%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 88% 58%, #ffe9b0, transparent 60%), radial-gradient(1px 1px at 44% 44%, #bff3ff, transparent 60%);
+  background-size: 420px 420px; animation: gate-twinkle 5s ease-in-out infinite alternate; }
+@keyframes gate-twinkle { from { opacity: .45; } to { opacity: 1; } }
+.gate-aurora { position: absolute; left: -10%; right: -10%; top: 26%; height: 30%; opacity: .55; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 30% 60%, rgba(70,255,170,.45), transparent 55%), radial-gradient(ellipse at 70% 40%, rgba(90,140,255,.45), transparent 55%);
+  animation: gate-aurora 14s ease-in-out infinite alternate; }
+@keyframes gate-aurora { from { transform: translateX(-4%) skewX(-6deg); opacity: .35; } to { transform: translateX(4%) skewX(6deg); opacity: .65; } }
+.gate-sun { position: absolute; left: -8%; top: 52%; width: 46vmax; height: 30vmax; transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(255,190,110,.55), rgba(255,150,70,.18) 35%, transparent 65%); animation: sun 7s ease-in-out infinite alternate; }
+.gate-earth { position: absolute; left: 50%; bottom: -78vmax; width: 150vmax; height: 150vmax; transform: translateX(-50%); border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 6%, #0d3a78 0%, #06214a 10%, #040f26 30%, #02060f 60%);
+  box-shadow: 0 -2px 40px 6px rgba(79,216,232,.55), 0 -30px 120px 20px rgba(60,120,255,.28); }
+.gate-lights { position: absolute; inset: 0; opacity: .85;
+  background-image:
+    radial-gradient(2px 2px at 40% 4%, #ffd98a, transparent 60%), radial-gradient(1.5px 1.5px at 44% 6%, #ffd98a, transparent 60%),
+    radial-gradient(2px 2px at 48% 3%, #ffe9b0, transparent 60%), radial-gradient(1.5px 1.5px at 52% 7%, #ffd98a, transparent 60%),
+    radial-gradient(2px 2px at 56% 4%, #ffe9b0, transparent 60%), radial-gradient(1.5px 1.5px at 60% 6%, #ffd98a, transparent 60%),
+    radial-gradient(1.5px 1.5px at 46% 10%, #ffd98a, transparent 60%), radial-gradient(2px 2px at 54% 11%, #ffe9b0, transparent 60%);
+  background-size: 60% 24%; background-repeat: repeat-x; animation: gate-lights 6s ease-in-out infinite alternate; }
+@keyframes gate-lights { from { opacity: .5; } to { opacity: 1; } }
+.gate-sat { position: absolute; width: 46px; height: 14px; opacity: .8;
+  background: linear-gradient(90deg, #4fd8e8 0 36%, #cfd8e6 36% 64%, #4fd8e8 64%); clip-path: polygon(0 20%,36% 20%,36% 0,64% 0,64% 20%,100% 20%,100% 80%,64% 80%,64% 100%,36% 100%,36% 80%,0 80%); }
+.gate-sat1 { left: 8%; top: 7%; animation: gate-drift 40s linear infinite; }
+.gate-sat2 { left: 74%; top: 10%; transform: scale(.8); animation: gate-drift 55s linear infinite reverse; }
+@keyframes gate-drift { from { translate: -6vw 0; } to { translate: 12vw -3vh; } }
+.gate-frame { position: absolute; top: -6%; width: 22%; height: 34%; border: 2px solid rgba(217,178,95,.35); opacity: .6; box-shadow: 0 0 24px rgba(79,216,232,.2) inset; }
+.gate-frame.l { left: -8%; border-radius: 0 0 100% 0; border-width: 0 2px 2px 0; }
+.gate-frame.r { right: -8%; border-radius: 0 0 0 100%; border-width: 0 0 2px 2px; }
+.gate-x { background: linear-gradient(180deg, #8ff1ff, #2a8bff); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 18px rgba(79,216,232,.5); font-weight: 700; }
+.gate-brand { animation: rise .9s ease-out both; }
+
+/* ALLY waiting at the gateway */
+.gate-ally { width: min(60vw, 250px); animation: rise 1s ease-out .15s both; }
+.gate-bubble { position: relative; margin: 0 auto 8px; width: fit-content; max-width: 100%; border: 1px solid rgba(79,216,232,.45); border-radius: 14px;
+  background: rgba(5,10,24,.7); padding: 8px 14px; text-align: center; font-size: 13px; color: #fff; backdrop-filter: blur(6px);
+  display: flex; flex-direction: column; animation: bob 4s ease-in-out infinite; }
+.gate-bubble b { color: #8ff1ff; font-weight: 600; }
+.gate-bubble em { color: #d9b25f; font-size: 11px; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.gate-ally-frame { position: relative; aspect-ratio: 9 / 16; max-height: 44vh; margin: 0 auto;
+  -webkit-mask-image: radial-gradient(ellipse 62% 56% at 50% 52%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 56% at 50% 52%, #000 55%, transparent 100%); }
+.gate-ally-frame video { width: 100%; height: 100%; object-fit: cover; }
+.gate-platform { position: absolute; left: 12%; right: 12%; bottom: -2px; height: 18px; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 24px 6px rgba(79,216,232,.45); background: radial-gradient(ellipse, rgba(79,216,232,.5), transparent 70%); animation: sun 3.5s ease-in-out infinite alternate; }
+@media (min-width: 1024px) { .gate-ally { width: 100%; max-width: 300px; } .gate-ally-frame { max-height: 62vh; } }
+
+/* glass cards */
+.gate-card { box-shadow: 0 0 0 1px rgba(79,216,232,.12), 0 20px 60px rgba(0,0,0,.45); animation: rise .9s ease-out both; }
+.gate-card-up { animation-delay: .15s; }
+.gate-corner { position: absolute; width: 22px; height: 22px; border: 2px solid #d9b25f; pointer-events: none; filter: drop-shadow(0 0 6px rgba(217,178,95,.7)); }
+.gate-corner.tl { left: -1px; top: -1px; border-width: 2px 0 0 2px; border-radius: 14px 0 0 0; }
+.gate-corner.tr { right: -1px; top: -1px; border-width: 2px 2px 0 0; border-radius: 0 14px 0 0; }
+.gate-corner.bl { left: -1px; bottom: -1px; border-width: 0 0 2px 2px; border-radius: 0 0 0 14px; }
+.gate-corner.br { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; border-radius: 0 0 14px 0; }
+.gate-input { transition: border-color .25s, box-shadow .25s; }
+.gate-input:focus-within { border-color: rgba(79,216,232,.9); box-shadow: 0 0 0 3px rgba(79,216,232,.18), 0 0 22px rgba(79,216,232,.35); }
+.gate-btn { background: linear-gradient(90deg, #1fb6e8, #2a6cff); box-shadow: 0 0 22px rgba(42,140,255,.5); transition: transform .2s, box-shadow .3s; }
+.gate-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 34px rgba(79,216,232,.75); }
+.gate-btn::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: gate-shine 4s ease-in-out infinite; }
+@keyframes gate-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .gate-stars, .gate-aurora, .gate-sun, .gate-lights, .gate-sat, .gate-bubble, .gate-platform, .gate-btn::after, .gate-card, .gate-brand, .gate-ally { animation: none !important; } }
 
 /* time travel when the gateway opens */
 .travel { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; overflow: hidden;

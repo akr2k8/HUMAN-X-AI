@@ -7,7 +7,7 @@ type Auth = {
   user: User | null;
   loading: boolean;
   configured: boolean;
-  signUp: (email: string, password: string) => Promise<Result>;
+  signUp: (email: string, password: string, name?: string) => Promise<Result>;
   signIn: (email: string, password: string) => Promise<Result>;
   signInWithGoogle: () => Promise<Result>;
   signOut: () => Promise<void>;
@@ -46,9 +46,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: session?.user ?? null,
     loading,
     configured: authConfigured,
-    async signUp(email, password) {
+    async signUp(email, password, name) {
       if (!supabase) return notReady;
-      const { data, error } = await supabase.auth.signUp({ email, password });
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: name ? { full_name: name } : {} },
+      });
       if (error) return { error: friendly(error.message) };
       // With "Confirm email" off, Supabase returns a session straight away.
       if (!data.session) return { error: 'Account created. Please log in.' };
