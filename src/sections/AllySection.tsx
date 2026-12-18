@@ -17,11 +17,11 @@ export default function AllySection({ arrive }: { arrive: boolean }) {
           <h2 className={h2}>
             Meet <span className="text-cyan">ALLY</span>
           </h2>
-          <p className={body}>
-            ALLY is the first AI assistant of HUMAN X AI and the official assistant of AKR Genesis: a genderless,
-            robot-like companion — professional, friendly and easy to talk to.
+          <p className={body}>Your intelligent companion from AKR Genesis.</p>
+          <p className="reveal mt-3 max-w-xl font-light leading-relaxed text-white/70">
+            A friendly AI assistant designed to help you learn, explore, create and discover.
           </p>
-          <ul className="reveal mt-5 hidden space-y-2 sm:block font-light text-white/75">
+          <ul className="reveal mt-5 space-y-2 font-light text-white/75">
             <li>• Answers your questions and explains ideas simply</li>
             <li>• Helps you learn and explore</li>
             <li>• Guides you around AKR Genesis and HUMAN X AI</li>
@@ -34,17 +34,7 @@ export default function AllySection({ arrive }: { arrive: boolean }) {
             >
               ✦ INTRODUCE YOURSELF
             </button>
-            <button
-              disabled
-              aria-disabled="true"
-              className="cursor-not-allowed rounded-full border border-cyan/40 bg-cyan/5 px-7 py-3 text-xs tracking-[0.25em] text-cyan/80"
-            >
-              CHAT OPENS SOON
-            </button>
           </div>
-          <p className="reveal mt-3 text-xs text-white/50">
-            ALLY chat is being built. It will open here when it is ready. ALLY is our only active assistant.
-          </p>
           {intro && <AllyIntro onClose={() => setIntro(false)} />}
         </div>
       </div>

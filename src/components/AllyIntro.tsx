@@ -1,66 +1,72 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-// ALLY's self-introduction. A fixed script: it costs nothing and needs no AI call.
-const cards = [
-  ['✦', 'Hello, I am ALLY', 'I am the first AI assistant of HUMAN X AI and the official assistant of AKR Genesis. I am a friendly robot companion, here to help you learn, create and explore.'],
-  ['◈', 'Who made me', 'I was created at AKR Genesis, a visionary technology company founded by Adith Kumar C., known as AKR. Our three words are Innovation, Intelligence and Infinity.'],
-  ['◎', 'Our aim', 'We want to show that humans and AI can advance together, not against each other. HUMAN X AI is where that idea comes to life.'],
-  ['➤', 'Our goal', 'We are building intelligent technologies that expand what people can do. It starts with me, and more specialist AIs are under development for the future.'],
-  ['❖', 'My purpose', 'To be useful, honest and kind. I use AI models from leading providers, and I can make mistakes, so please double-check important things. People always stay in charge.'],
-] as const;
+// ALLY's self-introduction (founder's master-note dialogue). Fixed script: costs nothing, no AI call.
+export const ALLY_INTRO =
+  "Hello there! My name is ALLY. I am the AI assistant of AKR Genesis and your companion in HUMAN X AI. I'm here to help you learn, explore, discover new ideas and make things easier. It's wonderful to meet you!";
 
+const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+/** Speaks with the browser's built-in voice, pitched up to sound small and robot-like. Free; quality depends on the device. */
 export default function AllyIntro({ onClose }: { onClose: () => void }) {
-  const [i, setI] = useState(0);
   const [n, setN] = useState(0);
-  const [icon, title, text] = cards[i];
-  const done = n >= text.length;
+  const [voice, setVoice] = useState(canSpeak());
+  const spoke = useRef(false);
+  const done = n >= ALLY_INTRO.length;
 
+  // speak once; word boundaries (when the browser gives them) keep the text in sync with the voice
   useEffect(() => {
-    setN(0);
-  }, [i]);
+    if (!canSpeak()) return;
+    const u = new SpeechSynthesisUtterance(ALLY_INTRO);
+    u.pitch = 1.8;
+    u.rate = 1.02;
+    u.volume = 1;
+    const pick = () => {
+      const v = speechSynthesis.getVoices().filter((x) => x.lang.startsWith('en'));
+      u.voice = v.find((x) => /female|samantha|zira|google uk english female|google us english/i.test(x.name)) || v[0] || null;
+    };
+    pick();
+    u.onboundary = (e) => {
+      spoke.current = true;
+      setN(Math.min(ALLY_INTRO.length, e.charIndex + (e.charLength || 0)));
+    };
+    u.onend = () => setN(ALLY_INTRO.length);
+    u.onerror = () => setVoice(false);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    return () => speechSynthesis.cancel();
+  }, []);
+
+  // typewriter fallback (no voice, or the browser sends no word events); never goes backwards
   useEffect(() => {
     if (done) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return setN(text.length);
-    const t = setTimeout(() => setN((x) => x + 1), 22);
+    if (reduce) return setN(ALLY_INTRO.length);
+    const t = setTimeout(() => setN((x) => x + 1), voice ? 62 : 24);
     return () => clearTimeout(t);
-  }, [n, done, text]);
+  }, [n, done, voice]);
 
   return (
     <div className="ally-intro mt-6 rounded-2xl border border-cyan/30 bg-void/70 p-5 backdrop-blur-md" role="dialog" aria-label="ALLY introduces itself">
       <div className="flex items-center justify-between text-[10px] tracking-[0.3em] text-cyan">
-        <span>ALLY SPEAKS</span>
+        <span>{voice ? '🔊 ' : ''}ALLY SPEAKS</span>
         <button onClick={onClose} className="text-white/50 hover:text-white" aria-label="Close introduction">
           CLOSE ✕
         </button>
       </div>
-      <div key={i} className="intro-card mt-4">
-        <p className="intro-icon text-2xl text-gold">{icon}</p>
-        <h3 className="mt-2 font-display text-xl tracking-wide text-white">{title}</h3>
-        <p className="mt-3 min-h-[7.5rem] text-sm font-light leading-relaxed text-white/85">
-          {text.slice(0, n)}
-          {!done && <span className="intro-caret">|</span>}
-        </p>
-      </div>
-      <div className="mt-4 flex items-center justify-between">
-        <div className="flex gap-2" aria-hidden="true">
-          {cards.map((_, k) => (
-            <span key={k} className={`h-1.5 w-6 rounded-full ${k <= i ? 'bg-gold' : 'bg-white/20'}`} />
-          ))}
-        </div>
-        <div className="flex gap-4 text-[11px] tracking-[0.25em]">
-          {done && i > 0 && (
-            <button onClick={() => setI(i - 1)} className="text-white/60 hover:text-white">BACK</button>
-          )}
-          {!done && (
-            <button onClick={() => setN(text.length)} className="text-white/60 hover:text-white">SKIP</button>
-          )}
-          {done && (
-            <button onClick={() => (i < cards.length - 1 ? setI(i + 1) : onClose())} className="text-gold hover:text-white">
-              {i < cards.length - 1 ? 'NEXT' : 'DONE'}
-            </button>
-          )}
-        </div>
+      <p className="mt-4 min-h-[8rem] text-base font-light leading-relaxed text-white/90" aria-live="polite">
+        {ALLY_INTRO.slice(0, n)}
+        {!done && <span className="intro-caret">|</span>}
+      </p>
+      {!voice && <p className="mt-2 text-[11px] text-white/40">Voice is not available on this device, so ALLY shows the words.</p>}
+      <div className="mt-3 flex justify-end gap-5 text-[11px] tracking-[0.25em]">
+        {!done && (
+          <button onClick={() => { speechSynthesis?.cancel?.(); setN(ALLY_INTRO.length); }} className="text-white/60 hover:text-white">
+            SKIP
+          </button>
+        )}
+        {done && (
+          <button onClick={onClose} className="text-gold hover:text-white">DONE</button>
+        )}
       </div>
     </div>
   );

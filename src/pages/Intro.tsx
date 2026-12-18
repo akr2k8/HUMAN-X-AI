@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 
 const VIDEO_SRC = '/videos/intro.mp4';
 
-type Status = 'ready' | 'loading' | 'playing' | 'error';
+type Status = 'loading' | 'playing' | 'error';
 
 export default function Intro({ onFinish, leaving = false }: { onFinish: () => void; leaving?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [status, setStatus] = useState<Status>('ready');
+  const [status, setStatus] = useState<Status>('loading');
+  const [muted, setMuted] = useState(false); // true when the browser blocked sound
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -15,26 +16,46 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
     };
   }, []);
 
-  // Start the film again when the visitor chooses to watch it from the homepage.
+  // The film starts by itself. Browsers may block sound without a tap: then it plays silently
+  // and a small sound button appears. A failure shows the error screen and never counts as finishing.
+  const start = async () => {
+    const v = video.current;
+    if (!v) return;
+    setStatus('loading');
+    v.muted = false;
+    try {
+      await v.play();
+      setMuted(false);
+    } catch {
+      try {
+        v.muted = true;
+        await v.play();
+        setMuted(true);
+      } catch {
+        setStatus('error');
+      }
+    }
+  };
+
   useEffect(() => {
     if (leaving) return;
     const v = video.current;
-    if (v && v.ended) {
-      v.currentTime = 0;
-      setStatus('ready');
-    }
+    if (v && v.ended) v.currentTime = 0; // replay from "Watch the journey"
+    start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leaving]);
 
-  // Sound is only allowed after a tap, so playback starts from a button.
-  // A failure shows the error screen. It never counts as finishing the film.
-  const play = () => {
-    setStatus('loading');
-    video.current?.play().catch(() => setStatus('error'));
+  const enableSound = () => {
+    const v = video.current;
+    if (!v) return;
+    v.muted = false;
+    setMuted(false);
+    v.play().catch(() => {});
   };
 
   const retry = () => {
     video.current?.load();
-    play();
+    start();
   };
 
   const button =
@@ -46,23 +67,14 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
         ref={video}
         src={VIDEO_SRC}
         className="h-full w-full object-contain"
-        preload="metadata"
+        preload="auto"
+        autoPlay
         playsInline
         onPlaying={() => setStatus('playing')}
         onWaiting={() => setStatus('loading')}
         onEnded={onFinish}
         onError={() => setStatus('error')}
       />
-
-      {!leaving && status === 'ready' && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 bg-void">
-          <p className="text-xs tracking-[0.4em] text-cyan">AKR GENESIS</p>
-          <button onClick={play} className={button}>
-            BEGIN EXPERIENCE
-          </button>
-          <p className="text-xs text-white/50">Best with sound on</p>
-        </div>
-      )}
 
       {!leaving && status === 'loading' && (
         <p role="status" className="pointer-events-none absolute inset-x-0 bottom-10 text-center text-sm text-white/70">
@@ -79,13 +91,22 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
         </div>
       )}
 
+      {!leaving && muted && status !== 'error' && (
+        <button
+          onClick={enableSound}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-cyan/70 bg-black/60 px-6 py-3 text-xs tracking-[0.25em] text-cyan backdrop-blur"
+        >
+          🔊 TAP FOR SOUND
+        </button>
+      )}
+
       {!leaving && (
-      <button
-        onClick={onFinish}
-        className="absolute right-4 top-4 rounded-full bg-black/50 px-4 py-2 text-sm text-white/80"
-      >
-        {status === 'error' ? 'Skip Introduction' : 'Skip'}
-      </button>
+        <button
+          onClick={onFinish}
+          className="absolute right-4 top-4 rounded-full border border-white/50 bg-black/60 px-5 py-2 text-xs tracking-[0.3em] text-white backdrop-blur hover:border-gold hover:text-gold"
+        >
+          SKIP
+        </button>
       )}
     </div>
   );
