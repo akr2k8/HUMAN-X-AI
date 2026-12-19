@@ -74,8 +74,10 @@ async function chat(req: Request, env: Env): Promise<Response> {
     return new Response(out, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-used': String(q.used ?? ''), 'x-limit': String(limit) } });
   } catch (e) {
     const m = String((e as Error)?.message || e);
+    console.error('AI call failed:', m);
+    const detail = m.replace(/[^\x20-\x7e]/g, ' ').slice(0, 140);
     const busy = /429|rate|limit|capacity|neurons|quota/i.test(m);
-    return json({ error: busy ? 'busy' : 'ai_failed', message: busy ? "ALLY's free brain is very busy or has reached today's free limit. Please try again later." : 'ALLY could not answer right now. Please try again.' }, busy ? 429 : 502);
+    return json({ error: busy ? 'busy' : 'ai_failed', message: busy ? "ALLY's free brain is very busy or has reached today's free limit. Please try again later." : 'ALLY could not answer right now. Please try again.', detail }, busy ? 429 : 502);
   }
 }
 
