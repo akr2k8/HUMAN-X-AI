@@ -158,12 +158,64 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         // on small screens the chat covers ALLY completely, so do not waste battery drawing her
         const layerOn = () => document.documentElement.dataset.layer === '3' && !document.hidden &&
           !(document.documentElement.dataset.chat === '1' && window.innerWidth < 1400);
+        // ----- looking at the visitor: neck + head follow the pointer (the eyes are painted on the face screen, so they move with the head) -----
+        const neck = ally.getObjectByName('mixamorigNeck');
+        const head = ally.getObjectByName('mixamorigHead');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const ptr = { x: 0, y: 0, active: false, at: 0 };   // pointer position in screen coordinates (-1..1)
+        const gaze = { yaw: 0, pitch: 0, w: 1 };            // what is applied now (smoothed)
+        const onMove = (e: PointerEvent) => { ptr.x = (e.clientX / window.innerWidth) * 2 - 1; ptr.y = -((e.clientY / window.innerHeight) * 2 - 1); ptr.active = true; ptr.at = performance.now(); };
+        const onLeave = () => { ptr.active = false; };
+        const onOut = (e: MouseEvent) => { if (!e.relatedTarget) ptr.active = false; };
+        window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('pointerdown', onMove, { passive: true });
+        document.addEventListener('mouseleave', onLeave);
+        window.addEventListener('mouseout', onOut);
+        window.addEventListener('blur', onLeave);
+        // clips where the head must obey the animation (lying, sleeping, getting up, kicking)
+        const NO_LOOK = new Set(['sleep', 'lieDown', 'layingpose', 'standup', 'kick']);
+        const D = Math.PI / 180;
+        const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qp = new THREE.Quaternion(), qd = new THREE.Quaternion();
+        const ax = new THREE.Vector3(0, 1, 0), ay = new THREE.Vector3(1, 0, 0), hp = new THREE.Vector3();
+        const turn = (bone: import('three').Object3D, yaw: number, pitch: number) => {
+          // rotate the bone by a world-space yaw/pitch on top of whatever the animation set
+          bone.parent!.getWorldQuaternion(qp);
+          qd.setFromAxisAngle(ax, yaw); qb.setFromAxisAngle(ay, pitch); qd.multiply(qb);
+          qa.copy(qp).invert().multiply(qd).multiply(qp);
+          bone.quaternion.premultiply(qa);
+        };
+        const debug = location.search.includes('gazedebug');
+        const applyGaze = (dt: number) => {
+          if (!neck || !head || reduce) return;
+          // a pointer that has not moved for 6 s counts as gone: gaze returns gently to the front
+          const live = ptr.active && performance.now() - ptr.at < 6000;
+          let ty = 0, tp = 0;
+          if (live) {
+            head.getWorldPosition(hp); hp.project(cam);
+            const dx = ptr.x - hp.x, dy = ptr.y - hp.y;
+            ty = Math.max(-42, Math.min(42, dx * 48)) * D;          // left/right, limited to a natural turn
+            tp = -Math.max(-14, Math.min(22, dy * 32)) * D;          // up is negative here; looking down is limited most
+          }
+          const k = 1 - Math.exp(-dt * (live ? 5 : 2.2));             // smooth, slower when going back to the front
+          gaze.yaw += (ty - gaze.yaw) * k; gaze.pitch += (tp - gaze.pitch) * k;
+          const want = NO_LOOK.has(currentName) ? 0 : currentName === 'dance' ? 0.4 : currentName === 'thinking' ? 0.6 : 1;
+          gaze.w += (want - gaze.w) * (1 - Math.exp(-dt * 6));
+          if (gaze.w < 0.01) return;
+          ally.updateMatrixWorld(true);
+          turn(neck, gaze.yaw * 0.4 * gaze.w, gaze.pitch * 0.35 * gaze.w);
+          neck.updateMatrixWorld(true);
+          turn(head, gaze.yaw * 0.6 * gaze.w, gaze.pitch * 0.65 * gaze.w);
+          if (debug) el.dataset.gaze = `${(gaze.yaw / D).toFixed(1)},${(gaze.pitch / D).toFixed(1)},${gaze.w.toFixed(2)}`;
+        };
+
         const clock = new THREE.Clock();
         let raf = 0;
         const frame = () => {
           raf = requestAnimationFrame(frame);
           if (!layerOn()) { clock.getDelta(); return; }
-          mixer.update(Math.min(clock.getDelta(), 0.05));
+          const dt = Math.min(clock.getDelta(), 0.05);
+          mixer.update(dt);
+          applyGaze(dt);
           renderer.render(scene, cam);
         };
         frame();
@@ -172,6 +224,8 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         cleanup = () => {
           cancelAnimationFrame(raf); clearTimeout(extraTimer);
           window.removeEventListener('resize', layout); mo.disconnect();
+          window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onMove);
+          document.removeEventListener('mouseleave', onLeave); window.removeEventListener('mouseout', onOut); window.removeEventListener('blur', onLeave);
           mixer.stopAllAction();
           scene.traverse((o) => {
             const m = o as import('three').Mesh;
