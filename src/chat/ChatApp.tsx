@@ -12,14 +12,10 @@ const CHIPS: [string, string][] = [
   ['💡 What is HUMAN X AI?', 'What is HUMAN X AI?'],
   ['✨ Help me learn', 'Help me learn something new today. Ask me what I am curious about.'],
 ];
+import { speak, loadSetting } from '../voice/allyVoice';
 const uid = () => Math.random().toString(36).slice(2);
 
-function speak(text: string) {
-  if (!('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(text.replace(/[*_`#]/g, ''));
-  u.pitch = 1.8; u.rate = 1.02;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
-}
+const sayAloud = (text: string) => speak(text.replace(/[*_`#]/g, ''), loadSetting());
 
 type Panel = null | 'profile' | 'subs' | 'settings';
 
@@ -77,7 +73,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
       let acc = '';
       await api.streamChat(base.map((m) => ({ role: m.role, content: m.content })), (t) => { acc += t; setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: acc } : x))); }, ctl.signal);
       if (id) api.saveMessage(userId, id, 'assistant', acc);
-      if (aloud) speak(acc);
+      if (aloud) sayAloud(acc);
       setCredits(await api.getCredits());
     } catch (e) {
       if ((e as Error).name === 'AbortError') { setMsgs((m) => m.filter((x) => x.id !== ai.id || x.content)); }

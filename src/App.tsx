@@ -3,6 +3,7 @@ import MainLayout from './layouts/MainLayout';
 import Scene from './components/Scene';
 import Home from './pages/Home';
 import Intro from './pages/Intro';
+import VoiceLab from './pages/VoiceLab';
 
 // intro: film only. entering: film fades out while the camera pushes into the
 // homepage world. home: settled.
@@ -10,6 +11,7 @@ type Phase = 'intro' | 'entering' | 'home';
 
 export default function App() {
   const [phase, setPhase] = useState<Phase>('intro');
+  if (typeof location !== 'undefined' && location.hash === '#voicelab') return <VoiceLab />;
 
   useEffect(() => {
     if (phase !== 'entering') return;
