@@ -3,11 +3,25 @@ import type { Msg, Provider } from './types';
 // Cloudflare Workers AI (free daily allowance). Key-less: it uses the "AI" binding set in wrangler.jsonc.
 type AiBinding = { run: (model: string, input: unknown, opts?: unknown) => Promise<unknown> };
 
-export function workersAI(ai: AiBinding, model: string): Provider {
+// `models` is a list: if one is removed or unavailable, the next one is tried.
+export function workersAI(ai: AiBinding, models: string[]): Provider {
   return {
-    name: 'workers-ai:' + model,
+    name: 'workers-ai:' + models[0],
     async stream(messages: Msg[]) {
-      const out = (await ai.run(model, { messages, stream: true, max_tokens: 900, temperature: 0.6 })) as ReadableStream<Uint8Array> | { response?: string };
+      let out: ReadableStream<Uint8Array> | { response?: string } | undefined;
+      let lastErr: unknown;
+      for (const model of models) {
+        try {
+          out = (await ai.run(model, { messages, stream: true, max_tokens: 900, temperature: 0.6 })) as ReadableStream<Uint8Array> | { response?: string };
+          break;
+        } catch (e) {
+          lastErr = e;
+          const m = String((e as Error)?.message || e);
+          if (!/deprecat|not found|no such model|unknown model|5028|5007|5006/i.test(m)) throw e; // real problem: stop
+          console.error('Model unavailable, trying next:', model, m.slice(0, 120));
+        }
+      }
+      if (!out) throw lastErr;
       if (!(out instanceof ReadableStream)) {
         const text = (out as { response?: string })?.response ?? '';
         return new ReadableStream<string>({ start(c) { if (text) c.enqueue(text); c.close(); } });

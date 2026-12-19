@@ -7,7 +7,7 @@ interface Env {
   AI: { run: (model: string, input: unknown, opts?: unknown) => Promise<unknown> };
   SUPABASE_URL: string;
   SUPABASE_PUBLISHABLE_KEY?: string; // optional; the website also sends its public key (public by design, not a secret)
-  AI_MODEL?: string;
+  AI_MODELS?: string;
   DAILY_CHAT_LIMIT?: string;
 }
 
@@ -16,7 +16,7 @@ const json = (o: unknown, status = 200) =>
 
 /** Which AI answers. To switch provider later, change only this function. */
 function pickProvider(env: Env): Provider {
-  return workersAI(env.AI, env.AI_MODEL || '@cf/meta/llama-3.1-8b-instruct-fp8');
+  return workersAI(env.AI, (env.AI_MODELS || '@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/meta/llama-3.3-70b-instruct-fp8-fast').split(',').map((s) => s.trim()).filter(Boolean));
 }
 
 async function who(env: Env, token: string, key: string): Promise<{ id: string } | null> {
