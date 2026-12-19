@@ -135,9 +135,15 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
           cam.aspect = w / h;
           const wide = w / h > 1;
           // ALLY stands on the pedestal of the habitat picture (feet at fy)
-          const frac = wide ? 0.5 : 0.32;       // ALLY's height as a share of the screen
-          const fy = wide ? 0.75 : 0.595;
-          const cx = wide ? 0.72 : 0.5, cy = fy - frac / 2;
+          const chatOpen = document.documentElement.dataset.chat === '1' && w >= 1400;
+          let frac = wide ? 0.5 : 0.32;         // ALLY's height as a share of the screen
+          let fy = wide ? 0.75 : 0.595;
+          let cx = wide ? 0.72 : 0.5;
+          if (chatOpen) { // chat open on a big screen: ALLY stands in the free space between the menu and the chat
+            frac = 0.5; fy = 0.88;
+            cx = (250 + (w - 250 - 290 - 620) / 2) / w;
+          }
+          const cy = fy - frac / 2;
           const d = 1.12 / frac / (2 * Math.tan((cam.fov * Math.PI) / 360));
           cam.position.set(0, 0.55, d); cam.lookAt(0, 0.55, 0);
           cam.setViewOffset(w, h, -(cx - 0.5) * w, (0.5 - cy) * h, w, h);
@@ -145,9 +151,13 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         };
         layout();
         window.addEventListener('resize', layout);
+        const mo = new MutationObserver(layout);
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat'] });
 
         // ----- draw only while layer 3 is visible -----
-        const layerOn = () => document.documentElement.dataset.layer === '3' && !document.hidden;
+        // on small screens the chat covers ALLY completely, so do not waste battery drawing her
+        const layerOn = () => document.documentElement.dataset.layer === '3' && !document.hidden &&
+          !(document.documentElement.dataset.chat === '1' && window.innerWidth < 1400);
         const clock = new THREE.Clock();
         let raf = 0;
         const frame = () => {
@@ -161,7 +171,7 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
 
         cleanup = () => {
           cancelAnimationFrame(raf); clearTimeout(extraTimer);
-          window.removeEventListener('resize', layout);
+          window.removeEventListener('resize', layout); mo.disconnect();
           mixer.stopAllAction();
           scene.traverse((o) => {
             const m = o as import('three').Mesh;
