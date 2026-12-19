@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 
+import { habitatLayout } from './habitat';
+
 const Ally3D = lazy(() => import('./Ally3D'));
 
 /**
@@ -21,6 +23,7 @@ const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
 export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: AllyMode; arrive?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
+  const still = useRef<HTMLImageElement>(null);
   const vids = [useRef<HTMLVideoElement>(null), useRef<HTMLVideoElement>(null)];
   const front = useRef(0); // which video element is showing
   const missing = useRef(new Set<string>());
@@ -93,6 +96,22 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
     return () => mo.disconnect();
   }, [play, next, engine]);
 
+  // place the habitat picture so its platform is exactly where ALLY's feet will be (same maths as the 3D ALLY uses)
+  useEffect(() => {
+    const place = () => {
+      const st = box.current, im = still.current;
+      if (!st || !im) return;
+      const w = st.clientWidth || window.innerWidth, h = st.clientHeight || window.innerHeight;
+      const L = habitatLayout(w, h, document.documentElement.dataset.chat === '1' && w >= 1400);
+      im.style.left = L.rect.x + 'px'; im.style.top = L.rect.y + 'px'; im.style.width = L.rect.w + 'px'; im.style.height = L.rect.h + 'px';
+    };
+    place();
+    window.addEventListener('resize', place);
+    const mo = new MutationObserver(place);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat'] });
+    return () => { window.removeEventListener('resize', place); mo.disconnect(); };
+  }, []);
+
   useEffect(() => {
     const html = document.documentElement;
     const look = () => { if (html.dataset.layer === '3') setWoke(true); };
@@ -123,7 +142,7 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
   return (
     <div ref={box} className="ally-stage" role="img" aria-label="ALLY, the white robot, in its home">
       <picture>
-        <img src="/images/ally-home-wide.webp" alt="" className="ally-still" decoding="async" />
+        <img ref={still} src="/images/ally-home-wide.webp" alt="" className="ally-still" decoding="async" />
       </picture>
       {engine === '3d' && woke && (
         <Suspense fallback={null}>
