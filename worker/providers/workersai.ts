@@ -1,0 +1,33 @@
+import type { Msg, Provider } from './types';
+
+// Cloudflare Workers AI (free daily allowance). Key-less: it uses the "AI" binding set in wrangler.jsonc.
+type AiBinding = { run: (model: string, input: unknown, opts?: unknown) => Promise<unknown> };
+
+export function workersAI(ai: AiBinding, model: string): Provider {
+  return {
+    name: 'workers-ai:' + model,
+    async stream(messages: Msg[]) {
+      const out = (await ai.run(model, { messages, stream: true, max_tokens: 900, temperature: 0.6 })) as ReadableStream<Uint8Array> | { response?: string };
+      if (!(out instanceof ReadableStream)) {
+        const text = (out as { response?: string })?.response ?? '';
+        return new ReadableStream<string>({ start(c) { if (text) c.enqueue(text); c.close(); } });
+      }
+      // Workers AI sends server-sent events:  data: {"response":"Hel"}  ...  data: [DONE]
+      const dec = new TextDecoder();
+      let buf = '';
+      return out.pipeThrough(new TransformStream<Uint8Array, string>({
+        transform(chunk, ctl) {
+          buf += dec.decode(chunk, { stream: true });
+          let i: number;
+          while ((i = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+            if (!line.startsWith('data:')) continue;
+            const d = line.slice(5).trim();
+            if (!d || d === '[DONE]') continue;
+            try { const j = JSON.parse(d); const t = j.response ?? j.choices?.[0]?.delta?.content; if (t) ctl.enqueue(t); } catch { /* partial line */ }
+          }
+        },
+      }));
+    },
+  };
+}

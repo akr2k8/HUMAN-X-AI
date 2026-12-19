@@ -317,3 +317,17 @@ html[data-layer="3"] .ally-stage { opacity: 1; }
 #ally > :not(.ally-stage) { position: relative; z-index: 2; }
 /* phone: the habitat picture is dimmed and softened so the text reads clearly */
 @media (max-aspect-ratio: 1/1) { .ally-still { filter: brightness(.7) saturate(1.1); } }
+
+/* chat layer */
+/* big screens: the space between the menu and the chat is see-through so ALLY stands there; smaller screens: solid */
+.chat-root { background: #05060a; }
+@media (min-width: 1400px) {
+  .chat-root { background: transparent; }
+  /* hide the page text behind the chat, move the habitat so ALLY's pedestal is on the left, no dark side-gradient */
+  html[data-chat="1"] #ally > :not(.ally-stage) { visibility: hidden; }
+  html[data-chat="1"] .ally-stage { z-index: 60; opacity: 1; }
+  html[data-chat="1"] .ally-still { left: -46%; filter: brightness(.5) blur(3px) saturate(1.1); }
+  html[data-chat="1"] .ally-shade { background: linear-gradient(0deg, rgba(5,6,10,.5), transparent 40%); }
+}
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; background: currentColor; animation: dotpulse 1s infinite ease-in-out; }
+@keyframes dotpulse { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1.1); } }
