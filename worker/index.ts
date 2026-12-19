@@ -1,0 +1,90 @@
+import { workersAI } from './providers/workersai';
+import type { Msg, Provider } from './providers/types';
+import { ALLY_SYSTEM } from './prompt';
+
+interface Env {
+  ASSETS: { fetch: (r: Request) => Promise<Response> };
+  AI: { run: (model: string, input: unknown, opts?: unknown) => Promise<unknown> };
+  SUPABASE_URL: string;
+  SUPABASE_PUBLISHABLE_KEY?: string; // optional; the website also sends its public key (public by design, not a secret)
+  AI_MODEL?: string;
+  DAILY_CHAT_LIMIT?: string;
+}
+
+const json = (o: unknown, status = 200) =>
+  new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+/** Which AI answers. To switch provider later, change only this function. */
+function pickProvider(env: Env): Provider {
+  return workersAI(env.AI, env.AI_MODEL || '@cf/meta/llama-3.1-8b-instruct-fp8');
+}
+
+async function who(env: Env, token: string, key: string): Promise<{ id: string } | null> {
+  const r = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, { headers: { authorization: `Bearer ${token}`, apikey: key } });
+  if (!r.ok) return null;
+  const u = (await r.json()) as { id?: string };
+  return u.id ? { id: u.id } : null;
+}
+
+async function rpc(env: Env, token: string, key: string, name: string, body: unknown) {
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, apikey: key, 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(`rpc ${name} ${r.status}`);
+  return r.json();
+}
+
+async function chat(req: Request, env: Env): Promise<Response> {
+  const token = (req.headers.get('authorization') || '').replace(/^Bearer /i, '');
+  if (!token) return json({ error: 'not_signed_in', message: 'Please sign in to chat with ALLY.' }, 401);
+  const key = env.SUPABASE_PUBLISHABLE_KEY || req.headers.get('x-public-key') || '';
+  if (!key) return json({ error: 'bad_request', message: 'Bad request.' }, 400);
+  const user = await who(env, token, key).catch(() => null);
+  if (!user) return json({ error: 'not_signed_in', message: 'Your session ended. Please sign in again.' }, 401);
+
+  let body: { messages?: Msg[] };
+  try { body = await req.json(); } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
+  // keep only the last turns, only user/assistant roles, and cap the size
+  const turns = (body.messages || [])
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .slice(-14)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
+  if (!turns.length || turns[turns.length - 1].role !== 'user') return json({ error: 'bad_request', message: 'Say something first.' }, 400);
+
+  // daily limit is counted in the database, by the server
+  const limit = Number(env.DAILY_CHAT_LIMIT) || 40;
+  let q: { ok: boolean; reason?: string; used?: number; limit?: number };
+  try { q = (await rpc(env, token, key, 'use_chat_message', { p_limit: limit })) as typeof q; }
+  catch { return json({ error: 'unavailable', message: 'ALLY cannot check your daily limit right now. Please try again in a minute.' }, 503); }
+  if (!q.ok) {
+    if (q.reason === 'limit') return json({ error: 'limit', message: `You have used all ${limit} messages for today. They reset at midnight (India time).` }, 429);
+    return json({ error: 'not_signed_in', message: 'Please sign in again.' }, 401);
+  }
+
+  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM }, ...turns];
+  try {
+    const text = await pickProvider(env).stream(messages, req.signal);
+    const enc = new TextEncoder();
+    const out = text.pipeThrough(new TransformStream<string, Uint8Array>({
+      transform(t, c) { c.enqueue(enc.encode(`data: ${JSON.stringify({ t })}\n\n`)); },
+      flush(c) { c.enqueue(enc.encode('data: [DONE]\n\n')); },
+    }));
+    return new Response(out, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-used': String(q.used ?? ''), 'x-limit': String(limit) } });
+  } catch (e) {
+    const m = String((e as Error)?.message || e);
+    const busy = /429|rate|limit|capacity|neurons|quota/i.test(m);
+    return json({ error: busy ? 'busy' : 'ai_failed', message: busy ? "ALLY's free brain is very busy or has reached today's free limit. Please try again later." : 'ALLY could not answer right now. Please try again.' }, busy ? 429 : 502);
+  }
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    if (url.pathname === '/api/chat' && req.method === 'POST') return chat(req, env);
+    if (url.pathname === '/api/health') return json({ ok: true });
+    if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
+    return env.ASSETS.fetch(req);
+  },
+};
