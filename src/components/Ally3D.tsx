@@ -1,0 +1,187 @@
+import { useEffect, useRef } from 'react';
+import type { AllyMode } from './AllyPlayer';
+
+/**
+ * The real 3D ALLY. One model (/models/ally/ally.glb) + small animation-only files (/models/ally/anim/*.glb).
+ * three.js is loaded only when this component mounts (it is a separate download).
+ * Draws only while layer 3 is on screen. Calls onFail() if the phone cannot do WebGL, so the video clips take over.
+ */
+const BASE = '/models/ally/';
+const SCALE = 100; // the exported files are in different units; this makes ALLY ~1.09 tall
+const LOOPING = new Set(['idle', 'listening', 'thinking', 'talking', 'sleep', 'sad', 'sad2', 'happy']);
+// small, friendly things ALLY does while nobody is talking to her
+const IDLE_EXTRAS = ['happy', 'wave2', 'thumbsup'];
+const MODE_CLIP: Record<AllyMode, string> = { life: 'idle', listen: 'listening', think: 'thinking', talk: 'talking' };
+
+export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMode; arrive: boolean; onReady: () => void; onFail: () => void }) {
+  const holder = useRef<HTMLDivElement>(null);
+  const api = useRef<{ setMode: (m: AllyMode) => void } | null>(null);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+
+  useEffect(() => {
+    let dead = false;
+    let cleanup = () => {};
+    (async () => {
+      try {
+        const el = holder.current!;
+        const probe = document.createElement('canvas');
+        if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
+        const mem = (navigator as unknown as { deviceMemory?: number }).deviceMemory;
+        if (mem && mem < 2) throw new Error('low memory');
+
+        const THREE = await import('three');
+        const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+        if (dead) return;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mem && mem <= 4 ? 1.25 : 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        el.appendChild(renderer.domElement);
+        const scene = new THREE.Scene();
+        scene.add(new THREE.HemisphereLight(0xdfeaff, 0x203050, 2.1));
+        const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 4, 3); scene.add(key);
+        const rim = new THREE.DirectionalLight(0x4fd8e8, 2.0); rim.position.set(-3, 2, -2); scene.add(rim);
+        const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+
+        const loader = new GLTFLoader();
+        const gltf = await loader.loadAsync(BASE + 'ally.glb');
+        if (dead) return;
+        const ally = gltf.scene;
+        ally.scale.setScalar(SCALE);
+        ally.traverse((o) => { o.frustumCulled = false; });
+        scene.add(ally);
+        const mixer = new THREE.AnimationMixer(ally);
+
+        // soft contact shadow so ALLY stands on the floor
+        const sc = document.createElement('canvas'); sc.width = sc.height = 64;
+        const g = sc.getContext('2d')!; const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+        gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+        const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+        shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; scene.add(shadow);
+
+        // ----- animation controller -----
+        const clips = new Map<string, import('three').AnimationClip>();
+        const loading = new Map<string, Promise<import('three').AnimationClip | null>>();
+        const getClip = (name: string) => {
+          if (clips.has(name)) return Promise.resolve(clips.get(name)!);
+          if (!loading.has(name)) {
+            loading.set(name, loader.loadAsync(`${BASE}anim/${name}.glb`).then((a) => {
+              const c = a.animations[0];
+              // keep ALLY in place: remove sideways drift of the hips
+              for (const t of c.tracks) {
+                if (/Hips\.position$/.test(t.name)) {
+                  const v = t.values;
+                  for (let i = 0; i < v.length; i += 3) { v[i] = v[0]; v[i + 2] = v[2]; }
+                }
+              }
+              clips.set(name, c);
+              return c;
+            }).catch(() => null));
+          }
+          return loading.get(name)!;
+        };
+        let current: import('three').AnimationAction | null = null;
+        let currentName = '';
+        let token = 0;
+        const play = async (name: string, after?: string) => {
+          const my = ++token;
+          const clip = (await getClip(name)) || (await getClip('idle'));
+          if (!clip || dead || my !== token) return;
+          const a = mixer.clipAction(clip);
+          const loop = LOOPING.has(name);
+          a.reset(); a.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1); a.clampWhenFinished = true;
+          if (current && current !== a) current.fadeOut(0.35);
+          a.fadeIn(0.35).play();
+          current = a; currentName = name;
+          if (!loop) {
+            const onDone = (e: { action: import('three').AnimationAction }) => {
+              if (e.action !== a) return;
+              mixer.removeEventListener('finished', onDone as never);
+              if (my === token) play(after || MODE_CLIP[modeRef.current]);
+            };
+            mixer.addEventListener('finished', onDone as never);
+          }
+        };
+        const setMode = (m: AllyMode) => { play(MODE_CLIP[m]); };
+        api.current = { setMode };
+
+        await getClip('idle');
+        if (dead) return;
+        // arriving through the gateway: jump, wave, then settle
+        if (arrive) { getClip('wave'); play('jump', 'wave'); } else play(MODE_CLIP[modeRef.current]);
+        // preload the few clips used soon, quietly
+        ['talking', 'listening', 'thinking'].forEach((n) => setTimeout(() => getClip(n), 2500));
+
+        // random small idle moments, only in life mode and only while idling
+        let extraTimer = 0;
+        const scheduleExtra = () => {
+          extraTimer = window.setTimeout(() => {
+            if (modeRef.current === 'life' && currentName === 'idle' && layerOn()) {
+              const pick = IDLE_EXTRAS[Math.floor(Math.random() * IDLE_EXTRAS.length)];
+              play(pick, 'idle');
+              if (LOOPING.has(pick)) window.setTimeout(() => modeRef.current === 'life' && currentName === pick && play('idle'), 4000);
+            }
+            scheduleExtra();
+          }, 9000 + Math.random() * 8000);
+        };
+        scheduleExtra();
+
+        // ----- layout: phone = ALLY in the upper middle, computer = ALLY on the right -----
+        const layout = () => {
+          const w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
+          renderer.setSize(w, h, false);
+          renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+          cam.aspect = w / h;
+          const wide = w / h > 1;
+          // ALLY stands on the pedestal of the habitat picture (feet at fy)
+          const frac = wide ? 0.5 : 0.32;       // ALLY's height as a share of the screen
+          const fy = wide ? 0.75 : 0.595;
+          const cx = wide ? 0.72 : 0.5, cy = fy - frac / 2;
+          const d = 1.12 / frac / (2 * Math.tan((cam.fov * Math.PI) / 360));
+          cam.position.set(0, 0.55, d); cam.lookAt(0, 0.55, 0);
+          cam.setViewOffset(w, h, -(cx - 0.5) * w, (0.5 - cy) * h, w, h);
+          cam.updateProjectionMatrix();
+        };
+        layout();
+        window.addEventListener('resize', layout);
+
+        // ----- draw only while layer 3 is visible -----
+        const layerOn = () => document.documentElement.dataset.layer === '3' && !document.hidden;
+        const clock = new THREE.Clock();
+        let raf = 0;
+        const frame = () => {
+          raf = requestAnimationFrame(frame);
+          if (!layerOn()) { clock.getDelta(); return; }
+          mixer.update(Math.min(clock.getDelta(), 0.05));
+          renderer.render(scene, cam);
+        };
+        frame();
+        onReady();
+
+        cleanup = () => {
+          cancelAnimationFrame(raf); clearTimeout(extraTimer);
+          window.removeEventListener('resize', layout);
+          mixer.stopAllAction();
+          scene.traverse((o) => {
+            const m = o as import('three').Mesh;
+            m.geometry?.dispose();
+            const mat = m.material as import('three').MeshStandardMaterial | undefined;
+            if (mat) { mat.map?.dispose(); mat.dispose?.(); }
+          });
+          renderer.dispose(); renderer.forceContextLoss();
+          renderer.domElement.remove();
+        };
+        if (dead) cleanup();
+      } catch (e) {
+        if (!dead) onFail();
+      }
+    })();
+    return () => { dead = true; cleanup(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => { api.current?.setMode(mode); }, [mode]);
+
+  return <div ref={holder} className="ally-3d" aria-hidden="true" />;
+}
