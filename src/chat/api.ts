@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabase';
 export type Role = 'user' | 'assistant';
 export interface Msg { id: string; role: Role; content: string; error?: boolean }
 export interface Conv { id: string; title: string; updated_at: string }
-export interface Credits { balance: number; resets_at: string }
+export interface Credits { balance: number; per_image: number; free_grant: number }
 
 const KEY = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined;
 

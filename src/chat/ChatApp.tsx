@@ -13,7 +13,6 @@ const CHIPS: [string, string][] = [
   ['✨ Help me learn', 'Help me learn something new today. Ask me what I am curious about.'],
 ];
 const uid = () => Math.random().toString(36).slice(2);
-const hoursLeft = (iso: string) => Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 3600000));
 
 function speak(text: string) {
   if (!('speechSynthesis' in window)) return;
@@ -118,7 +117,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
       <div className="text-xs text-white/60">Free Credits</div>
       <div className="mt-1 flex items-end gap-2"><span className="font-display text-4xl text-gold">{credits ? credits.balance : '–'}</span><span className="pb-1 text-xs text-white/50">/ 20</span></div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan" style={{ width: `${credits ? Math.min(100, (credits.balance / 20) * 100) : 0}%` }} /></div>
-      <div className="mt-2 text-[11px] text-white/50">{credits ? `${Math.floor(credits.balance / 4)} image(s) · refreshes in about ${hoursLeft(credits.resets_at)}h` : 'Credits could not load.'}</div>
+      <div className="mt-2 text-[11px] text-white/50">{credits ? `${Math.floor(credits.balance / credits.per_image)} image(s) left · one-time free gift, no refresh` : 'Credits could not load.'}</div>
     </div>
   );
   const Tools = (
