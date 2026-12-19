@@ -21,7 +21,7 @@ export default function AllySection({ arrive }: { arrive: boolean }) {
           <p className="reveal mt-3 max-w-xl font-light leading-relaxed text-white/70">
             A friendly AI assistant designed to help you learn, explore, create and discover.
           </p>
-          <ul className="reveal mt-5 space-y-2 font-light text-white/75">
+          <ul className="reveal mt-5 hidden space-y-2 sm:block font-light text-white/75">
             <li>• Answers your questions and explains ideas simply</li>
             <li>• Helps you learn and explore</li>
             <li>• Guides you around AKR Genesis and HUMAN X AI</li>

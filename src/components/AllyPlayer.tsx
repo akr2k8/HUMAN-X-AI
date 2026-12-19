@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+
+const Ally3D = lazy(() => import('./Ally3D'));
 
 /**
  * ALLY lives in her habitat. Short clips (all start and end in the same pose)
@@ -27,6 +29,11 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
   const idleCount = useRef(0);
   const modeRef = useRef(mode);
   const [shown, setShown] = useState(0);
+  // '3d' = real 3D ALLY; 'video' = fallback clips when the phone can't do 3D
+  const [engine, setEngine] = useState<'3d' | 'video'>('3d');
+  const [woke, setWoke] = useState(false); // 3D downloads only after the visitor first reaches layer 3
+  const engineRef = useRef<'3d' | 'video'>('3d');
+  engineRef.current = engine;
     modeRef.current = mode;
 
   const next = useCallback((): string => {
@@ -71,6 +78,7 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
     const check = () => {
       const v = html.dataset.layer === '3';
       if (v === visible.current) return;
+      if (engineRef.current !== 'video') { visible.current = v; return; }
       visible.current = v;
       const cur = vids[front.current].current;
       if (v) {
@@ -78,16 +86,27 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
         else if (!cur?.src) play(next());
       } else cur?.pause();
     };
+    if (engine === 'video') visible.current = false; // 3D failed: start the clips if the layer is showing
     const mo = new MutationObserver(check);
     mo.observe(html, { attributes: true, attributeFilter: ['data-layer'] });
     check();
     return () => mo.disconnect();
-  }, [play, next]);
+  }, [play, next, engine]);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const look = () => { if (html.dataset.layer === '3') setWoke(true); };
+    const mo = new MutationObserver(look);
+    mo.observe(html, { attributes: true, attributeFilter: ['data-layer'] });
+    look();
+    return () => mo.disconnect();
+  }, []);
 
   // chat mode change: switch at once
   useEffect(() => {
-    if (visible.current) play(next());
-  }, [mode, play, next]);
+    if (engine === 'video' && visible.current) play(next());
+  }, [mode, play, next, engine]);
+
 
   const onEnded = (i: number) => {
     if (i !== front.current || !visible.current) return;
@@ -104,10 +123,14 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
   return (
     <div ref={box} className="ally-stage" role="img" aria-label="ALLY, the white robot, in its home">
       <picture>
-        <source media="(min-aspect-ratio: 1/1)" srcSet="/images/ally-home-wide.webp" />
-        <img src="/images/ally-home.webp" alt="" className="ally-still" decoding="async" />
+        <img src="/images/ally-home-wide.webp" alt="" className="ally-still" decoding="async" />
       </picture>
-      <div className="ally-vids">
+      {engine === '3d' && woke && (
+        <Suspense fallback={null}>
+          <Ally3D mode={mode} arrive={arrive} onReady={() => {}} onFail={() => { setEngine('video') }} />
+        </Suspense>
+      )}
+      <div className="ally-vids" style={{ display: engine === 'video' ? undefined : 'none' }}>
         {[0, 1].map((i) => (
           <video
             key={i}
