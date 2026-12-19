@@ -30,7 +30,7 @@ export async function streamChat(history: { role: Role; content: string }[], onT
   }
   if (!res.ok) {
     let m = 'ALLY could not answer right now. Please try again.', c = 'failed';
-    try { const j = await res.json(); m = j.message || m; c = j.error || c; } catch { /* not json */ }
+    try { const j = await res.json(); m = j.message || m; c = j.error || c; if (j.detail) m += ' [' + j.detail + ']'; } catch { /* not json */ }
     throw new ChatError(m, c);
   }
   const reader = res.body?.getReader();
