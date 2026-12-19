@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { AllyMode } from './AllyPlayer';
+import { ALLY_HEIGHT_UNITS, habitatLayout } from './habitat';
 
 /**
  * The real 3D ALLY. One model (/models/ally/ally.glb) + small animation-only files (/models/ally/anim/*.glb).
@@ -127,27 +128,39 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         };
         scheduleExtra();
 
-        // ----- layout: phone = ALLY in the upper middle, computer = ALLY on the right -----
+        // ----- layout: ALLY's feet go exactly on the platform's surface (same maths as the habitat picture, see habitat.ts) -----
+        const footGlow = (() => {
+          const c = document.createElement('canvas'); c.width = c.height = 64;
+          const x = c.getContext('2d')!; const g2 = x.createRadialGradient(32, 32, 1, 32, 32, 30);
+          g2.addColorStop(0, 'rgba(120,230,255,.55)'); g2.addColorStop(.5, 'rgba(79,216,232,.16)'); g2.addColorStop(1, 'rgba(79,216,232,0)');
+          x.fillStyle = g2; x.fillRect(0, 0, 64, 64);
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+          m.rotation.x = -Math.PI / 2; m.position.y = 0.003; scene.add(m); return m;
+        })();
+        void footGlow; // soft light from the platform on the floor around her feet (a cheap stand-in for a mirror reflection)
+        const pitch = 10 * Math.PI / 180;               // the picture is seen from slightly above
+        const fv = new THREE.Vector3();
+        const toPx = (y: number, w: number, h: number) => { fv.set(0, y, 0).project(cam); return { x: (fv.x * 0.5 + 0.5) * w, y: (-fv.y * 0.5 + 0.5) * h }; };
         const layout = () => {
           const w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
           renderer.setSize(w, h, false);
           renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
-          cam.aspect = w / h;
-          const wide = w / h > 1;
-          // ALLY stands on the pedestal of the habitat picture (feet at fy)
           const chatOpen = document.documentElement.dataset.chat === '1' && w >= 1400;
-          let frac = wide ? 0.5 : 0.32;         // ALLY's height as a share of the screen
-          let fy = wide ? 0.75 : 0.595;
-          let cx = wide ? 0.72 : 0.5;
-          if (chatOpen) { // chat open on a big screen: ALLY stands in the free space between the menu and the chat
-            frac = 0.5; fy = 0.88;
-            cx = (250 + (w - 250 - 290 - 620) / 2) / w;
+          const L = habitatLayout(w, h, chatOpen);
+          cam.aspect = w / h; cam.clearViewOffset();
+          // 1) distance so that ALLY's height on screen equals L.allyPx (two passes; perspective makes it not exactly linear)
+          let d = (ALLY_HEIGHT_UNITS * h) / (2 * L.allyPx * Math.tan((cam.fov * Math.PI) / 360));
+          for (let i = 0; i < 3; i++) {
+            cam.position.set(0, 0.55 + d * Math.sin(pitch), d * Math.cos(pitch)); cam.lookAt(0, 0.55, 0);
+            cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+            const px = toPx(0, w, h).y - toPx(ALLY_HEIGHT_UNITS, w, h).y;
+            d *= px / L.allyPx;
           }
-          const cy = fy - frac / 2;
-          const d = 1.12 / frac / (2 * Math.tan((cam.fov * Math.PI) / 360));
-          cam.position.set(0, 0.55, d); cam.lookAt(0, 0.55, 0);
-          cam.setViewOffset(w, h, -(cx - 0.5) * w, (0.5 - cy) * h, w, h);
+          // 2) slide the whole view so the point between her feet lands exactly on the platform centre
+          const f = toPx(0, w, h);
+          cam.setViewOffset(w, h, -(L.feet.x - f.x), -(L.feet.y - f.y), w, h);
           cam.updateProjectionMatrix();
+          if (location.search.includes('gazedebug')) { const f2 = toPx(0, w, h), t2 = toPx(ALLY_HEIGHT_UNITS, w, h); el.dataset.feet = [f2.x, f2.y, t2.y, L.feet.x, L.feet.y, L.allyPx].map((n) => n.toFixed(1)).join(','); }
         };
         layout();
         window.addEventListener('resize', layout);
