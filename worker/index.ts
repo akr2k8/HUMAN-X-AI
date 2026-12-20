@@ -2,6 +2,7 @@ import { workersAI } from './providers/workersai';
 import type { Msg, Provider } from './providers/types';
 import { ALLY_SYSTEM } from './prompt';
 import { isHard } from './route';
+import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
 import { buildQuery, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
@@ -59,12 +60,15 @@ async function chat(req: Request, env: Env): Promise<Response> {
 
   let body: { messages?: Msg[]; now?: string; tz?: string; name?: string };
   try { body = await req.json(); } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
-  // keep only the last turns, only user/assistant roles, and cap the size
-  const turns = (body.messages || [])
+  // keep only user/assistant roles and the last turns. Text is NEVER cut silently: a too-long newest message is refused with a clear message.
+  const all = (body.messages || [])
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
     .slice(-14)
-    .map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
-  if (!turns.length || turns[turns.length - 1].role !== 'user') return json({ error: 'bad_request', message: 'Say something first.' }, 400);
+    .map((m) => ({ role: m.role, content: m.content }));
+  if (!all.length || all[all.length - 1].role !== 'user') return json({ error: 'bad_request', message: 'Say something first.' }, 400);
+  const newest = all[all.length - 1].content.length;
+  if (newest > MAX_MESSAGE_CHARS) return json({ error: 'too_long', message: `That message is ${newest.toLocaleString('en-US')} characters. The limit is ${MAX_MESSAGE_CHARS.toLocaleString('en-US')}. Please split it into two or more messages.` }, 413);
+  const turns = fitHistory(all);
 
   // daily limit is counted in the database, by the server
   const limit = Number(env.DAILY_CHAT_LIMIT) || 40;

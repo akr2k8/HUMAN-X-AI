@@ -1,6 +1,8 @@
 import { supabase } from '../lib/supabase';
 
 export type Role = 'user' | 'assistant';
+/** Must match worker/limits.ts and the database (messages.content <= 20000). */
+export const MAX_MESSAGE_CHARS = 20000;
 export interface Source { title: string; url: string }
 export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number; sources?: Source[]; note?: string }
 export interface Conv { id: string; title: string; updated_at: string }
