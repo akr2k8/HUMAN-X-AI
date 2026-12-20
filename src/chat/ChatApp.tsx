@@ -13,6 +13,7 @@ const CHIPS: [string, string][] = [
   ['✨ Help me learn', 'Help me learn something new today. Ask me what I am curious about.'],
 ];
 import { speak, loadSetting } from '../voice/allyVoice';
+import { detectGesture, doGesture } from './commands';
 const uid = () => Math.random().toString(36).slice(2);
 
 const sayAloud = (text: string) => speak(text.replace(/[*_`#]/g, ''), loadSetting());
@@ -45,7 +46,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
     window.addEventListener('online', on); window.addEventListener('offline', off);
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', esc);
-    return () => { delete html.dataset.chat; document.body.style.overflow = ''; window.removeEventListener('online', on); window.removeEventListener('offline', off); window.removeEventListener('keydown', esc); abort.current?.abort(); speechSynthesis?.cancel?.(); onMode('life'); };
+    return () => { delete html.dataset.chat; document.body.style.overflow = ''; window.removeEventListener('online', on); window.removeEventListener('offline', off); window.removeEventListener('keydown', esc); abort.current?.abort(); speechSynthesis?.cancel?.(); doGesture('release'); onMode('life'); };
   }, [onClose, onMode]);
 
   const refresh = useCallback(async () => { setConvs(await api.listConversations()); setCredits(await api.getCredits()); }, []);
@@ -63,6 +64,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
     const base: Msg[] = retryFrom ?? [...msgs, { id: uid(), role: 'user', content }];
     const ai: Msg = { id: uid(), role: 'assistant', content: '' };
     setMsgs([...base, ai]); setText(''); setBusy(true);
+    if (!retryFrom) { const g = detectGesture(content); if (g) doGesture(g); }
     let id = cid;
     try {
       if (!retryFrom) {
