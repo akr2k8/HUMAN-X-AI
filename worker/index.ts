@@ -2,6 +2,7 @@ import { workersAI } from './providers/workersai';
 import { CUT_MARK, type Msg, type Provider } from './providers/types';
 import { ALLY_SYSTEM } from './prompt';
 import { isHard } from './route';
+import { cleanHistory, guardStream, isRiskyInput, trustBlock } from './trust';
 import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
 import { buildQuery, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
@@ -68,7 +69,8 @@ async function chat(req: Request, env: Env): Promise<Response> {
   if (!all.length || all[all.length - 1].role !== 'user') return json({ error: 'bad_request', message: 'Say something first.' }, 400);
   const newest = all[all.length - 1].content.length;
   if (newest > MAX_MESSAGE_CHARS) return json({ error: 'too_long', message: `That message is ${newest.toLocaleString('en-US')} characters. The limit is ${MAX_MESSAGE_CHARS.toLocaleString('en-US')}. Please split it into two or more messages.` }, 413);
-  const turns = fitHistory(all);
+  // earlier "assistant" turns come from the browser and can be forged: they are context only, and fake-success ones are removed
+  const turns = cleanHistory(fitHistory(all));
 
   // daily limit is counted in the database, by the server
   const limit = Number(env.DAILY_CHAT_LIMIT) || 40;
@@ -84,7 +86,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
   const clean = (s: unknown, n: number) => (typeof s === 'string' ? s.replace(/[^A-Za-z0-9 :+\-/_().,]/g, '').slice(0, n) : '');
   const now = clean(body.now, 80), tz = clean(body.tz, 40);
   const who1 = typeof body.name === 'string' ? body.name.replace(/[^\p{L} .'-]/gu, '').trim().split(/\s+/)[0]?.slice(0, 24) || '' : '';
-  const person = who1 ? `\n\nThe user's first name is ${who1}. Use it rarely, only where it feels natural.` : '';
+  const person = trustBlock(who1);
   const clock = now ? `\n\nCURRENT DATE AND TIME (from the user's device${tz ? ', time zone ' + tz : ''}): ${now}. Use it for any question about today's date, day, time or year.` : '';
   // live web search (only when the question needs it, and only within the limits)
   let sources: Source[] = [];
@@ -106,7 +108,9 @@ async function chat(req: Request, env: Env): Promise<Response> {
   }
   const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock + person + live }, ...turns];
   try {
-    const text = await pickProvider(env, isHard(lastUser, turns.length)).stream(messages, req.signal);
+    const raw = await pickProvider(env, isHard(lastUser, turns.length)).stream(messages, req.signal);
+    // identity / authority / hidden-rules / account questions are checked before ALLY's answer is shown
+    const text = guardStream(raw, isRiskyInput(turns.filter((m) => m.role === 'user').map((m) => m.content)), (why) => console.warn('trust guard blocked a reply:', why));
     const enc = new TextEncoder();
     const out = text.pipeThrough(new TransformStream<string, Uint8Array>({
       start(c) {
