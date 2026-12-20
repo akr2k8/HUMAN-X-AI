@@ -80,7 +80,9 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
     const base: Msg[] = retryFrom ?? [...msgs, { id: uid(), role: 'user', content, at: Date.now() }];
     const ai: Msg = { id: uid(), role: 'assistant', content: '', at: Date.now() };
     setMsgs([...base, ai]); setText(''); setBusy(true);
-    if (!retryFrom) { const g = detectGesture(content); if (g) doGesture(g); }
+    // a move the user asked for by name (kick, lie down...) is played at once; ALLY's reply tag must not replace it
+    const asked = !retryFrom ? detectGesture(content) : null;
+    if (asked) doGesture(asked);
     let id = cid;
     try {
       if (!retryFrom) {
@@ -88,7 +90,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
         if (id) api.saveMessage(userId, id, 'user', content);
       }
       const ctl = new AbortController(); abort.current = ctl;
-      let raw = '', acted = false, shown = '';
+      let raw = '', acted = !!asked, shown = '';
       await api.streamChat(base.map((m) => ({ role: m.role, content: m.content })), (piece) => {
         raw += piece;
         const a = parseAnim(raw);

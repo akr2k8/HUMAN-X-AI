@@ -1,5 +1,6 @@
 // Turns what the user types into an ALLY animation. Runs on the phone, costs nothing, no AI call.
-export type Gesture = { clip: string; hold?: number; sleep?: boolean };
+/** soft = chosen by ALLY's reply tag (not asked for by the user): it never wakes her up while she is lying down or sleeping. */
+export type Gesture = { clip: string; hold?: number; sleep?: boolean; soft?: boolean };
 
 const RULES: [RegExp, Gesture][] = [
   [/\b(wake up|get up|wake)\b/, { clip: 'wake' }],
