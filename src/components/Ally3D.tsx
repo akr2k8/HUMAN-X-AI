@@ -23,6 +23,7 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
   useEffect(() => {
     let dead = false;
     let cleanup = () => {};
+    let gestureCleanup = () => {};
     (async () => {
       try {
         const el = holder.current!;
@@ -95,6 +96,7 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
           if (current && current !== a) current.fadeOut(0.35);
           a.fadeIn(0.35).play();
           current = a; currentName = name;
+          if (location.search.includes('gazedebug') && holder.current) holder.current.dataset.clip = name;
           if (!loop) {
             const onDone = (e: { action: import('three').AnimationAction }) => {
               if (e.action !== a) return;
@@ -104,7 +106,26 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
             mixer.addEventListener('finished', onDone as never);
           }
         };
-        const setMode = (m: AllyMode) => { play(MODE_CLIP[m]); };
+        // gestures from the chat ("ALLY jump"): play it, ignore mode changes until it is over
+        let holdUntil = 0, holdTimer = 0, sleeping = false;
+        gestureCleanup = () => { window.removeEventListener('ally-gesture', onGesture); clearTimeout(holdTimer); };
+        const release = () => { sleeping = false; holdUntil = 0; clearTimeout(holdTimer); play(MODE_CLIP[modeRef.current]); };
+        const setMode = (m: AllyMode) => { if (sleeping || performance.now() < holdUntil) return; play(MODE_CLIP[m]); };
+        const onGesture = async (e: Event) => {
+          const g = (e as CustomEvent).detail as 'release' | { clip: string; hold?: number; sleep?: boolean };
+          if (!layerOn()) return;
+          if (g === 'release') { if (sleeping) release(); return; }
+          clearTimeout(holdTimer);
+          if (g.clip === 'wake') { if (sleeping) { sleeping = false; play(currentName === 'lieDown' ? 'standup' : 'idle', MODE_CLIP[modeRef.current]); holdUntil = performance.now() + 2500; } else release(); return; }
+          sleeping = !!g.sleep;
+          const clip = await getClip(g.clip);
+          if (!clip || dead) return;
+          const ms = g.hold ?? (LOOPING.has(g.clip) ? 5000 : clip.duration * 1000 + 400);
+          holdUntil = performance.now() + (g.sleep ? 1e9 : ms);
+          play(g.clip, MODE_CLIP[modeRef.current]);
+          if (!g.sleep && LOOPING.has(g.clip)) holdTimer = window.setTimeout(release, ms);
+        };
+        window.addEventListener('ally-gesture', onGesture);
         api.current = { setMode };
 
         await getClip('idle');
@@ -235,7 +256,7 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         onReady();
 
         cleanup = () => {
-          cancelAnimationFrame(raf); clearTimeout(extraTimer);
+          cancelAnimationFrame(raf); clearTimeout(extraTimer); gestureCleanup();
           window.removeEventListener('resize', layout); mo.disconnect();
           window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onMove);
           document.removeEventListener('mouseleave', onLeave); window.removeEventListener('mouseout', onOut); window.removeEventListener('blur', onLeave);
