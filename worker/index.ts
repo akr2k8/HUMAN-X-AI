@@ -1,6 +1,7 @@
 import { workersAI } from './providers/workersai';
 import type { Msg, Provider } from './providers/types';
 import { ALLY_SYSTEM } from './prompt';
+import { buildQuery, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
@@ -9,6 +10,9 @@ interface Env {
   SUPABASE_PUBLISHABLE_KEY?: string; // optional; the website also sends its public key (public by design, not a secret)
   AI_MODELS?: string;
   DAILY_CHAT_LIMIT?: string;
+  TAVILY_API_KEY?: string;     // SECRET (Cloudflare dashboard). Never commit.
+  SEARCH_DAILY_LIMIT?: string; // per person per day (default 3)
+  SEARCH_MONTHLY_CAP?: string; // everybody together (default 900 of the 1,000 free)
 }
 
 const json = (o: unknown, status = 200) =>
@@ -67,11 +71,29 @@ async function chat(req: Request, env: Env): Promise<Response> {
   const clean = (s: unknown, n: number) => (typeof s === 'string' ? s.replace(/[^A-Za-z0-9 :+\-/_().,]/g, '').slice(0, n) : '');
   const now = clean(body.now, 80), tz = clean(body.tz, 40);
   const clock = now ? `\n\nCURRENT DATE AND TIME (from the user's device${tz ? ', time zone ' + tz : ''}): ${now}. Use it for any question about today's date, day, time or year.` : '';
-  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock }, ...turns];
+  // live web search (only when the question needs it, and only within the limits)
+  let sources: Source[] = [];
+  let live = '';
+  const lastUser = turns[turns.length - 1].content;
+  if (needsSearch(lastUser)) {
+    if (!env.TAVILY_API_KEY) live = noSearch('search is not set up yet');
+    else {
+      try {
+        const s = (await rpc(env, token, key, 'use_search', { p_user_limit: Number(env.SEARCH_DAILY_LIMIT) || 3, p_month_cap: Number(env.SEARCH_MONTHLY_CAP) || 900 })) as { ok: boolean; reason?: string };
+        if (!s.ok) live = noSearch(s.reason === 'user_limit' ? 'this user used the free live searches for today' : 'the free live-search allowance is used up for now');
+        else {
+          const found = await tavilySearch(env.TAVILY_API_KEY, buildQuery(turns), isNews(lastUser), AbortSignal.timeout(8000));
+          if (found.context) { sources = found.sources; live = withResults(found.context, now); } else live = noSearch('the search found nothing');
+        }
+      } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); }
+    }
+  }
+  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock + live }, ...turns];
   try {
     const text = await pickProvider(env).stream(messages, req.signal);
     const enc = new TextEncoder();
     const out = text.pipeThrough(new TransformStream<string, Uint8Array>({
+      start(c) { if (sources.length) c.enqueue(enc.encode(`data: ${JSON.stringify({ src: sources })}\n\n`)); },
       transform(t, c) { c.enqueue(enc.encode(`data: ${JSON.stringify({ t })}\n\n`)); },
       flush(c) { c.enqueue(enc.encode('data: [DONE]\n\n')); },
     }));

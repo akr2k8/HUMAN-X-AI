@@ -1,7 +1,8 @@
 import { supabase } from '../lib/supabase';
 
 export type Role = 'user' | 'assistant';
-export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number }
+export interface Source { title: string; url: string }
+export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number; sources?: Source[] }
 export interface Conv { id: string; title: string; updated_at: string }
 export interface Credits { balance: number; per_image: number; free_grant: number }
 
@@ -12,7 +13,7 @@ export class ChatError extends Error {
 }
 
 /** Sends the conversation to ALLY's server and calls onText for every piece that arrives. */
-export async function streamChat(history: { role: Role; content: string }[], onText: (t: string) => void, signal: AbortSignal) {
+export async function streamChat(history: { role: Role; content: string }[], onText: (t: string) => void, signal: AbortSignal, onSources?: (s: Source[]) => void) {
   const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
   const token = data.session?.access_token;
   if (!token) throw new ChatError('Please sign in again to chat with ALLY.', 'not_signed_in');
@@ -47,7 +48,11 @@ export async function streamChat(history: { role: Role; content: string }[], onT
       if (!ev.startsWith('data:')) continue;
       const d = ev.slice(5).trim();
       if (d === '[DONE]') continue;
-      try { const t = JSON.parse(d).t as string; if (t) { got = true; onText(t); } } catch { /* ignore */ }
+      try {
+        const j = JSON.parse(d);
+        if (Array.isArray(j.src)) onSources?.(j.src.filter((s: Source) => s && /^https?:\/\//.test(s.url)).slice(0, 5));
+        const t = j.t as string; if (t) { got = true; onText(t); }
+      } catch { /* ignore */ }
     }
   }
   if (!got) throw new ChatError('ALLY sent an empty answer. Please try again.', 'empty');

@@ -81,7 +81,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
         if (a.found && !acted) { acted = true; if (a.gesture) doGesture(a.gesture); }
         shown = a.clean;
         setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: shown } : x)));
-      }, ctl.signal);
+      }, ctl.signal, (src) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, sources: src } : x))));
       const acc = shown.trim() || parseAnim(raw).clean.trim();
       if (acc !== shown) setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: acc } : x)));
       if (id) api.saveMessage(userId, id, 'assistant', acc);
@@ -138,7 +138,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
   const Tools = (
     <div className="rounded-2xl border border-cyan/25 bg-void/70 p-4 text-sm">
       <div className="mb-2 text-[10px] tracking-[0.3em] text-cyan">AI TOOLS</div>
-      {[['🖼 Image generation', '4 credits per image', 'Next update'], ['🌐 Web search', 'For everyone', 'Next update'], ['🎬 Video generation', 'Premium only', 'Later']].map(([a, b, c]) => (
+      {[['🖼 Image generation', '4 credits per image', 'Next update'], ['🌐 Web search', 'Weather, news, prices · a few a day', 'On'], ['🎬 Video generation', 'Premium only', 'Later']].map(([a, b, c]) => (
         <div key={a} className="flex items-center justify-between border-t border-white/5 py-2 first:border-0"><div><div className="text-white/85">{a}</div><div className="text-[11px] text-white/40">{b}</div></div><span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] text-white/50">{c}</span></div>
       ))}
     </div>
@@ -187,6 +187,12 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
                     : <div className="shrink-0"><AllyFace size={36} /></div>}
                   <div className={`max-w-[85%] break-words rounded-2xl px-4 py-2.5 leading-relaxed ${mine ? 'whitespace-pre-wrap border border-cyan/35 bg-cyan/10' : m.error ? 'border border-red-400/40 bg-red-500/10 text-red-100' : 'border border-white/12 bg-white/[.06]'}`}>
                     {m.content ? (mine || m.error ? m.content : <Md text={m.content} />) : <span className="inline-flex gap-1 text-cyan" aria-label="ALLY is thinking"><i className="dot" /><i className="dot" style={{ animationDelay: '.15s' }} /><i className="dot" style={{ animationDelay: '.3s' }} /></span>}
+                    {m.sources && m.sources.length > 0 && m.content && (
+                      <div className="mt-2 border-t border-white/10 pt-2 text-[.78em]">
+                        <div className="text-cyan">🌐 Searched the web · sources</div>
+                        <div className="mt-1 flex flex-wrap gap-1.5">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="max-w-full truncate rounded-full border border-white/15 px-2.5 py-0.5 text-white/70 hover:border-cyan/60">{i + 1}. {s.title}</a>)}</div>
+                      </div>
+                    )}
                     {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); send(undefined, msgs.slice(0, i)); }} className="mt-2 block text-xs text-gold underline">Try again</button>}
                     {m.at && m.content && !m.error && <div className="mt-1 text-right text-[10px] text-white/35">{clock(m.at)}{mine ? ' ✓✓' : ''}</div>}
                   </div>
