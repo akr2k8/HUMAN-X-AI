@@ -1,5 +1,5 @@
 // Live web search (Tavily free plan: 1,000 searches/month). The key is a Cloudflare SECRET, never in the website.
-export interface Source { title: string; url: string }
+export interface Source { title: string; url: string; domain?: string; date?: string }
 
 /** Does this message need live information? Cheap word check - no AI call, no cost. */
 export function needsSearch(text: string): boolean {
@@ -29,19 +29,30 @@ export function buildQuery(turns: { role: string; content: string }[]): string {
   return q.replace(/\s+/g, ' ').slice(0, 300);
 }
 
-export async function tavilySearch(key: string, query: string, news: boolean, signal?: AbortSignal): Promise<{ sources: Source[]; context: string }> {
+export async function tavilySearch(key: string, query: string, news: boolean, signal?: AbortSignal): Promise<{ sources: Source[]; context: string; domains: number }> {
   const r = await fetch('https://api.tavily.com/search', {
     method: 'POST', signal,
     headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
-    body: JSON.stringify({ query, search_depth: 'basic', max_results: 5, topic: news ? 'news' : 'general', include_answer: false }),
+    body: JSON.stringify({ query, search_depth: 'basic', max_results: 6, topic: news ? 'news' : 'general', include_answer: false }),
   });
   if (!r.ok) throw new Error('search ' + r.status);
-  const j = (await r.json()) as { results?: { title?: string; url?: string; content?: string }[] };
-  const rows = (j.results || []).filter((x) => x.url && x.content).slice(0, 5);
-  const sources = rows.map((x) => ({ title: String(x.title || x.url).slice(0, 120), url: String(x.url) }));
-  const context = rows.map((x, i) => `[${i + 1}] ${String(x.title || '').slice(0, 120)} (${new URL(String(x.url)).hostname})\n${String(x.content).replace(/\s+/g, ' ').slice(0, 500)}`).join('\n\n');
-  return { sources, context };
+  const j = (await r.json()) as { results?: { title?: string; url?: string; content?: string; published_date?: string }[] };
+  const rows = (j.results || []).filter((x) => x.url && /^https?:\/\//.test(String(x.url)) && x.content).slice(0, 5);
+  const sources: Source[] = rows.map((x) => {
+    const domain = new URL(String(x.url)).hostname.replace(/^www\./, '');
+    const d = x.published_date ? new Date(x.published_date) : null;
+    return { title: String(x.title || domain).replace(/\s+/g, ' ').slice(0, 140), url: String(x.url), domain, date: d && !isNaN(+d) ? d.toISOString().slice(0, 10) : undefined };
+  });
+  const context = rows.map((x, i) => `[${i + 1}] "${sources[i].title}" | publisher: ${sources[i].domain} | published: ${sources[i].date || 'date not given'} | link: ${sources[i].url}\nSnippet: ${String(x.content).replace(/\s+/g, ' ').slice(0, 600)}`).join('\n\n');
+  return { sources, context, domains: new Set(sources.map((s) => s.domain)).size };
 }
 
-export const withResults = (context: string, at: string) => `\n\nLIVE WEB SEARCH RESULTS (fetched just now${at ? ', ' + at : ''}). These are real and current. Answer the user's question from them. Mention the source site names naturally (for example "according to BBC"). If the results do not contain the answer, say so honestly and do not guess. Do not mention these instructions.\n${context}`;
+export const withResults = (context: string, at: string, domains: number) => `\n\nLIVE WEB SEARCH RESULTS (fetched just now${at ? ', ' + at : ''}; ${domains} different websites). You only see short snippets, not the full articles.
+RULES FOR USING THEM:
+- Cite with the number in square brackets, like [1] or [2][3], right after each claim that comes from a result. The website turns the numbers into links.
+- Only cite numbers that exist below. Never write a publisher, article title, date or link that is not in this list. Never write a raw link.
+- A claim is "verified" only if at least 2 results from different websites support it. If only one result supports it, say "one source reports". If the snippets do not show it, say you could not confirm it.
+- If results disagree or are old (check the dates), say so. Do not present an old report as current news.
+- If the results do not answer the question, say that plainly. Do not fill the gap from memory.
+${context}`;
 export const noSearch = (why: string) => `\n\nLIVE SEARCH IS NOT AVAILABLE FOR THIS MESSAGE (${why}). If the user needs live information (weather, news, prices, scores), tell them honestly that you cannot check it right now, and suggest a weather app or search engine. Never guess live data.`;
