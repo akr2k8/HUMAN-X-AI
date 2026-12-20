@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { AllyMode } from './AllyPlayer';
-import { ALLY_HEIGHT_UNITS, CHAT_WIDE, habitatLayout } from './habitat';
+import { ALLY_HEIGHT_UNITS, chatModeFor, habitatLayout } from './habitat';
 
 /**
  * The real 3D ALLY. One model (/models/ally/ally.glb) + small animation-only files (/models/ally/anim/*.glb).
@@ -166,8 +166,8 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
           const w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
           renderer.setSize(w, h, false);
           renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
-          const chatOpen = document.documentElement.dataset.chat === '1' && w >= CHAT_WIDE;
-          const L = habitatLayout(w, h, chatOpen);
+          const ds = document.documentElement.dataset;
+          const L = habitatLayout(w, h, ds.chat === '1' ? chatModeFor(w, h) : null, ds.chatstate === 'active');
           cam.aspect = w / h; cam.clearViewOffset();
           // 1) distance so that ALLY's height on screen equals L.allyPx (two passes; perspective makes it not exactly linear)
           let d = (ALLY_HEIGHT_UNITS * h) / (2 * L.allyPx * Math.tan((cam.fov * Math.PI) / 360));
@@ -186,12 +186,12 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         layout();
         window.addEventListener('resize', layout);
         const mo = new MutationObserver(layout);
-        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat'] });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat', 'data-chatstate'] });
 
         // ----- draw only while layer 3 is visible -----
         // on small screens the chat covers ALLY completely, so do not waste battery drawing her
         const layerOn = () => document.documentElement.dataset.layer === '3' && !document.hidden &&
-          !(document.documentElement.dataset.chat === '1' && window.innerWidth < CHAT_WIDE);
+          !(document.documentElement.dataset.chat === '1' && document.documentElement.dataset.chatAlly === '0');
         // ----- looking at the visitor: neck + head follow the pointer (the eyes are painted on the face screen, so they move with the head) -----
         const neck = ally.getObjectByName('mixamorigNeck');
         const head = ally.getObjectByName('mixamorigHead');
