@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:security": "npx --yes tsx tests/security.test.ts",
-    "test:body": "npx --yes tsx tests/body.test.ts"
+    "test:body": "npx --yes tsx tests/body.test.ts",
+    "test:persona": "npx --yes tsx tests/persona.test.ts",
+    "test": "npx --yes tsx tests/security.test.ts && npx --yes tsx tests/body.test.ts && npx --yes tsx tests/persona.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
