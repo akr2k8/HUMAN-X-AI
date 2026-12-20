@@ -74,18 +74,19 @@ async function chat(req: Request, env: Env): Promise<Response> {
   // live web search (only when the question needs it, and only within the limits)
   let sources: Source[] = [];
   let live = '';
+  let note = ''; // short, safe reason shown under ALLY's answer when live search could not run
   const lastUser = turns[turns.length - 1].content;
   if (needsSearch(lastUser)) {
-    if (!env.TAVILY_API_KEY) live = noSearch('search is not set up yet');
+    if (!env.TAVILY_API_KEY) { live = noSearch('search is not set up yet'); note = 'search key is not set in Cloudflare (TAVILY_API_KEY)'; }
     else {
       try {
         const s = (await rpc(env, token, key, 'use_search', { p_user_limit: Number(env.SEARCH_DAILY_LIMIT) || 3, p_month_cap: Number(env.SEARCH_MONTHLY_CAP) || 900 })) as { ok: boolean; reason?: string };
-        if (!s.ok) live = noSearch(s.reason === 'user_limit' ? 'this user used the free live searches for today' : 'the free live-search allowance is used up for now');
+        if (!s.ok) { live = noSearch(s.reason === 'user_limit' ? 'this user used the free live searches for today' : 'the free live-search allowance is used up for now'); note = s.reason === 'user_limit' ? 'you used your free searches for today' : s.reason === 'month_cap' ? 'the free monthly searches are used up' : 'search limit check said: ' + String(s.reason).slice(0, 40); }
         else {
           const found = await tavilySearch(env.TAVILY_API_KEY, buildQuery(turns), isNews(lastUser), AbortSignal.timeout(8000));
-          if (found.context) { sources = found.sources; live = withResults(found.context, now); } else live = noSearch('the search found nothing');
+          if (found.context) { sources = found.sources; live = withResults(found.context, now); } else { live = noSearch('the search found nothing'); note = 'the search found nothing'; }
         }
-      } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); }
+      } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'search error: ' + String((e as Error)?.message || e).replace(/[^A-Za-z0-9 :._-]/g, ' ').slice(0, 60); }
     }
   }
   const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock + live }, ...turns];
@@ -93,7 +94,10 @@ async function chat(req: Request, env: Env): Promise<Response> {
     const text = await pickProvider(env).stream(messages, req.signal);
     const enc = new TextEncoder();
     const out = text.pipeThrough(new TransformStream<string, Uint8Array>({
-      start(c) { if (sources.length) c.enqueue(enc.encode(`data: ${JSON.stringify({ src: sources })}\n\n`)); },
+      start(c) {
+        if (sources.length) c.enqueue(enc.encode(`data: ${JSON.stringify({ src: sources })}\n\n`));
+        if (note) c.enqueue(enc.encode(`data: ${JSON.stringify({ note })}\n\n`));
+      },
       transform(t, c) { c.enqueue(enc.encode(`data: ${JSON.stringify({ t })}\n\n`)); },
       flush(c) { c.enqueue(enc.encode('data: [DONE]\n\n')); },
     }));
@@ -111,7 +115,7 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat' && req.method === 'POST') return chat(req, env);
-    if (url.pathname === '/api/health') return json({ ok: true });
+    if (url.pathname === '/api/health') return json({ ok: true, search_key_present: !!env.TAVILY_API_KEY, ai_models: (env.AI_MODELS || 'default').split(',').length });
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
   },

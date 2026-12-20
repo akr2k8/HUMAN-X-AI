@@ -81,7 +81,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
         if (a.found && !acted) { acted = true; if (a.gesture) doGesture(a.gesture); }
         shown = a.clean;
         setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: shown } : x)));
-      }, ctl.signal, (src) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, sources: src } : x))));
+      }, ctl.signal, (src) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, sources: src } : x))), (note) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, note } : x))));
       const acc = shown.trim() || parseAnim(raw).clean.trim();
       if (acc !== shown) setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: acc } : x)));
       if (id) api.saveMessage(userId, id, 'assistant', acc);
@@ -193,6 +193,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
                         <div className="mt-1 flex flex-wrap gap-1.5">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="max-w-full truncate rounded-full border border-white/15 px-2.5 py-0.5 text-white/70 hover:border-cyan/60">{i + 1}. {s.title}</a>)}</div>
                       </div>
                     )}
+                    {m.note && m.content && <div className="mt-2 border-t border-white/10 pt-2 text-[.78em] text-gold">⚠ Live search did not run: {m.note}</div>}
                     {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); send(undefined, msgs.slice(0, i)); }} className="mt-2 block text-xs text-gold underline">Try again</button>}
                     {m.at && m.content && !m.error && <div className="mt-1 text-right text-[10px] text-white/35">{clock(m.at)}{mine ? ' ✓✓' : ''}</div>}
                   </div>
