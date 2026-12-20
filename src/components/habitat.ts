@@ -19,22 +19,28 @@ export interface HabitatLayout {
   allyPx: number;
 }
 
-// Chat screen geometry (must match .chat-main / sidebar widths in global.css): menu | ALLY space | chat [| right panel]
-export const CHAT_WIDE = 1100; // from this width ALLY stands on the left of the chat
-export function chatAllyCentre(W: number) {
-  const side = 240, right = W >= 1700 ? 290 : 0;
-  const chat = Math.min(900, Math.max(560, 0.52 * W));
-  return (side + (W - side - right - chat) / 2) / W;
-}
+// Chat screen geometry.
+// 'side' = PC / tablet / phone held sideways: ALLY stands on the LEFT, the chat panel is on the right.
+// 'top'  = phone held upright: ALLY stands at the BOTTOM-LEFT above the message bar, the chat panel is above her.
+export type ChatMode = 'side' | 'top';
+export function chatModeFor(W: number, H: number): ChatMode { return W >= 700 && W > H * 1.1 ? 'side' : 'top'; }
+export const ZONE_MIN_PX = 300, ZONE_FRAC = 0.3;          // side: width reserved for ALLY (matches --zone in global.css)
+export const BOTTOM_PX = 150;                              // top: message bar + footer height under ALLY
+export const BOTTOM_FRAC = { empty: 0.4, active: 0.26 };   // top: share of the screen height ALLY may use (matches .chat-ally-top)
+export function chatAllyCentre(W: number) { return Math.max(W * ZONE_FRAC, ZONE_MIN_PX) / 2 / W; }
 
-export function habitatLayout(W: number, H: number, chatOpen: boolean): HabitatLayout {
+export function habitatLayout(W: number, H: number, chatOpen: ChatMode | false | null, slim = false): HabitatLayout {
   const wide = W / H > 1;
   let tx = wide ? 0.72 : 0.5;      // where the platform centre goes on screen (fraction)
   let ty = wide ? 0.75 : 0.595;
   let maxFrac = wide ? 0.5 : 0.32; // ALLY's height as a share of the screen
-  if (chatOpen) {                  // chat open on a big screen: ALLY stands on the left, between the menu and the chat
+  if (chatOpen === 'side') {       // ALLY on the left of the chat panel
     tx = chatAllyCentre(W);
-    ty = 0.88; maxFrac = 0.5;
+    ty = 0.9; maxFrac = 0.5;
+  } else if (chatOpen === 'top') { // phone upright: ALLY bottom-left, above the message bar
+    tx = 0.3;
+    ty = (H - BOTTOM_PX - 12) / H;
+    maxFrac = (slim ? BOTTOM_FRAC.active : BOTTOM_FRAC.empty) * 0.92;
   }
   const X = tx * W, Y = ty * H;
   const { w: iw, h: ih } = HABITAT_IMG;

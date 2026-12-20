@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 
-import { CHAT_WIDE, habitatLayout } from './habitat';
+import { chatModeFor, habitatLayout } from './habitat';
 
 const Ally3D = lazy(() => import('./Ally3D'));
 
@@ -102,13 +102,13 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
       const st = box.current, im = still.current;
       if (!st || !im) return;
       const w = st.clientWidth || window.innerWidth, h = st.clientHeight || window.innerHeight;
-      const L = habitatLayout(w, h, document.documentElement.dataset.chat === '1' && w >= CHAT_WIDE);
+      const L = habitatLayout(w, h, document.documentElement.dataset.chat === '1' ? chatModeFor(w, h) : null, document.documentElement.dataset.chatstate === 'active');
       im.style.left = L.rect.x + 'px'; im.style.top = L.rect.y + 'px'; im.style.width = L.rect.w + 'px'; im.style.height = L.rect.h + 'px';
     };
     place();
     window.addEventListener('resize', place);
     const mo = new MutationObserver(place);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat'] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat', 'data-chatstate'] });
     return () => { window.removeEventListener('resize', place); mo.disconnect(); };
   }, []);
 
