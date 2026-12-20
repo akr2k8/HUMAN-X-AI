@@ -1,4 +1,4 @@
-import type { Msg, Provider } from './types';
+import { CUT_MARK, type Msg, type Provider } from './types';
 
 // Cloudflare Workers AI (free daily allowance). Key-less: it uses the "AI" binding set in wrangler.jsonc.
 type AiBinding = { run: (model: string, input: unknown, opts?: unknown) => Promise<unknown> };
@@ -28,7 +28,7 @@ export function workersAI(ai: AiBinding, models: string[], maxTokens = 800): Pro
       }
       // Workers AI sends server-sent events:  data: {"response":"Hel"}  ...  data: [DONE]
       const dec = new TextDecoder();
-      let buf = '';
+      let buf = '', pieces = 0;   // each streamed piece is about one token
       return out.pipeThrough(new TransformStream<Uint8Array, string>({
         transform(chunk, ctl) {
           buf += dec.decode(chunk, { stream: true });
@@ -38,9 +38,10 @@ export function workersAI(ai: AiBinding, models: string[], maxTokens = 800): Pro
             if (!line.startsWith('data:')) continue;
             const d = line.slice(5).trim();
             if (!d || d === '[DONE]') continue;
-            try { const j = JSON.parse(d); const t = j.response ?? j.choices?.[0]?.delta?.content; if (t) ctl.enqueue(t); } catch { /* partial line */ }
+            try { const j = JSON.parse(d); const t = j.response ?? j.choices?.[0]?.delta?.content; if (t) { pieces++; ctl.enqueue(t); } } catch { /* partial line */ }
           }
         },
+        flush(ctl) { if (pieces >= maxTokens * 0.96) ctl.enqueue(CUT_MARK); },   // reached the limit = very likely cut off
       }));
     },
   };

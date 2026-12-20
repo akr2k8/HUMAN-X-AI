@@ -1,5 +1,5 @@
 import { workersAI } from './providers/workersai';
-import type { Msg, Provider } from './providers/types';
+import { CUT_MARK, type Msg, type Provider } from './providers/types';
 import { ALLY_SYSTEM } from './prompt';
 import { isHard } from './route';
 import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
@@ -30,7 +30,7 @@ function pickProvider(env: Env, hard: boolean): Provider {
   const small = list(env.AI_MODELS || `${SMALL},${BIG}`);
   // hard questions go to the bigger model first (set SMART_ROUTING=off to always use the small one); each list falls back to the next
   const models = hard && env.SMART_ROUTING !== 'off' ? list(env.AI_MODELS_HARD || `${BIG},${SMALL}`) : small;
-  return workersAI(env.AI, models, hard ? 1100 : 800);
+  return workersAI(env.AI, models, hard ? 2500 : 900);
 }
 
 async function who(env: Env, token: string, key: string): Promise<{ id: string } | null> {
@@ -99,7 +99,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
         if (!s.ok) { live = noSearch(s.reason === 'user_limit' ? 'this user used the free live searches for today' : 'the free live-search allowance is used up for now'); note = s.reason === 'user_limit' ? 'you used your free searches for today' : s.reason === 'month_cap' ? 'the free monthly searches are used up' : 'search limit check said: ' + String(s.reason).slice(0, 40); }
         else {
           const found = await tavilySearch(env.TAVILY_API_KEY, buildQuery(turns), isNews(lastUser), AbortSignal.timeout(8000));
-          if (found.context) { sources = found.sources; live = withResults(found.context, now); } else { live = noSearch('the search found nothing'); note = 'the search found nothing'; }
+          if (found.context) { sources = found.sources; live = withResults(found.context, now, found.domains); } else { live = noSearch('the search found nothing'); note = 'the search found nothing'; }
         }
       } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'search error: ' + String((e as Error)?.message || e).replace(/[^A-Za-z0-9 :._-]/g, ' ').slice(0, 60); }
     }
@@ -113,7 +113,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
         if (sources.length) c.enqueue(enc.encode(`data: ${JSON.stringify({ src: sources })}\n\n`));
         if (note) c.enqueue(enc.encode(`data: ${JSON.stringify({ note })}\n\n`));
       },
-      transform(t, c) { c.enqueue(enc.encode(`data: ${JSON.stringify({ t })}\n\n`)); },
+      transform(t, c) { c.enqueue(enc.encode(t === CUT_MARK ? `data: ${JSON.stringify({ cut: true })}\n\n` : `data: ${JSON.stringify({ t })}\n\n`)); },
       flush(c) { c.enqueue(enc.encode('data: [DONE]\n\n')); },
     }));
     return new Response(out, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-used': String(q.used ?? ''), 'x-limit': String(limit) } });

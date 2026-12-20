@@ -3,8 +3,8 @@ import { supabase } from '../lib/supabase';
 export type Role = 'user' | 'assistant';
 /** Must match worker/limits.ts and the database (messages.content <= 20000). */
 export const MAX_MESSAGE_CHARS = 20000;
-export interface Source { title: string; url: string }
-export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number; sources?: Source[]; note?: string }
+export interface Source { title: string; url: string; domain?: string; date?: string }
+export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number; sources?: Source[]; note?: string; cut?: boolean }
 export interface Conv { id: string; title: string; updated_at: string }
 export interface Credits { balance: number; per_image: number; free_grant: number }
 
@@ -15,7 +15,7 @@ export class ChatError extends Error {
 }
 
 /** Sends the conversation to ALLY's server and calls onText for every piece that arrives. */
-export async function streamChat(history: { role: Role; content: string }[], onText: (t: string) => void, signal: AbortSignal, onSources?: (s: Source[]) => void, onNote?: (n: string) => void) {
+export async function streamChat(history: { role: Role; content: string }[], onText: (t: string) => void, signal: AbortSignal, onSources?: (s: Source[]) => void, onNote?: (n: string) => void, onCut?: () => void) {
   const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
   const token = data.session?.access_token;
   if (!token) throw new ChatError('Please sign in again to chat with ALLY.', 'not_signed_in');
@@ -52,7 +52,8 @@ export async function streamChat(history: { role: Role; content: string }[], onT
       if (d === '[DONE]') continue;
       try {
         const j = JSON.parse(d);
-        if (Array.isArray(j.src)) onSources?.(j.src.filter((s: Source) => s && /^https?:\/\//.test(s.url)).slice(0, 5));
+        if (Array.isArray(j.src)) onSources?.(j.src.filter((s: Source) => s && /^https?:\/\//.test(s.url)).slice(0, 5).map((s: Source) => ({ title: String(s.title || s.url).slice(0, 140), url: s.url, domain: s.domain ? String(s.domain).slice(0, 80) : undefined, date: s.date ? String(s.date).slice(0, 10) : undefined })));
+        if (j.cut === true) onCut?.();
         if (typeof j.note === 'string') onNote?.(j.note.slice(0, 120));
         const t = j.t as string; if (t) { got = true; onText(t); }
       } catch { /* ignore */ }

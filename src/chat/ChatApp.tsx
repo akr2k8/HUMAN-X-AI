@@ -84,7 +84,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
         if (a.found && !acted) { acted = true; if (a.gesture) doGesture(a.gesture); }
         shown = a.clean;
         setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: shown } : x)));
-      }, ctl.signal, (src) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, sources: src } : x))), (note) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, note } : x))));
+      }, ctl.signal, (src) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, sources: src } : x))), (note) => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, note } : x))), () => setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, cut: true } : x))));
       const acc = shown.trim() || parseAnim(raw).clean.trim();
       if (acc !== shown) setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: acc } : x)));
       if (id) api.saveMessage(userId, id, 'assistant', acc);
@@ -189,12 +189,15 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
                     ? (avatar ? <img src={avatar} alt="" referrerPolicy="no-referrer" className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-cover" /> : <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cyan/40 bg-cyan/10 text-sm">{name.slice(0, 1).toUpperCase()}</div>)
                     : <div className="shrink-0"><AllyFace size={36} /></div>}
                   <div className={`max-w-[85%] break-words rounded-2xl px-4 py-2.5 leading-relaxed ${mine ? 'whitespace-pre-wrap border border-cyan/35 bg-cyan/10' : m.error ? 'border border-red-400/40 bg-red-500/10 text-red-100' : 'border border-white/12 bg-white/[.06]'}`}>
-                    {m.content ? (mine || m.error ? m.content : <Md text={m.content} />) : <span className="inline-flex gap-1 text-cyan" aria-label="ALLY is thinking"><i className="dot" /><i className="dot" style={{ animationDelay: '.15s' }} /><i className="dot" style={{ animationDelay: '.3s' }} /></span>}
+                    {m.content ? (mine || m.error ? m.content : <Md text={m.content} sources={m.sources} />) : <span className="inline-flex gap-1 text-cyan" aria-label="ALLY is thinking"><i className="dot" /><i className="dot" style={{ animationDelay: '.15s' }} /><i className="dot" style={{ animationDelay: '.3s' }} /></span>}
                     {m.sources && m.sources.length > 0 && m.content && (
                       <div className="mt-2 border-t border-white/10 pt-2 text-[.78em]">
                         <div className="text-cyan">🌐 Searched the web · sources</div>
-                        <div className="mt-1 flex flex-wrap gap-1.5">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="max-w-full truncate rounded-full border border-white/15 px-2.5 py-0.5 text-white/70 hover:border-cyan/60">{i + 1}. {s.title}</a>)}</div>
+                        <div className="mt-1 flex flex-wrap gap-1.5">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="max-w-full truncate rounded-full border border-white/15 px-2.5 py-0.5 text-white/70 hover:border-cyan/60">{i + 1}. {s.title}{s.domain ? ` · ${s.domain}` : ''}{s.date ? ` · ${s.date}` : ''}</a>)}</div>
                       </div>
+                    )}
+                    {m.cut && m.content && !busy && m.id === msgs[msgs.length - 1]?.id && (
+                      <div className="mt-2 border-t border-white/10 pt-2 text-[.85em]"><span className="text-gold">⚠ This answer reached the length limit and is not finished.</span> <button onClick={() => send('Please continue exactly where you stopped. Do not repeat anything.')} className="ml-1 rounded-full border border-cyan/60 px-3 py-0.5 text-cyan hover:bg-cyan/10">Continue ▸</button></div>
                     )}
                     {m.note && m.content && <div className="mt-2 border-t border-white/10 pt-2 text-[.78em] text-gold">⚠ Live search did not run: {m.note}</div>}
                     {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); send(undefined, msgs.slice(0, i)); }} className="mt-2 block text-xs text-gold underline">Try again</button>}
