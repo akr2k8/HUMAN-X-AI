@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 
-import { habitatLayout } from './habitat';
+import { CHAT_WIDE, habitatLayout } from './habitat';
 
 const Ally3D = lazy(() => import('./Ally3D'));
 
@@ -102,7 +102,7 @@ export default function AllyPlayer({ mode = 'life', arrive = false }: { mode?: A
       const st = box.current, im = still.current;
       if (!st || !im) return;
       const w = st.clientWidth || window.innerWidth, h = st.clientHeight || window.innerHeight;
-      const L = habitatLayout(w, h, document.documentElement.dataset.chat === '1' && w >= 1400);
+      const L = habitatLayout(w, h, document.documentElement.dataset.chat === '1' && w >= CHAT_WIDE);
       im.style.left = L.rect.x + 'px'; im.style.top = L.rect.y + 'px'; im.style.width = L.rect.w + 'px'; im.style.height = L.rect.h + 'px';
     };
     place();

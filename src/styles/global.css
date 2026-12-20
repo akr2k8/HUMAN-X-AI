@@ -321,7 +321,11 @@ html[data-layer="3"] .ally-stage { opacity: 1; }
 /* chat layer */
 /* big screens: the space between the menu and the chat is see-through so ALLY stands there; smaller screens: solid */
 .chat-root { background: #05060a; }
-@media (min-width: 1400px) {
+/* text scales up on wide/"desktop site" phones so the chat is easy to read */
+.chat-root { font-size: clamp(16px, 1.55vw, 20px); }
+.chat-main { flex: 1 1 auto; }
+@media (min-width: 1100px) {
+  .chat-main { flex: 0 0 clamp(560px, 52vw, 900px); }
   .chat-root { background: transparent; }
   /* hide the page text behind the chat, move the habitat so ALLY's pedestal is on the left, no dark side-gradient */
   html[data-chat="1"] #ally > :not(.ally-stage) { visibility: hidden; }

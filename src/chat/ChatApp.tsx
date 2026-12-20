@@ -14,6 +14,8 @@ const CHIPS: [string, string][] = [
 ];
 import { speak, loadSetting } from '../voice/allyVoice';
 import { detectGesture, doGesture } from './commands';
+import { parseAnim } from './anim';
+import { Md } from './md';
 const uid = () => Math.random().toString(36).slice(2);
 
 const sayAloud = (text: string) => speak(text.replace(/[*_`#]/g, ''), loadSetting());
@@ -61,8 +63,8 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
   const send = async (raw?: string, retryFrom?: Msg[]) => {
     const content = (raw ?? text).trim();
     if (!retryFrom && (!content || busy)) return;
-    const base: Msg[] = retryFrom ?? [...msgs, { id: uid(), role: 'user', content }];
-    const ai: Msg = { id: uid(), role: 'assistant', content: '' };
+    const base: Msg[] = retryFrom ?? [...msgs, { id: uid(), role: 'user', content, at: Date.now() }];
+    const ai: Msg = { id: uid(), role: 'assistant', content: '', at: Date.now() };
     setMsgs([...base, ai]); setText(''); setBusy(true);
     if (!retryFrom) { const g = detectGesture(content); if (g) doGesture(g); }
     let id = cid;
@@ -72,8 +74,16 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
         if (id) api.saveMessage(userId, id, 'user', content);
       }
       const ctl = new AbortController(); abort.current = ctl;
-      let acc = '';
-      await api.streamChat(base.map((m) => ({ role: m.role, content: m.content })), (t) => { acc += t; setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: acc } : x))); }, ctl.signal);
+      let raw = '', acted = false, shown = '';
+      await api.streamChat(base.map((m) => ({ role: m.role, content: m.content })), (piece) => {
+        raw += piece;
+        const a = parseAnim(raw);
+        if (a.found && !acted) { acted = true; if (a.gesture) doGesture(a.gesture); }
+        shown = a.clean;
+        setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: shown } : x)));
+      }, ctl.signal);
+      const acc = shown.trim() || parseAnim(raw).clean.trim();
+      if (acc !== shown) setMsgs((m) => m.map((x) => (x.id === ai.id ? { ...x, content: acc } : x)));
       if (id) api.saveMessage(userId, id, 'assistant', acc);
       if (aloud) sayAloud(acc);
       setCredits(await api.getCredits());
@@ -86,9 +96,11 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
   const toggleAloud = () => { const v = !aloud; setAloud(v); try { localStorage.setItem('hx-aloud', v ? '1' : '0'); } catch { /* ignore */ } if (!v) speechSynthesis?.cancel?.(); };
 
   const Side = (
-    <nav className="flex h-full flex-col gap-1 p-4 text-sm">
-      <div className="mb-3 font-display text-lg tracking-[0.25em] text-white">AKR <span className="text-white/60">GENESIS</span></div>
-      <button onClick={newChat} className="rounded-xl border border-cyan/70 bg-cyan/10 px-4 py-3 text-left text-cyan shadow-[0_0_18px_rgba(79,216,232,.25)]">✦ New chat</button>
+    <nav className="flex h-full flex-col gap-1 p-4 text-[.9em]">
+      <button onClick={onClose} className="mb-3 text-left font-display text-xl tracking-[0.25em] text-white" aria-label="Back to website">AKR <span className="text-gold">GENESIS</span><div className="mt-1 font-sans text-[8px] tracking-[0.1em] text-white/45 whitespace-nowrap">INNOVATION · INTELLIGENCE · INFINITY</div></button>
+      <button onClick={newChat} className="flex items-center gap-3 rounded-2xl border border-cyan/70 bg-cyan/10 px-3 py-2.5 text-left shadow-[0_0_20px_rgba(79,216,232,.3)]">
+        <AllyFace size={36} /><span><span className="block font-medium text-white">ALLY</span><span className="block text-[.78em] text-cyan">New chat · Your AI Companion</span></span>
+      </button>
       <div className="mt-4 text-[10px] tracking-[0.3em] text-white/40">CHAT HISTORY</div>
       <div className="min-h-0 flex-1 space-y-1 overflow-y-auto pr-1">
         {convs.length === 0 && <p className="px-1 py-2 text-xs text-white/40">No chats yet. Say hello to ALLY!</p>}
@@ -106,6 +118,11 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
         <a href={SUPPORT} className="block rounded-lg px-3 py-2 text-white/80 hover:bg-white/5">🎧 Help &amp; Support</a>
         <button onClick={() => { signOut(); onClose(); }} className="block w-full rounded-lg px-3 py-2 text-left text-white/60 hover:bg-white/5">⎋ Log out</button>
       </div>
+      <button onClick={onClose} className="mt-2 rounded-2xl border border-gold/40 bg-void/60 p-3 text-left">
+        <div className="font-display text-gold">HUMAN X AI</div>
+        <div className="text-[.78em] text-white/60">Intelligence Amplified by Humanity</div>
+        <div className="mt-1 text-[.78em] text-gold">Back to website →</div>
+      </button>
       <p className="pt-2 text-[10px] text-white/30">AKR Genesis © All Rights Reserved.</p>
     </nav>
   );
@@ -127,60 +144,75 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
     </div>
   );
 
+  const clock = (at?: number) => (at ? new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '');
+  const avatar = (user?.user_metadata?.avatar_url as string | undefined) || '';
+
   const ui = (
     <div className="chat-root fixed inset-0 z-[70] flex text-white" role="dialog" aria-label="Chat with ALLY">
-      <aside className="hidden w-[250px] shrink-0 border-r border-white/10 bg-void/85 backdrop-blur-md lg:block">{Side}</aside>
-      {drawer && <div className="fixed inset-0 z-10 flex lg:hidden"><div className="w-[82%] max-w-xs border-r border-white/10 bg-void">{Side}</div><button className="flex-1 bg-black/60" aria-label="Close menu" onClick={() => setDrawer(false)} /></div>}
+      <aside className="hidden w-[240px] shrink-0 border-r border-white/10 bg-void/85 backdrop-blur-md lg:block">{Side}</aside>
+      {drawer && <div className="fixed inset-0 z-10 flex lg:hidden"><div className="w-[82%] max-w-sm border-r border-white/10 bg-void">{Side}</div><button className="flex-1 bg-black/60" aria-label="Close menu" onClick={() => setDrawer(false)} /></div>}
 
-      <div className="chat-ally-space hidden flex-1 min-[1400px]:block" aria-hidden="true" />
+      {/* on big screens this empty space is where the 3D ALLY stands (left of the chat) */}
+      <div className="chat-ally-space hidden flex-1 min-[1100px]:block" aria-hidden="true" />
 
-      <main className="flex min-w-0 flex-1 flex-col bg-void/90 backdrop-blur-sm xl:border-x xl:border-white/10 xl:bg-void/85 min-[1400px]:max-w-[620px] min-[1400px]:flex-none min-[1400px]:basis-[620px]">
-        <header className="flex items-center gap-2 border-b border-white/10 px-3 py-3 sm:px-5">
-          <button onClick={() => setDrawer(true)} className="rounded-lg border border-white/15 px-2.5 py-1.5 text-xs lg:hidden" aria-label="Open chat history">☰</button>
-          <div className="min-w-0 flex-1"><div className="truncate font-display text-sm tracking-widest text-cyan"><span className="sm:hidden">ALLY</span><span className="hidden sm:inline">HUMAN X AI</span></div><div className="hidden truncate text-[11px] text-white/45 sm:block">Together for a Smarter Tomorrow</div></div>
-          <span className="flex items-center gap-1.5 text-xs text-white/60"><i className={`h-2 w-2 rounded-full ${online ? 'bg-emerald-400' : 'bg-red-400'}`} />{online ? 'Online' : 'Offline'}</span>
-          <span className="rounded-full border border-gold/50 px-2.5 py-1 text-xs text-gold xl:hidden">✦ {credits ? credits.balance : '–'}</span>
-          <button onClick={newChat} className="rounded-lg border border-cyan/50 px-3 py-1.5 text-xs text-cyan lg:hidden">New</button>
-          <button onClick={onClose} className="rounded-lg border border-white/20 px-3 py-1.5 text-xs text-white/80 hover:text-white" aria-label="Close chat">✕ CLOSE</button>
+      <main className="chat-main flex min-w-0 flex-col bg-void/92 backdrop-blur-sm min-[1100px]:border-x min-[1100px]:border-cyan/20">
+        <header className="flex items-center gap-2 border-b border-white/10 px-3 py-2.5 sm:px-5">
+          <button onClick={() => setDrawer(true)} className="rounded-lg border border-white/15 px-3 py-2 text-sm lg:hidden" aria-label="Open menu and chat history">☰</button>
+          <AllyFace size={44} />
+          <div className="min-w-0 flex-1 leading-tight">
+            <div className="flex items-center gap-2 font-display text-[1.15em] text-white">ALLY <i className={`h-2.5 w-2.5 rounded-full ${online ? 'bg-emerald-400' : 'bg-red-400'}`} title={online ? 'Online' : 'Offline'} /></div>
+            <div className="truncate text-[.8em] text-white/55">Your AI Companion</div>
+          </div>
+          <span className="hidden rounded-full border border-gold/50 px-3 py-1 text-[.8em] text-gold min-[1700px]:hidden sm:block">✦ {credits ? credits.balance : '–'} credits</span>
+          <button onClick={newChat} className="rounded-xl border border-white/20 px-3 py-2 text-[.8em] text-white/85 hover:border-cyan/60" title="Start a new chat">🗑 <span className="hidden sm:inline">Clear</span></button>
+          <button onClick={toggleAloud} className={`rounded-xl border px-3 py-2 text-[.8em] ${aloud ? 'border-cyan bg-cyan/15 text-cyan' : 'border-white/20 text-white/85'}`} title="Read ALLY's replies aloud">🔊 <span className="hidden sm:inline">Voice {aloud ? 'on' : 'off'}</span></button>
+          <button onClick={onClose} className="rounded-xl border border-white/25 px-3 py-2 text-[.8em] text-white/85 hover:text-white" aria-label="Close chat">✕<span className="hidden sm:inline"> Close</span></button>
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-3 py-5 sm:px-6">
           {msgs.length === 0 && (
-            <div className="mx-auto max-w-md pt-6 text-center sm:pt-12">
-              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full border border-cyan/50 bg-cyan/10 text-2xl">🤖</div>
-              <h2 className="font-display text-2xl">Hello, I'm <span className="text-cyan">ALLY</span>!</h2>
-              <p className="mt-2 text-white/60">Hi {name}. Your AI companion at AKR Genesis. How can I help you today?</p>
+            <div className="mx-auto max-w-md pt-4 text-center sm:pt-10">
+              <div className="mx-auto mb-4 w-fit"><AllyFace size={72} glow /></div>
+              <h2 className="font-display text-[1.6em]">Hello, I'm <span className="text-cyan">ALLY</span>!</h2>
+              <p className="mt-2 text-white/65">Hi {name}. I'm your AI companion at AKR Genesis. Ask me anything, or tell me to jump, wave or dance.</p>
             </div>
           )}
-          <div className="mx-auto flex max-w-2xl flex-col gap-4">
-            {msgs.map((m) => (
-              <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${m.role === 'user' ? 'border border-cyan/30 bg-cyan/10' : m.error ? 'border border-red-400/40 bg-red-500/10 text-red-100' : 'border border-white/10 bg-white/5'}`}>
-                  {m.content || <span className="inline-flex gap-1 text-cyan" aria-label="ALLY is thinking"><i className="dot" /><i className="dot" style={{ animationDelay: '.15s' }} /><i className="dot" style={{ animationDelay: '.3s' }} /></span>}
-                  {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); send(undefined, msgs.slice(0, i)); }} className="mt-2 block text-xs text-gold underline">Try again</button>}
+          <div className="mx-auto flex max-w-3xl flex-col gap-5">
+            {msgs.map((m) => {
+              const mine = m.role === 'user';
+              return (
+                <div key={m.id} className={`flex items-end gap-2.5 ${mine ? 'flex-row-reverse' : ''}`}>
+                  {mine
+                    ? (avatar ? <img src={avatar} alt="" referrerPolicy="no-referrer" className="h-9 w-9 shrink-0 rounded-full border border-white/20 object-cover" /> : <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cyan/40 bg-cyan/10 text-sm">{name.slice(0, 1).toUpperCase()}</div>)
+                    : <div className="shrink-0"><AllyFace size={36} /></div>}
+                  <div className={`max-w-[85%] break-words rounded-2xl px-4 py-2.5 leading-relaxed ${mine ? 'whitespace-pre-wrap border border-cyan/35 bg-cyan/10' : m.error ? 'border border-red-400/40 bg-red-500/10 text-red-100' : 'border border-white/12 bg-white/[.06]'}`}>
+                    {m.content ? (mine || m.error ? m.content : <Md text={m.content} />) : <span className="inline-flex gap-1 text-cyan" aria-label="ALLY is thinking"><i className="dot" /><i className="dot" style={{ animationDelay: '.15s' }} /><i className="dot" style={{ animationDelay: '.3s' }} /></span>}
+                    {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); send(undefined, msgs.slice(0, i)); }} className="mt-2 block text-xs text-gold underline">Try again</button>}
+                    {m.at && m.content && !m.error && <div className="mt-1 text-right text-[10px] text-white/35">{clock(m.at)}{mine ? ' ✓✓' : ''}</div>}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
             <div ref={bottom} />
           </div>
         </div>
 
         <div className="border-t border-white/10 px-3 pb-3 pt-2 sm:px-6">
           {msgs.length === 0 && (
-            <div className="mx-auto mb-2 flex max-w-2xl flex-wrap gap-2">{CHIPS.map(([l, q]) => <button key={l} onClick={() => send(q)} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/80 hover:border-cyan/60">{l}</button>)}</div>
+            <div className="mx-auto mb-2 flex max-w-3xl flex-wrap gap-2">{CHIPS.map(([l, q]) => <button key={l} onClick={() => send(q)} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[.8em] text-white/80 hover:border-cyan/60">{l}</button>)}</div>
           )}
-          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="mx-auto flex max-w-2xl items-end gap-2 rounded-2xl border border-cyan/40 bg-void/80 p-2 shadow-[0_0_22px_rgba(79,216,232,.15)]">
+          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-cyan/45 bg-void/80 p-2 shadow-[0_0_22px_rgba(79,216,232,.18)]">
             <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} maxLength={2000} placeholder="Ask anything to ALLY…" aria-label="Message to ALLY"
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
-              className="max-h-32 min-h-[2.5rem] flex-1 resize-none bg-transparent px-2 py-2 text-[15px] outline-none placeholder:text-white/35" />
-            {busy ? <button type="button" onClick={stop} className="h-10 rounded-xl border border-white/30 px-4 text-sm">Stop</button>
-              : <button type="submit" disabled={!text.trim()} className="h-10 rounded-xl bg-cyan px-5 text-sm font-medium text-void disabled:opacity-40" aria-label="Send">➤</button>}
+              className="max-h-32 min-h-[2.6rem] flex-1 resize-none bg-transparent px-2 py-2 outline-none placeholder:text-white/35" />
+            {busy ? <button type="button" onClick={stop} className="h-11 rounded-xl border border-white/30 px-4 text-sm">Stop</button>
+              : <button type="submit" disabled={!text.trim()} className="h-11 rounded-xl bg-cyan px-5 font-medium text-void disabled:opacity-40" aria-label="Send">➤</button>}
           </form>
           <p className="mt-2 text-center text-[10px] text-white/30">ALLY is an AI and can make mistakes. Check important information.</p>
         </div>
       </main>
 
-      <aside className="hidden w-[290px] shrink-0 space-y-4 overflow-y-auto border-l border-white/10 bg-void/85 p-4 backdrop-blur-md xl:block">
+      <aside className="hidden w-[290px] shrink-0 space-y-4 overflow-y-auto border-l border-white/10 bg-void/85 p-4 backdrop-blur-md min-[1700px]:block">
         {CreditsCard}{Tools}
         <div className="rounded-2xl border border-gold/50 bg-void/70 p-4 text-sm"><div className="text-gold">👑 ALLY X1 Premium</div><div className="mt-1 text-xs text-white/55">Unlimited premium features. ₹189 / month.</div><div className="mt-2 text-[11px] text-white/40">Payments are not open yet.</div></div>
       </aside>
@@ -188,11 +220,11 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
       {panel && (
         <div className="fixed inset-0 z-20 grid place-items-center bg-black/70 p-4" onClick={() => setPanel(null)}>
           <div className="w-full max-w-md rounded-2xl border border-cyan/40 bg-void p-6" onClick={(e) => e.stopPropagation()} role="dialog">
-            {panel === 'profile' && <><h3 className="font-display text-lg text-cyan">Profile</h3><p className="mt-3 text-sm text-white/80">Name: {name}</p><p className="text-sm text-white/80">Email: {user?.email}</p></>}
-            {panel === 'subs' && <><h3 className="font-display text-lg text-gold">ALLY X1 Premium</h3><p className="mt-3 text-sm text-white/80">₹189 per month. Premium will include video generation and more.</p><p className="mt-2 text-sm text-white/55">Payments are not open yet, so you cannot buy it today. We will announce it when it opens.</p></>}
+            {panel === 'profile' && <><h3 className="font-display text-lg text-cyan">Profile</h3><p className="mt-3 text-sm text-white/80">Name: {name}</p><p className="text-sm text-white/80">Email: {user?.email}</p><div className="mt-4">{CreditsCard}</div></>}
+            {panel === 'subs' && <><h3 className="font-display text-lg text-gold">ALLY X1 Premium</h3><p className="mt-3 text-sm text-white/80">₹189 per month. Premium will include video generation and more.</p><p className="mt-2 text-sm text-white/55">Payments are not open yet. We will tell you when they are.</p></>}
             {panel === 'settings' && <>
               <h3 className="font-display text-lg text-cyan">Chat settings</h3>
-              <label className="mt-4 flex items-center justify-between gap-4 text-sm"><span>Read ALLY's replies aloud<br /><span className="text-xs text-white/45">Uses your device's voice.</span></span><input type="checkbox" checked={aloud} onChange={toggleAloud} className="h-5 w-5 accent-cyan" /></label>
+              <label className="mt-4 flex items-center justify-between gap-4 text-sm"><span>Read ALLY's replies aloud<br /><span className="text-xs text-white/45">Uses your device's voice. Choose it at #voicelab.</span></span><input type="checkbox" checked={aloud} onChange={toggleAloud} className="h-5 w-5" /></label>
               <p className="mt-4 text-xs text-white/50">Daily limit: 40 messages (resets at midnight, India time).</p>
               <button onClick={async () => { if (confirm('Delete ALL your chats? This cannot be undone.')) { await api.deleteAllConversations(userId); newChat(); setConvs([]); setPanel(null); } }} className="mt-4 rounded-lg border border-red-400/50 px-4 py-2 text-xs text-red-200">Delete all my chats</button>
             </>}
@@ -203,4 +235,16 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
     </div>
   );
   return createPortal(ui, document.body);
+}
+
+/** ALLY's round robot face (white shell, dark visor, cyan eyes). Used in the header and next to her messages. */
+function AllyFace({ size = 40, glow = false }: { size?: number; glow?: boolean }) {
+  return (
+    <svg viewBox="0 0 48 48" width={size} height={size} role="img" aria-label="ALLY" style={glow ? { filter: 'drop-shadow(0 0 14px rgba(79,216,232,.7))' } : undefined}>
+      <circle cx="24" cy="24" r="22.5" fill="#eef2f8" stroke="#4fd8e8" strokeWidth="2" />
+      <rect x="7" y="13" width="34" height="22" rx="11" fill="#090c13" />
+      <path d="M14.5 27.5 q3.5 -7 7 0" stroke="#4fd8e8" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+      <path d="M26.5 27.5 q3.5 -7 7 0" stroke="#4fd8e8" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+    </svg>
+  );
 }
