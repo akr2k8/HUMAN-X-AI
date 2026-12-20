@@ -1,6 +1,7 @@
 import { workersAI } from './providers/workersai';
 import type { Msg, Provider } from './providers/types';
 import { ALLY_SYSTEM } from './prompt';
+import { isHard } from './route';
 import { buildQuery, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
@@ -9,6 +10,8 @@ interface Env {
   SUPABASE_URL: string;
   SUPABASE_PUBLISHABLE_KEY?: string; // optional; the website also sends its public key (public by design, not a secret)
   AI_MODELS?: string;
+  AI_MODELS_HARD?: string;
+  SMART_ROUTING?: string; // 'off' = always use the small model
   DAILY_CHAT_LIMIT?: string;
   TAVILY_API_KEY?: string;     // SECRET (Cloudflare dashboard). Never commit.
   SEARCH_DAILY_LIMIT?: string; // per person per day (default 3)
@@ -19,8 +22,14 @@ const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 /** Which AI answers. To switch provider later, change only this function. */
-function pickProvider(env: Env): Provider {
-  return workersAI(env.AI, (env.AI_MODELS || '@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/meta/llama-3.3-70b-instruct-fp8-fast').split(',').map((s) => s.trim()).filter(Boolean));
+const SMALL = '@cf/meta/llama-3.1-8b-instruct-fp8-fast';
+const BIG = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+function pickProvider(env: Env, hard: boolean): Provider {
+  const list = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean);
+  const small = list(env.AI_MODELS || `${SMALL},${BIG}`);
+  // hard questions go to the bigger model first (set SMART_ROUTING=off to always use the small one); each list falls back to the next
+  const models = hard && env.SMART_ROUTING !== 'off' ? list(env.AI_MODELS_HARD || `${BIG},${SMALL}`) : small;
+  return workersAI(env.AI, models, hard ? 1100 : 800);
 }
 
 async function who(env: Env, token: string, key: string): Promise<{ id: string } | null> {
@@ -48,7 +57,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
   const user = await who(env, token, key).catch(() => null);
   if (!user) return json({ error: 'not_signed_in', message: 'Your session ended. Please sign in again.' }, 401);
 
-  let body: { messages?: Msg[]; now?: string; tz?: string };
+  let body: { messages?: Msg[]; now?: string; tz?: string; name?: string };
   try { body = await req.json(); } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
   // keep only the last turns, only user/assistant roles, and cap the size
   const turns = (body.messages || [])
@@ -70,6 +79,8 @@ async function chat(req: Request, env: Env): Promise<Response> {
   // the visitor's own clock (only plain characters, short) so ALLY knows today's date and time
   const clean = (s: unknown, n: number) => (typeof s === 'string' ? s.replace(/[^A-Za-z0-9 :+\-/_().,]/g, '').slice(0, n) : '');
   const now = clean(body.now, 80), tz = clean(body.tz, 40);
+  const who1 = typeof body.name === 'string' ? body.name.replace(/[^\p{L} .'-]/gu, '').trim().split(/\s+/)[0]?.slice(0, 24) || '' : '';
+  const person = who1 ? `\n\nThe user's first name is ${who1}. Use it rarely, only where it feels natural.` : '';
   const clock = now ? `\n\nCURRENT DATE AND TIME (from the user's device${tz ? ', time zone ' + tz : ''}): ${now}. Use it for any question about today's date, day, time or year.` : '';
   // live web search (only when the question needs it, and only within the limits)
   let sources: Source[] = [];
@@ -89,9 +100,9 @@ async function chat(req: Request, env: Env): Promise<Response> {
       } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'search error: ' + String((e as Error)?.message || e).replace(/[^A-Za-z0-9 :._-]/g, ' ').slice(0, 60); }
     }
   }
-  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock + live }, ...turns];
+  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock + person + live }, ...turns];
   try {
-    const text = await pickProvider(env).stream(messages, req.signal);
+    const text = await pickProvider(env, isHard(lastUser, turns.length)).stream(messages, req.signal);
     const enc = new TextEncoder();
     const out = text.pipeThrough(new TransformStream<string, Uint8Array>({
       start(c) {
