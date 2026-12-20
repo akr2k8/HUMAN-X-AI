@@ -5,8 +5,11 @@ export interface Source { title: string; url: string }
 export function needsSearch(text: string): boolean {
   const t = text.toLowerCase();
   if (t.length < 4) return false;
-  return /\b(weather|temperature|forecast|rain(ing)?|humidity|news|headlines?|latest|breaking|today'?s|right now|currently|current(ly)?|live score|score of|match result|stock|share price|price of|\w+ price|prices?|bitcoin|crypto|gold rate|petrol|diesel|exchange rate|rate of|who won|who is the (current|new)|(search|google|look ?up|find out|check) (the )?(web|internet|online|for|about)?|release date|released|trending|this (week|month|year))\b/.test(t)
-    || /\b(now|today)\b.*\?|\b(in|at|for) (20(2[6-9]|[3-9]\d))\b/.test(t);
+  // the date and time are already known from the visitor's device: no search needed
+  if (/\b(what('s| is)? (the )?(time|date|day)|current time|time now|today'?s date)\b/.test(t) && !/\b(in|at) [a-z]{3,}/.test(t.replace(/\b(in|at) (the )?(time|date)\b/, ''))) return false;
+  // tolerant of typos: "tempppp", "wether", "temprature"; and any "now / today / tonight / tomorrow / latest / current"
+  return /\b(tem+p\w*|we+a?th+e?r\w*|forecast|rain\w*|humid\w*|climate|news|headlines?|latest|breaking|today|tonight|tomorrow|yesterday|now|right now|currently|current\w*|live|score|stocks?|share price|\w+ price|prices?|rates?|bitcoin|crypto|gold|petrol|diesel|who won|release[ds]?|trending|this (week|month|year)|search|google|look ?up|find out)\b/.test(t)
+    || /\b(in|at|for) (20(2[6-9]|[3-9]\d))\b/.test(t);
 }
 
 export function isNews(text: string): boolean { return /\b(news|headlines?|breaking|latest)\b/i.test(text); }
