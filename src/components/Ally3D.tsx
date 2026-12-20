@@ -112,9 +112,10 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         const release = () => { sleeping = false; holdUntil = 0; clearTimeout(holdTimer); play(MODE_CLIP[modeRef.current]); };
         const setMode = (m: AllyMode) => { if (sleeping || performance.now() < holdUntil) return; play(MODE_CLIP[m]); };
         const onGesture = async (e: Event) => {
-          const g = (e as CustomEvent).detail as 'release' | { clip: string; hold?: number; sleep?: boolean };
+          const g = (e as CustomEvent).detail as 'release' | { clip: string; hold?: number; sleep?: boolean; soft?: boolean };
           if (!layerOn()) return;
           if (g === 'release') { if (sleeping) release(); return; }
+          if (sleeping && g.soft) return;   // ALLY's own reply tag never gets her up; only the user can (wake up, or another move they ask for)
           clearTimeout(holdTimer);
           if (g.clip === 'wake') { if (sleeping) { sleeping = false; play(currentName === 'lieDown' ? 'standup' : 'idle', MODE_CLIP[modeRef.current]); holdUntil = performance.now() + 2500; } else release(); return; }
           sleeping = !!g.sleep;

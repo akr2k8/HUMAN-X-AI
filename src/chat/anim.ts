@@ -1,19 +1,12 @@
 // ALLY starts every reply with a tiny tag like [a:happy]. The website hides it and plays that animation.
 import type { Gesture } from './commands';
 
-const MAP: Record<string, Gesture | null> = {
-  happy: { clip: 'happy', hold: 4000 },
-  wave: { clip: 'wave' },
-  goodbye: { clip: 'wave2' },
-  thumbsup: { clip: 'thumbsup' },
-  salute: { clip: 'salute' },
-  sad: { clip: 'sad2', hold: 5000 },
-  dance: { clip: 'dance' },
-  jump: { clip: 'jump' },
-  no: { clip: 'dismiss' },
-  think: { clip: 'thinking', hold: 3500 },
-  none: null,
-};
+import { BODY_ACTIONS } from '../../shared/body';
+
+// built from the one list of real moves (shared/body.ts)
+const MAP: Record<string, Gesture | null> = Object.fromEntries(
+  BODY_ACTIONS.map((a) => [a.tag, a.clip ? { clip: a.clip, soft: true, ...(a.hold ? { hold: a.hold } : {}), ...(a.sleep ? { sleep: true } : {}) } : null]),
+);
 export const ANIM_TAGS = Object.keys(MAP);
 
 /** Splits the streamed text into the clean reply and the animation. `pending` = the tag may still be arriving. */
