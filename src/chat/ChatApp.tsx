@@ -61,9 +61,11 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
   const open = async (id: string) => { abort.current?.abort(); setBusy(false); setCid(id); setDrawer(false); setMsgs(await api.loadMessages(id)); };
   const remove = async (id: string) => { await api.deleteConversation(id); if (id === cid) newChat(); setConvs((c) => c.filter((x) => x.id !== id)); };
 
+  useEffect(() => { const b = box.current; if (!b) return; b.style.height = 'auto'; b.style.height = Math.min(b.scrollHeight, 160) + 'px'; }, [text]);
+
   const send = async (raw?: string, retryFrom?: Msg[]) => {
-    const content = (raw ?? text).trim();
-    if (!retryFrom && (!content || busy)) return;
+    const content = raw ?? text;   // exactly as typed or pasted (not cut, not changed)
+    if (!retryFrom && (!content.trim() || busy || content.length > api.MAX_MESSAGE_CHARS)) return;
     const base: Msg[] = retryFrom ?? [...msgs, { id: uid(), role: 'user', content, at: Date.now() }];
     const ai: Msg = { id: uid(), role: 'assistant', content: '', at: Date.now() };
     setMsgs([...base, ai]); setText(''); setBusy(true);
@@ -210,12 +212,17 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
             <div className="mx-auto mb-2 flex max-w-3xl flex-wrap gap-2">{CHIPS.map(([l, q]) => <button key={l} onClick={() => send(q)} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[.8em] text-white/80 hover:border-cyan/60">{l}</button>)}</div>
           )}
           <form onSubmit={(e) => { e.preventDefault(); send(); }} className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-cyan/45 bg-void/80 p-2 shadow-[0_0_22px_rgba(79,216,232,.18)]">
-            <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} maxLength={2000} placeholder="Ask anything to ALLY…" aria-label="Message to ALLY"
+            <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} placeholder="Ask anything to ALLY…" aria-label="Message to ALLY"
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
               className="max-h-32 min-h-[2.6rem] flex-1 resize-none bg-transparent px-2 py-2 outline-none placeholder:text-white/35" />
             {busy ? <button type="button" onClick={stop} className="h-11 rounded-xl border border-white/30 px-4 text-sm">Stop</button>
-              : <button type="submit" disabled={!text.trim()} className="h-11 rounded-xl bg-cyan px-5 font-medium text-void disabled:opacity-40" aria-label="Send">➤</button>}
+              : <button type="submit" disabled={!text.trim() || text.length > api.MAX_MESSAGE_CHARS} className="h-11 rounded-xl bg-cyan px-5 font-medium text-void disabled:opacity-40" aria-label="Send">➤</button>}
           </form>
+          {text.length > api.MAX_MESSAGE_CHARS * 0.8 && (
+            <p className={`mx-auto mt-1 max-w-3xl text-right text-[11px] ${text.length > api.MAX_MESSAGE_CHARS ? 'text-red-300' : 'text-white/50'}`} role={text.length > api.MAX_MESSAGE_CHARS ? 'alert' : undefined}>
+              {text.length.toLocaleString('en-US')} / {api.MAX_MESSAGE_CHARS.toLocaleString('en-US')}{text.length > api.MAX_MESSAGE_CHARS ? ` · ${(text.length - api.MAX_MESSAGE_CHARS).toLocaleString('en-US')} too many. Please split it into more than one message. Nothing was cut.` : ''}
+            </p>
+          )}
           <p className="mt-2 text-center text-[10px] text-white/30">ALLY is an AI and can make mistakes. Check important information.</p>
         </div>
       </main>
