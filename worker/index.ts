@@ -44,7 +44,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
   const user = await who(env, token, key).catch(() => null);
   if (!user) return json({ error: 'not_signed_in', message: 'Your session ended. Please sign in again.' }, 401);
 
-  let body: { messages?: Msg[] };
+  let body: { messages?: Msg[]; now?: string; tz?: string };
   try { body = await req.json(); } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
   // keep only the last turns, only user/assistant roles, and cap the size
   const turns = (body.messages || [])
@@ -63,7 +63,11 @@ async function chat(req: Request, env: Env): Promise<Response> {
     return json({ error: 'not_signed_in', message: 'Please sign in again.' }, 401);
   }
 
-  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM }, ...turns];
+  // the visitor's own clock (only plain characters, short) so ALLY knows today's date and time
+  const clean = (s: unknown, n: number) => (typeof s === 'string' ? s.replace(/[^A-Za-z0-9 :+\-/_().,]/g, '').slice(0, n) : '');
+  const now = clean(body.now, 80), tz = clean(body.tz, 40);
+  const clock = now ? `\n\nCURRENT DATE AND TIME (from the user's device${tz ? ', time zone ' + tz : ''}): ${now}. Use it for any question about today's date, day, time or year.` : '';
+  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock }, ...turns];
   try {
     const text = await pickProvider(env).stream(messages, req.signal);
     const enc = new TextEncoder();

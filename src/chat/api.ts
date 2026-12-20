@@ -1,7 +1,7 @@
 import { supabase } from '../lib/supabase';
 
 export type Role = 'user' | 'assistant';
-export interface Msg { id: string; role: Role; content: string; error?: boolean }
+export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number }
 export interface Conv { id: string; title: string; updated_at: string }
 export interface Credits { balance: number; per_image: number; free_grant: number }
 
@@ -22,7 +22,7 @@ export async function streamChat(history: { role: Role; content: string }[], onT
       method: 'POST',
       signal,
       headers: { 'content-type': 'application/json', authorization: `Bearer ${token}`, 'x-public-key': KEY || '' },
-      body: JSON.stringify({ messages: history }),
+      body: JSON.stringify({ messages: history, now: new Date().toString(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;

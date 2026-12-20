@@ -19,13 +19,21 @@ export interface HabitatLayout {
   allyPx: number;
 }
 
+// Chat screen geometry (must match .chat-main / sidebar widths in global.css): menu | ALLY space | chat [| right panel]
+export const CHAT_WIDE = 1100; // from this width ALLY stands on the left of the chat
+export function chatAllyCentre(W: number) {
+  const side = 240, right = W >= 1700 ? 290 : 0;
+  const chat = Math.min(900, Math.max(560, 0.52 * W));
+  return (side + (W - side - right - chat) / 2) / W;
+}
+
 export function habitatLayout(W: number, H: number, chatOpen: boolean): HabitatLayout {
   const wide = W / H > 1;
   let tx = wide ? 0.72 : 0.5;      // where the platform centre goes on screen (fraction)
   let ty = wide ? 0.75 : 0.595;
   let maxFrac = wide ? 0.5 : 0.32; // ALLY's height as a share of the screen
-  if (chatOpen) {                  // chat open on a big screen: ALLY stands between the menu and the chat
-    tx = (250 + (W - 250 - 290 - 620) / 2) / W;
+  if (chatOpen) {                  // chat open on a big screen: ALLY stands on the left, between the menu and the chat
+    tx = chatAllyCentre(W);
     ty = 0.88; maxFrac = 0.5;
   }
   const X = tx * W, Y = ty * H;
