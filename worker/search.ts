@@ -3,13 +3,19 @@ export interface Source { title: string; url: string }
 
 /** Does this message need live information? Cheap word check - no AI call, no cost. */
 export function needsSearch(text: string): boolean {
-  const t = text.toLowerCase();
+  const t = text.toLowerCase().replace(/\s+/g, ' ');
   if (t.length < 4) return false;
-  // the date and time are already known from the visitor's device: no search needed
-  if (/\b(what('s| is)? (the )?(time|date|day)|current time|time now|today'?s date)\b/.test(t) && !/\b(in|at) [a-z]{3,}/.test(t.replace(/\b(in|at) (the )?(time|date)\b/, ''))) return false;
-  // tolerant of typos: "tempppp", "wether", "temprature"; and any "now / today / tonight / tomorrow / latest / current"
-  return /\b(tem+p\w*|we+a?th+e?r\w*|forecast|rain\w*|humid\w*|climate|news|headlines?|latest|breaking|today|tonight|tomorrow|yesterday|now|right now|currently|current\w*|live|score|stocks?|share price|\w+ price|prices?|rates?|bitcoin|crypto|gold|petrol|diesel|who won|release[ds]?|trending|this (week|month|year)|search|google|look ?up|find out)\b/.test(t)
-    || /\b(in|at|for) (20(2[6-9]|[3-9]\d))\b/.test(t);
+  // 1) the user asks for a search directly
+  if (/^(please )?(search|google|look ?up)\b/.test(t) || /\b(search|google|look ?up|find out|check) (for |about |up |online|the web|the internet)/.test(t) || /\bon the (web|internet)\b/.test(t)) return true;
+  // 2) clearly live things (typo-tolerant: "tempppp", "wether")
+  if (/\b(tem+p\w*|we+a?th+e?r\w*|forecast|will it rain|is it raining|humidity|news|headlines?|breaking|live score|match score|score of|who won|stock price|share price|bitcoin|ethereum|crypto price|petrol price|diesel price|gold rate|silver rate|exchange rate|trending|release date|(what('s| is) the )?price of)\b/.test(t)) return true;
+  // 3) "latest / current ..." about the real world (not "current in a wire", "latest version of my code")
+  if (/\b(latest|newest|most recent) (news|update|version|model|iphone|android|movie|release|episode|season|score|election|result)/.test(t)) return true;
+  if (/\b(current|new|present) (prime minister|president|ceo|chief minister|governor|champion|holder|price|rate|temperature|weather|situation)\b/.test(t)) return true;
+  if (/\bwho is (the )?(current|new) /.test(t)) return true;
+  // 4) years beyond what the model knows
+  if (/\b(in|during|for|of) (20(2[7-9]|[3-9]\d))\b/.test(t)) return true;
+  return false;
 }
 
 export function isNews(text: string): boolean { return /\b(news|headlines?|breaking|latest)\b/i.test(text); }

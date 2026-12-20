@@ -4,7 +4,7 @@ import type { Msg, Provider } from './types';
 type AiBinding = { run: (model: string, input: unknown, opts?: unknown) => Promise<unknown> };
 
 // `models` is a list: if one is removed or unavailable, the next one is tried.
-export function workersAI(ai: AiBinding, models: string[]): Provider {
+export function workersAI(ai: AiBinding, models: string[], maxTokens = 800): Provider {
   return {
     name: 'workers-ai:' + models[0],
     async stream(messages: Msg[]) {
@@ -12,7 +12,7 @@ export function workersAI(ai: AiBinding, models: string[]): Provider {
       let lastErr: unknown;
       for (const model of models) {
         try {
-          out = (await ai.run(model, { messages, stream: true, max_tokens: 900, temperature: 0.6 })) as ReadableStream<Uint8Array> | { response?: string };
+          out = (await ai.run(model, { messages, stream: true, max_tokens: maxTokens, temperature: 0.7 })) as ReadableStream<Uint8Array> | { response?: string };
           break;
         } catch (e) {
           lastErr = e;

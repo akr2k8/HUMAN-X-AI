@@ -39,6 +39,7 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
   const box = useRef<HTMLTextAreaElement>(null);
   const userId = user?.id ?? '';
   const name = (user?.user_metadata?.full_name as string | undefined) || user?.email?.split('@')[0] || 'friend';
+  useEffect(() => { try { localStorage.setItem('hx-name', name); } catch { /* ignore */ } }, [name]);
 
   useEffect(() => {
     const html = document.documentElement;

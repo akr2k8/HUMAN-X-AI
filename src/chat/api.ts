@@ -23,7 +23,7 @@ export async function streamChat(history: { role: Role; content: string }[], onT
       method: 'POST',
       signal,
       headers: { 'content-type': 'application/json', authorization: `Bearer ${token}`, 'x-public-key': KEY || '' },
-      body: JSON.stringify({ messages: history, now: new Date().toString(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+      body: JSON.stringify({ messages: history, now: new Date().toString(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, name: localStorage.getItem('hx-name') || '' }),
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
