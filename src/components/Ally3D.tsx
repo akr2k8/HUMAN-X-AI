@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { AllyMode } from './AllyPlayer';
 import { ALLY_HEIGHT_UNITS, chatModeFor, habitatLayout } from './habitat';
+import { isNightIST } from '../lib/night';
 
 /**
  * The real 3D ALLY. One model (/models/ally/ally.glb) + small animation-only files (/models/ally/anim/*.glb).
@@ -62,6 +63,24 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
         shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; scene.add(shadow);
 
+        // ----- ALLY's bed (built from simple shapes, no download). Sizes are in ALLY units (she is 1.09 tall); she lies ~1.1 long in her sleeping pose -----
+        const BED = { x: 0.08, z: -0.55, top: 0.26 };          // centre of the bed; height of the mattress top
+        const bed = new THREE.Group(); bed.position.set(BED.x, 0, BED.z); bed.visible = false; bed.scale.setScalar(0.001); scene.add(bed);
+        const bedMat = (c: number, rough: number, em = 0, ei = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0.1, emissive: em, emissiveIntensity: ei });
+        const bedBox = (w: number, h: number, d: number, m: import('three').Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); bed.add(o); };
+        const frameM = bedMat(0x151c2c, 0.6), goldM = bedMat(0xd9b25f, 0.4, 0xd9b25f, 0.3), cyanM = bedMat(0x4fd8e8, 0.4, 0x4fd8e8, 1.4);
+        bedBox(1.34, 0.12, 0.94, frameM, 0, 0.06, 0);               // frame
+        bedBox(1.36, 0.02, 0.02, goldM, 0, 0.125, 0.47);            // gold edge on the front
+        bedBox(1.2, 0.02, 0.02, cyanM, 0.02, 0.03, 0.475);          // cyan light strip under the front
+        bedBox(1.26, 0.14, 0.86, bedMat(0xcfe0f5, 0.9), 0, 0.19, 0);       // mattress (top at 0.26)
+        bedBox(0.34, 0.09, 0.5, bedMat(0xe8f0ff, 0.95), -0.48, 0.305, 0.02); // pillow
+        bedBox(0.06, 0.5, 0.94, frameM, -0.67, 0.25, 0);             // headboard
+        bedBox(0.07, 0.02, 0.94, goldM, -0.67, 0.51, 0);             // gold edge on the headboard
+        const bg = document.createElement('canvas'); bg.width = bg.height = 64;
+        { const x = bg.getContext('2d')!; const gg = x.createRadialGradient(32, 32, 1, 32, 32, 30); gg.addColorStop(0, 'rgba(79,216,232,.35)'); gg.addColorStop(1, 'rgba(79,216,232,0)'); x.fillStyle = gg; x.fillRect(0, 0, 64, 64); }
+        const bedGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bg), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        bedGlow.rotation.x = -Math.PI / 2; bedGlow.position.y = 0.004; bed.add(bedGlow);
+
         // ----- animation controller -----
         const clips = new Map<string, import('three').AnimationClip>();
         const loading = new Map<string, Promise<import('three').AnimationClip | null>>();
@@ -108,31 +127,72 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         };
         // gestures from the chat ("ALLY jump"): play it, ignore mode changes until it is over
         let holdUntil = 0, holdTimer = 0, sleeping = false;
+        // ----- night: from 22:00 to 06:00 India time ALLY sleeps in her bed (she has no walk animation yet, so she hops up onto it) -----
+        let night = isNightIST(), bedSleep = false, bedBlend = 0, bedVis = 0, bedHoldUntil = 0, lastTouch = performance.now();
         gestureCleanup = () => { window.removeEventListener('ally-gesture', onGesture); clearTimeout(holdTimer); };
-        const release = () => { sleeping = false; holdUntil = 0; clearTimeout(holdTimer); play(MODE_CLIP[modeRef.current]); };
-        const setMode = (m: AllyMode) => { if (sleeping || performance.now() < holdUntil) return; play(MODE_CLIP[m]); };
+        const release = () => { if (bedSleep) { bedSleep = false; bedHoldUntil = performance.now() + 900; } sleeping = false; holdUntil = 0; clearTimeout(holdTimer); play(MODE_CLIP[modeRef.current]); };
+        const wakeUp = () => {   // out of bed: stand up first, then slide back to the floor
+          sleeping = false; bedSleep = false; lastTouch = performance.now();
+          holdUntil = performance.now() + 2500; bedHoldUntil = performance.now() + 1400;
+          play('standup', MODE_CLIP[modeRef.current]);
+        };
+        const enterSleep = async (name: string) => {
+          sleeping = true; bedSleep = night; lastTouch = performance.now();
+          const clip = await getClip(name);
+          if (!clip || dead) return;
+          holdUntil = performance.now() + 1e9;
+          play(name, MODE_CLIP[modeRef.current]);
+        };
+        const inBed = () => sleeping && bedSleep && bedBlend > 0.3;
+        const setMode = (m: AllyMode) => {
+          if (m !== 'life') lastTouch = performance.now();
+          if (inBed() && m !== 'life') { wakeUp(); return; }   // the user is talking to her: she wakes up
+          if (sleeping || performance.now() < holdUntil) return;
+          play(MODE_CLIP[m]);
+        };
         const onGesture = async (e: Event) => {
           const g = (e as CustomEvent).detail as 'release' | { clip: string; hold?: number; sleep?: boolean; soft?: boolean };
           if (!layerOn()) return;
+          lastTouch = performance.now();
           if (g === 'release') { if (sleeping) release(); return; }
           if (sleeping && g.soft) return;   // ALLY's own reply tag never gets her up; only the user can (wake up, or another move they ask for)
           clearTimeout(holdTimer);
-          if (g.clip === 'wake') { if (sleeping) { sleeping = false; play(currentName === 'lieDown' ? 'standup' : 'idle', MODE_CLIP[modeRef.current]); holdUntil = performance.now() + 2500; } else release(); return; }
-          sleeping = !!g.sleep;
-          const clip = await getClip(g.clip);
+          if (g.clip === 'wake') {
+            if (sleeping) { if (bedSleep) wakeUp(); else { sleeping = false; play(currentName === 'lieDown' ? 'standup' : 'idle', MODE_CLIP[modeRef.current]); holdUntil = performance.now() + 2500; } }
+            else release();
+            return;
+          }
+          const name = night && g.sleep ? 'sleep' : g.clip;   // at night "lie down" means going to bed, in her sleeping pose
+          const wasBed = bedSleep;
+          sleeping = !!g.sleep; bedSleep = sleeping && night;
+          if (wasBed && !bedSleep) bedHoldUntil = performance.now() + 900;
+          const clip = await getClip(name);
           if (!clip || dead) return;
-          const ms = g.hold ?? (LOOPING.has(g.clip) ? 5000 : clip.duration * 1000 + 400);
+          const ms = g.hold ?? (LOOPING.has(name) ? 5000 : clip.duration * 1000 + 400);
           holdUntil = performance.now() + (g.sleep ? 1e9 : ms);
-          play(g.clip, MODE_CLIP[modeRef.current]);
-          if (!g.sleep && LOOPING.has(g.clip)) holdTimer = window.setTimeout(release, ms);
+          play(name, MODE_CLIP[modeRef.current]);
+          if (!g.sleep && LOOPING.has(name)) holdTimer = window.setTimeout(release, ms);
         };
         window.addEventListener('ally-gesture', onGesture);
         api.current = { setMode };
+        // every few seconds: night begins -> bed when she has been idle for 4 minutes; morning -> she wakes up
+        const nightTimer = window.setInterval(() => {
+          night = isNightIST();
+          const now = performance.now();
+          if (!night && sleeping && bedSleep) wakeUp();
+          else if (night && !sleeping && now >= holdUntil && modeRef.current === 'life' && !document.hidden && now - lastTouch > 240000) enterSleep('sleep');
+        }, 5000);
+        // the chat opens while she is asleep in bed: she wakes up for the visitor
+        const chatWatch = new MutationObserver(() => {
+          if (document.documentElement.dataset.chat === '1' && inBed()) window.setTimeout(() => { if (inBed()) wakeUp(); }, 1600);
+        });
+        chatWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat'] });
 
         await getClip('idle');
         if (dead) return;
         // arriving through the gateway: jump, wave, then settle
-        if (arrive) { getClip('wave'); play('jump', 'wave'); } else play(MODE_CLIP[modeRef.current]);
+        if (night) { sleeping = true; bedSleep = true; bedBlend = 1; holdUntil = performance.now() + 1e9; play('sleep'); }   // night: she is already asleep in bed
+        else if (arrive) { getClip('wave'); play('jump', 'wave'); } else play(MODE_CLIP[modeRef.current]);
         // preload the few clips used soon, quietly
         ['talking', 'listening', 'thinking'].forEach((n) => setTimeout(() => getClip(n), 2500));
 
@@ -168,7 +228,7 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
           renderer.setSize(w, h, false);
           renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
           const ds = document.documentElement.dataset;
-          const L = habitatLayout(w, h, ds.chat === '1' ? chatModeFor(w, h) : null, ds.chatstate === 'active');
+          const L = habitatLayout(w, h, ds.chat === '1' ? chatModeFor(w, h) : null, ds.chatstate === 'active', ds.night === '1');
           cam.aspect = w / h; cam.clearViewOffset();
           // 1) distance so that ALLY's height on screen equals L.allyPx (two passes; perspective makes it not exactly linear)
           let d = (ALLY_HEIGHT_UNITS * h) / (2 * L.allyPx * Math.tan((cam.fov * Math.PI) / 360));
@@ -187,7 +247,7 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         layout();
         window.addEventListener('resize', layout);
         const mo = new MutationObserver(layout);
-        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat', 'data-chatstate'] });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-chat', 'data-chatstate', 'data-night'] });
 
         // ----- draw only while layer 3 is visible -----
         // on small screens the chat covers ALLY completely, so do not waste battery drawing her
@@ -244,20 +304,35 @@ export default function Ally3D({ mode, arrive, onReady, onFail }: { mode: AllyMo
         };
 
         const clock = new THREE.Clock();
-        let raf = 0;
+        let raf = 0, dbgN = 0;
         const frame = () => {
           raf = requestAnimationFrame(frame);
           if (!layerOn()) { clock.getDelta(); return; }
           const dt = Math.min(clock.getDelta(), 0.05);
           mixer.update(dt);
+          // glide between the floor and the bed (a small hop in the middle), and show or hide the bed
+          const onBed = (bedSleep && sleeping) || performance.now() < bedHoldUntil;
+          bedBlend += ((onBed ? 1 : 0) - bedBlend) * (1 - Math.exp(-dt * 3.2));
+          if (Math.abs((onBed ? 1 : 0) - bedBlend) < 0.003) bedBlend = onBed ? 1 : 0;
+          const e = bedBlend * bedBlend * (3 - 2 * bedBlend);
+          ally.position.set(0, (BED.top - 0.03) * e + Math.sin(Math.PI * e) * 0.14, (BED.z - 0.15) * e);
+          shadow.visible = e < 0.05;
+          bedVis += ((night || bedBlend > 0.01 ? 1 : 0) - bedVis) * (1 - Math.exp(-dt * 4));
+          bed.visible = bedVis > 0.01; bed.scale.setScalar(Math.max(bedVis, 0.001));
           applyGaze(dt);
+          if (debug && (++dbgN % 20) === 0) {   // ?gazedebug=1 only: where her body is (bone positions), used to size the bed
+            const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; const v = new THREE.Vector3();
+            ally.traverse((o) => { if ((o as import('three').Bone).isBone) { o.getWorldPosition(v); [v.x, v.y, v.z].forEach((n, i) => { lo[i] = Math.min(lo[i], n); hi[i] = Math.max(hi[i], n); }); } });
+            el.dataset.bbox = [...lo, ...hi].map((n) => n.toFixed(3)).join(',');
+            el.dataset.bed = `${night ? 1 : 0},${bedBlend.toFixed(2)},${sleeping ? 1 : 0},${bed.visible ? 1 : 0}`;
+          }
           renderer.render(scene, cam);
         };
         frame();
         onReady();
 
         cleanup = () => {
-          cancelAnimationFrame(raf); clearTimeout(extraTimer); gestureCleanup();
+          cancelAnimationFrame(raf); clearTimeout(extraTimer); gestureCleanup(); clearInterval(nightTimer); chatWatch.disconnect();
           window.removeEventListener('resize', layout); mo.disconnect();
           window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onMove);
           document.removeEventListener('mouseleave', onLeave); window.removeEventListener('mouseout', onOut); window.removeEventListener('blur', onLeave);

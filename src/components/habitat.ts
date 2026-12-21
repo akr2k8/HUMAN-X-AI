@@ -29,16 +29,16 @@ export const BOTTOM_PX = 150;                              // top: message bar +
 export const BOTTOM_FRAC = { empty: 0.4, active: 0.26 };   // top: share of the screen height ALLY may use (matches .chat-ally-top)
 export function chatAllyCentre(W: number) { return Math.max(W * ZONE_FRAC, ZONE_MIN_PX) / 2 / W; }
 
-export function habitatLayout(W: number, H: number, chatOpen: ChatMode | false | null, slim = false): HabitatLayout {
+export function habitatLayout(W: number, H: number, chatOpen: ChatMode | false | null, slim = false, night = false): HabitatLayout {
   const wide = W / H > 1;
   let tx = wide ? 0.72 : 0.5;      // where the platform centre goes on screen (fraction)
-  let ty = wide ? 0.75 : 0.595;
+  let ty = wide ? 0.75 : night ? 0.47 : 0.595;   // at night on a phone, a little higher so her bed stays clear of the text
   let maxFrac = wide ? 0.5 : 0.32; // ALLY's height as a share of the screen
   if (chatOpen === 'side') {       // ALLY on the left of the chat panel
-    tx = chatAllyCentre(W);
+    tx = chatAllyCentre(W) + (night ? 0.02 : 0);   // night: a little right so the headboard of her bed is not cut off
     ty = 0.9; maxFrac = 0.5;
   } else if (chatOpen === 'top') { // phone upright: ALLY bottom-left, above the message bar
-    tx = 0.3;
+    tx = night ? 0.46 : 0.3;   // at night her bed is beside her: move her right so the bed stays on screen
     ty = (H - BOTTOM_PX - 12) / H;
     maxFrac = (slim ? BOTTOM_FRAC.active : BOTTOM_FRAC.empty) * 0.92;
   }

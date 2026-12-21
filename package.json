@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:security": "npx --yes tsx tests/security.test.ts",
-    "test:body": "npx --yes tsx tests/body.test.ts"
+    "test:body": "npx --yes tsx tests/body.test.ts",
+    "test:night": "npx --yes tsx tests/night.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

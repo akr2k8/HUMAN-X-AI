@@ -7,6 +7,9 @@ import * as api from './api';
 import type { Conv, Credits, Msg } from './api';
 
 const SUPPORT = 'mailto:akr.genesis0@gmail.com?subject=' + encodeURIComponent('Help & Support - HUMAN X AI');
+/** What ALLY says when the visitor arrives while she is asleep in her bed (22:00-06:00 India time). */
+const WAKE_LINE = "Hey! You're here. Give me a moment to wake up... I'm ready now!";
+
 const CHIPS: [string, string][] = [
   ['🚀 About AKR Genesis', 'Tell me about AKR Genesis.'],
   ['🤖 Meet ALLY', 'Who are you, ALLY? What can you do for me?'],
@@ -24,6 +27,7 @@ const sayAloud = (text: string) => speak(text.replace(/[*_`#]/g, ''), loadSettin
 type Panel = null | 'profile' | 'subs' | 'settings' | 'explore' | 'ally' | 'tools' | 'more' | 'image' | 'novoice';
 
 export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMode: (m: AllyMode) => void }) {
+  const atNight = document.documentElement.dataset.night === '1';
   const { user, signOut } = useAuth();
   const [convs, setConvs] = useState<Conv[]>([]);
   const [cid, setCid] = useState<string | null>(null);
@@ -184,12 +188,14 @@ export default function ChatApp({ onClose, onMode }: { onClose: () => void; onMo
               {empty && (
                 <div className="mx-auto flex min-h-full max-w-xl flex-col items-center text-center"><div className="m-auto flex w-full flex-col items-center py-2">
                   <div className="only-side"><div className="text-5xl text-cyan drop-shadow-[0_0_14px_rgba(79,216,232,.8)]" aria-hidden>💬</div></div>
-                  <h2 className="only-side mt-3 font-display text-[1.5em]">Start a conversation with ALLY…</h2>
+                  <h2 className="only-side mt-3 font-display text-[1.5em]">{atNight ? WAKE_LINE : 'Start a conversation with ALLY…'}</h2>
                   <p className="only-side mt-1 text-white/70">Ask. Explore. Create. Together.</p>
                   <div className="only-top glass rounded-3xl p-4 text-left">
-                    <div className="flex items-center gap-3"><AllyFace size={40} /><span className="font-display text-[1.25em]">Hi there! 👋</span></div>
-                    <p className="mt-2 text-white/85">I'm <b className="text-cyan">ALLY</b> — your AI companion from <b className="text-gold">HUMAN X AI</b>.</p>
-                    <p className="mt-2 text-white/85">What would you like to explore today?</p>
+                    <div className="flex items-center gap-3"><AllyFace size={40} /><span className="font-display text-[1.25em]">{atNight ? 'Hey! 😴' : 'Hi there! 👋'}</span></div>
+                    {atNight
+                      ? <p className="mt-2 text-white/85">{WAKE_LINE.replace('Hey! ', '')}</p>
+                      : <><p className="mt-2 text-white/85">I'm <b className="text-cyan">ALLY</b> — your AI companion from <b className="text-gold">HUMAN X AI</b>.</p>
+                        <p className="mt-2 text-white/85">What would you like to explore today?</p></>}
                   </div>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">{CHIPS.map(([l, q]) => <button key={l} onClick={() => send(q)} className="glass rounded-full px-3 py-1.5 text-[.8em] text-white/90 hover:bg-cyan/10">{l}</button>)}</div>
                 </div></div>
