@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { Link } from './router';
+
+const JOIN_HREF =
+  'mailto:akr.genesis0@gmail.com?subject=' +
+  encodeURIComponent('Join Our Team - AKR Genesis') +
+  '&body=' +
+  encodeURIComponent(
+    'Hello AKR Genesis team,\n\nI would like to join your team.\n\nName:\nRole I am interested in:\nMy skills:\nLinks (portfolio / GitHub / LinkedIn):\nWhy I want to join:\n',
+  );
+
+export const NAV: [string, string][] = [
+  ['Home', '/'],
+  ['About', '/about'],
+  ['Services', '/services'],
+  ['Privacy Policy', '/privacy'],
+  ['Terms & Conditions', '/terms'],
+  ['Contact', '/contact'],
+];
+
+const Arrow = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+export default function SiteNav({ path }: { path: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sn">
+      <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
+        <img src="/site/logo.webp" alt="AKR Genesis" width="1000" height="556" decoding="async" />
+      </Link>
+      <nav className="sn-links" aria-label="Main">
+        {NAV.map(([label, to]) => (
+          <Link key={to} to={to} className={path === to ? 'on' : ''} aria-current={path === to ? 'page' : undefined}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <a className="sn-join" href={JOIN_HREF}>
+        Join Our Team <Arrow />
+      </a>
+      <button className="sn-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span /><span /><span />
+      </button>
+      {open && (
+        <div className="sn-sheet">
+          {NAV.map(([label, to]) => (
+            <Link key={to} to={to} className={path === to ? 'on' : ''} onClick={() => setOpen(false)}>
+              {label}
+            </Link>
+          ))}
+          <a className="sn-join" href={JOIN_HREF}>
+            Join Our Team <Arrow />
+          </a>
+        </div>
+      )}
+    </header>
+  );
+}

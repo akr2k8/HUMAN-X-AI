@@ -13,6 +13,7 @@
     "test": "npx --yes tsx tests/security.test.ts && npx --yes tsx tests/body.test.ts && npx --yes tsx tests/persona.test.ts"
   },
   "dependencies": {
+    "@fontsource/michroma": "^5.3.1",
     "@supabase/supabase-js": "^2.120.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

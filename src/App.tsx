@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import MainLayout from './layouts/MainLayout';
-import Scene from './components/Scene';
-import Home from './pages/Home';
+import Site from './site/Site';
 import Intro from './pages/Intro';
 import VoiceLab from './pages/VoiceLab';
 
@@ -15,19 +13,14 @@ export default function App() {
 
   useEffect(() => {
     if (phase !== 'entering') return;
-    const t = setTimeout(() => setPhase('home'), 3800);
+    const t = setTimeout(() => setPhase('home'), 2300);
     return () => clearTimeout(t);
   }, [phase]);
 
   return (
     <>
       {phase !== 'intro' && (
-        <>
-          <Scene entering={phase === 'entering'} />
-          <MainLayout entering={phase === 'entering'}>
-            <Home onWatch={() => setPhase('intro')} entering={phase === 'entering'} />
-          </MainLayout>
-        </>
+        <Site />
       )}
       {phase !== 'home' && (
         <div
