@@ -1,0 +1,32 @@
+import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react';
+
+// A very small router: it only needs the address bar path. Cloudflare serves index.html for every path.
+export function usePath(): string {
+  const [path, setPath] = useState(() => (typeof location === 'undefined' ? '/' : location.pathname));
+  useEffect(() => {
+    const on = () => setPath(location.pathname);
+    window.addEventListener('popstate', on);
+    return () => window.removeEventListener('popstate', on);
+  }, []);
+  return path.length > 1 ? path.replace(/\/+$/, '') : path;
+}
+
+export function go(to: string) {
+  if (location.pathname === to) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  history.pushState({}, '', to);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  window.scrollTo({ top: 0 });
+}
+
+export function Link({ to, onClick, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const click = (e: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(e);
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    go(to);
+  };
+  return <a href={to} onClick={click} {...rest} />;
+}
