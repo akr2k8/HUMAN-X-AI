@@ -58,10 +58,10 @@ export default function OrisLogin() {
 
   return (
     <div className="lg">
-      <div className="lg-art" aria-hidden="true" />
+      <div className="lg-art" aria-hidden="true"><img src="/site/coin.webp" alt="" width="900" height="900" /></div>
       <a className="lg-top" href="/">AKR Genesis <i /></a>
       <form className="lg-card" onSubmit={submit} noValidate>
-        <img className="lg-coin" src="/site/brand.webp" alt="AKR Genesis" width="150" height="150" />
+        <img className="lg-coin" src="/site/coin-sm.webp" alt="AKR Genesis" width="300" height="300" />
         <p className="lg-brand">AKR.GENESIS</p>
         <p className="lg-tag">Building the Future with Robotics &amp; AI</p>
         <div className="lg-rule"><i /></div>
