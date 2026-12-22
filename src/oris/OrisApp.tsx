@@ -3,20 +3,36 @@ import { useAuth } from '../hooks/useAuth';
 import * as api from './api';
 import type { Conv, Msg } from './api';
 import { Md } from './md';
-import { CreditsChip, CreditsPanel, LowCreditsBar, useCredits } from './credits';
+import { CreditsChip, CreditsPanel, Gem, LowCreditsBar, Modal, useCredits } from './credits';
+import './oris.css';
 import { go } from '../site/router';
 import OrisLogin from './OrisLogin';
 
 const uid = () => Math.random().toString(36).slice(2);
-const WELCOME = "Hello. I'm ORIS, your AI companion. What would you like to explore today?";
-const CHIPS = ['Tell me about AKR Genesis', 'Help me learn something new', 'Explain a topic simply', 'Help me write something'];
+const CHIPS: [string, string][] = [['star', 'Tell me about AKR Genesis'], ['book', 'Help me learn something new'], ['bulb', 'Explain a topic simply'], ['pen', 'Help me write something']];
+const FEATURES: [string, string][] = [
+  ['Talk naturally', 'Ask anything. ORIS answers in simple, clear words and can reply in your language, including Hindi, Malayalam and Tamil.'],
+  ['Learn step by step', 'Ask ORIS to teach a topic slowly, with examples, until it makes sense.'],
+  ['Write with you', 'Letters, messages, ideas and summaries. You stay in charge of the final words.'],
+  ['Live web search', 'For news and recent facts, ORIS can search the web and show its sources. There is a small daily limit, and it may be off at times.'],
+  ['Image creation: coming soon', 'Your free credits are saved for it. It is not available yet.'],
+];
+const Ic = ({ n, s = 22 }: { n: string; s?: number }) => {
+  const d: Record<string, string> = {
+    plus: 'M12 5v14M5 12h14', star: 'M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z', book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5', bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
+    pen: 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', clock: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+    gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6', help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 17h.01',
+    shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5', moon: 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z', menu: 'M4 7h16M4 12h16M4 17h16', spark: 'M12 3l1.500 4.500L18 9l-4.500 1.500L12 15l-1.500-4.500L6 9l4.500-1.500z',
+  };
+  return <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d[n]} /></svg>;
+};
 const SUPPORT = 'mailto:akr.genesis0@gmail.com?subject=' + encodeURIComponent('Help & Support - ORIS');
 
 export default function OrisApp() {
   const { user, loading, recovering } = useAuth();
   useEffect(() => { if (user && !recovering && location.pathname === '/login') go('/oris'); }, [user, recovering]);
   useEffect(() => { document.title = 'ORIS | AKR Genesis'; return () => { document.title = 'AKR Genesis'; }; }, []);
-  if (loading) return <div className="grid min-h-[100dvh] place-items-center bg-[#07080c] text-white/50">Loading…</div>;
+  if (loading) return <div className="grid min-h-[100dvh] place-items-center text-neutral-500">Loading…</div>;
   if (!user || recovering) return <OrisLogin />;
   return <Chat />;
 }
@@ -33,6 +49,10 @@ function Chat() {
   const credits = useCredits();
   const [panel, setPanel] = useState(false);
   const [barOff, setBarOff] = useState(false);
+  const [dlg, setDlg] = useState<null | 'features' | 'settings'>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => { try { return localStorage.getItem('oris-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
+  const flip = () => setTheme((t) => { const n = t === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('oris-theme', n); } catch { /* ignore */ } return n; });
+  const [hist, setHist] = useState(true);
   const abort = useRef<AbortController | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -81,103 +101,138 @@ function Chat() {
   const over = text.length > api.MAX_MESSAGE_CHARS;
   const clock = (at?: number) => (at ? new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '');
 
+  const initial = (name[0] || 'U').toUpperCase();
   const Sidebar = (
-    <aside className={`fixed inset-y-0 left-0 z-30 flex w-[17rem] flex-col border-r border-white/10 bg-[#0a0b10] transition-transform md:static md:translate-x-0 ${side ? 'translate-x-0' : '-translate-x-full'}`} aria-label="Conversations">
-      <div className="flex items-center gap-3 px-4 py-4">
-        <a href="/" aria-label="AKR Genesis home"><img src="/site/mark-light.webp" alt="" width="936" height="844" className="h-9 w-auto" /></a>
-        <span className="font-display text-xl tracking-[0.3em] text-gold">ORIS</span>
-      </div>
-      <button onClick={newChat} className="mx-3 mb-2 rounded-xl border border-gold/40 px-3 py-2.5 text-left text-sm text-gold transition hover:bg-gold/10">＋ New conversation</button>
-      <div className="px-4 pb-1 pt-3 text-[10px] tracking-[0.25em] text-white/40">HISTORY</div>
-      <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 pb-2">
-        {convs.length === 0 && <p className="px-3 py-2 text-xs text-white/40">No conversations yet.</p>}
-        {convs.map((c) => (
-          <div key={c.id} className={`group flex items-center rounded-lg ${c.id === cid ? 'bg-white/10' : 'hover:bg-white/5'}`}>
-            <button onClick={() => open(c.id)} className="min-w-0 flex-1 truncate px-3 py-2 text-left text-sm text-white/85">{c.title}</button>
-            <button onClick={() => remove(c.id)} aria-label={`Delete ${c.title}`} className="px-3 text-white/30 hover:text-red-300">✕</button>
+    <aside className={`oc-side${side ? ' open' : ''}`} aria-label="Menu">
+      <a className="oc-brand" href="/" aria-label="AKR Genesis home">
+        <span className="oc-logo"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
+        <span><b>ORIS</b><small>Your AI Companion</small></span>
+      </a>
+      <nav className="oc-nav">
+        <button onClick={newChat} className="oc-new"><span className="ico"><Ic n="spark" s={20} /></span>New Conversation<Ic n="plus" s={20} /></button>
+        <button onClick={() => { setDlg('features'); setSide(false); }}><Ic n="grid" />Explore Features</button>
+        <button onClick={() => setHist(!hist)} aria-expanded={hist}><Ic n="clock" />My History<i className="car">{hist ? '⌃' : '⌄'}</i></button>
+        {hist && (
+          <div className="oc-hist">
+            {convs.length === 0 && <p>No conversations yet.</p>}
+            {convs.map((c) => (
+              <div key={c.id} className={'row' + (c.id === cid ? ' on' : '')}>
+                <button onClick={() => open(c.id)} className="t">{c.title}</button>
+                <button onClick={() => remove(c.id)} aria-label={`Delete ${c.title}`} className="d">✕</button>
+              </div>
+            ))}
           </div>
-        ))}
+        )}
+        <button onClick={() => { setDlg('settings'); setSide(false); }}><Ic n="gear" />Settings</button>
+        <a href={SUPPORT}><Ic n="help" />Help &amp; Support</a>
       </nav>
-      <div className="space-y-0.5 border-t border-white/10 p-3 text-sm">
-        <div className="truncate px-3 pb-1 text-xs text-white/50">{user?.email}</div>
-        <a href={SUPPORT} className="block rounded-lg px-3 py-2 text-white/80 hover:bg-white/5">Help &amp; support</a>
-        <a href="/" className="block rounded-lg px-3 py-2 text-white/80 hover:bg-white/5">← AKR Genesis</a>
-        <button onClick={() => { void signOut(); }} className="block w-full rounded-lg px-3 py-2 text-left text-white/60 hover:bg-white/5">Log out</button>
-        <button onClick={async () => { if (confirm('Delete ALL your conversations? This cannot be undone.')) { await api.deleteAllConversations(userId); newChat(); setConvs([]); } }} className="block w-full rounded-lg px-3 py-2 text-left text-xs text-red-300/70 hover:bg-white/5">Delete all my conversations</button>
+      <div className="oc-foot">
+        <div className="oc-user">
+          <span className="av">{initial}</span>
+          <span className="who"><b>{name}</b><small>Free Plan</small></span>
+        </div>
+        <button className="oc-up" onClick={() => { setPanel(true); setSide(false); }}><Gem />Upgrade to Premium<i>›</i></button>
+        <p>AKR Genesis © All Rights Reserved.<br /><span>Innovation • Intelligence • Infinity</span></p>
       </div>
     </aside>
   );
 
   return (
-    <div className="flex h-[100dvh] bg-[#07080c] text-white">
+    <div className="oc" data-theme={theme}>
       {Sidebar}
-      {side && <button aria-label="Close menu" className="fixed inset-0 z-20 bg-black/60 md:hidden" onClick={() => setSide(false)} />}
-      <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-white/10 px-3 py-3 md:px-6">
-          <button onClick={() => setSide(true)} className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 md:hidden" aria-label="Open menu">☰</button>
-          <div className="leading-tight"><div className="font-display tracking-[0.25em] text-gold">ORIS</div><div className="text-[11px] text-white/50">Your AI Companion</div></div>
+      {side && <button aria-label="Close menu" className="oc-scrim" onClick={() => setSide(false)} />}
+      <main className="oc-main">
+        <header className="oc-top">
+          <button onClick={() => setSide(true)} className="oc-icon oc-burger" aria-label="Open menu"><Ic n="menu" /></button>
+          <span className="oc-title"><b>ORIS</b></span>
+          {!online && <span className="oc-off">Offline</span>}
+          <span className="oc-gap" />
           <CreditsChip bal={credits.bal} low={credits.low} onClick={() => setPanel(true)} />
-          {!online && <span className={`${credits.bal === null ? 'ml-auto ' : ''}text-xs text-red-300`}>Offline</span>}
+          <button onClick={flip} className="oc-icon" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><Ic n={theme === 'dark' ? 'sun' : 'moon'} /></button>
         </header>
         {credits.low && !barOff && <LowCreditsBar onOpen={() => setPanel(true)} onClose={() => setBarOff(true)} />}
         {panel && credits.bal !== null && <CreditsPanel bal={credits.bal} low={credits.low} onClose={() => setPanel(false)} />}
+        {dlg === 'features' && (
+          <Modal title="Explore ORIS" onClose={() => setDlg(null)}>
+            <ul className="oc-feat">{FEATURES.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
+          </Modal>
+        )}
+        {dlg === 'settings' && (
+          <Modal title="Settings" onClose={() => setDlg(null)}>
+            <p className="oc-mute">Signed in as {user?.email}</p>
+            <div className="oc-set">
+              <span>Theme</span>
+              <button onClick={flip} className="oc-btn sm">{theme === 'dark' ? 'Dark · switch to light' : 'Light · switch to dark'}</button>
+            </div>
+            <div className="oc-set">
+              <span>Log out of this device</span>
+              <button onClick={() => { void signOut(); }} className="oc-btn sm">Log out</button>
+            </div>
+            <div className="oc-set">
+              <span>Delete all my conversations</span>
+              <button onClick={async () => { if (confirm('Delete ALL your conversations? This cannot be undone.')) { await api.deleteAllConversations(userId); newChat(); setConvs([]); setDlg(null); } }} className="oc-btn sm danger">Delete all</button>
+            </div>
+          </Modal>
+        )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-5 md:px-6">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5">
-            {msgs.length === 0 && (
-              <div className="py-10 text-center md:py-20">
-                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-gold/50 font-display text-xl text-gold shadow-[0_0_30px_rgba(217,178,95,.25)]">O</div>
-                <h2 className="mx-auto mt-5 max-w-md text-xl text-white/90">{WELCOME}</h2>
-                <div className="mt-6 flex flex-wrap justify-center gap-2">{CHIPS.map((c) => <button key={c} onClick={() => send(c)} className="rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition hover:border-cyan/60 hover:text-white">{c}</button>)}</div>
-              </div>
-            )}
-            {msgs.map((m) => {
-              const mine = m.role === 'user';
-              const last = m.id === msgs[msgs.length - 1]?.id;
-              return (
-                <div key={m.id} className={`flex ${mine ? 'justify-end' : 'gap-3'}`}>
-                  {!mine && <div className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/50 font-display text-xs text-gold">O</div>}
-                  <div className={`min-w-0 max-w-[92%] break-words leading-relaxed ${mine ? 'whitespace-pre-wrap rounded-2xl bg-[#1a1d27] px-4 py-2.5' : m.error ? 'rounded-2xl border border-red-400/40 bg-red-500/10 px-4 py-2.5 text-red-100' : 'pt-1 text-white/90'}`}>
-                    {m.content
-                      ? (mine || m.error ? m.content : <Md text={m.content} sources={m.sources} />)
-                      : <span className="inline-flex gap-1 text-cyan" role="status" aria-label="ORIS is thinking"><i className="h-2 w-2 animate-bounce rounded-full bg-current" /><i className="h-2 w-2 animate-bounce rounded-full bg-current [animation-delay:.15s]" /><i className="h-2 w-2 animate-bounce rounded-full bg-current [animation-delay:.3s]" /></span>}
-                    {m.sources && m.sources.length > 0 && m.content && (
-                      <div className="mt-3 border-t border-white/10 pt-2 text-xs">
-                        <div className="text-cyan">Searched the web · sources</div>
-                        <div className="mt-1 flex flex-wrap gap-1.5">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="max-w-full truncate rounded-full border border-white/20 px-2.5 py-0.5 text-white/70 hover:border-cyan/60">{i + 1}. {s.title}{s.domain ? ` · ${s.domain}` : ''}{s.date ? ` · ${s.date}` : ''}</a>)}</div>
-                      </div>
-                    )}
-                    {m.cut && m.content && !busy && last && (
-                      <div className="mt-2 text-sm text-gold">This answer reached the length limit and is not finished. <button onClick={() => send('Please continue exactly where you stopped. Do not repeat anything.')} className="ml-1 rounded-full border border-cyan/60 px-3 py-0.5 text-cyan hover:bg-cyan/10">Continue ▸</button></div>
-                    )}
-                    {m.note && m.content && <div className="mt-2 text-xs text-gold">Live search did not run: {m.note}</div>}
-                    {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); void send(undefined, msgs.slice(0, i)); }} className="mt-2 block text-xs text-gold underline">Try again</button>}
-                    {m.at && m.content && !m.error && <div className={`mt-1 text-[10px] text-white/35 ${mine ? 'text-right' : ''}`}>{clock(m.at)}</div>}
+        <div className="oc-scroll">
+          {msgs.length === 0 ? (
+            <div className="oc-hero">
+              <div className="oc-orb"><span className="halo" /><span className="coin"><img src="/site/oris-mark.webp" alt="ORIS" width="640" height="640" /></span><span className="pad" /></div>
+              <h1>Hello. I’m <b>ORIS</b>,</h1>
+              <p className="sub">Your AI Companion</p>
+              <div className="oc-rule"><i /></div>
+              <p className="ask">What would you like to explore today?</p>
+              <div className="oc-chips">{CHIPS.map(([ic, c]) => <button key={c} onClick={() => send(c)}><Ic n={ic} />{c}</button>)}</div>
+            </div>
+          ) : (
+            <div className="oc-msgs">
+              {msgs.map((m) => {
+                const mine = m.role === 'user';
+                const last = m.id === msgs[msgs.length - 1]?.id;
+                return (
+                  <div key={m.id} className={'oc-m' + (mine ? ' me' : '')}>
+                    {!mine && <span className="oc-av"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>}
+                    <div className={'oc-b' + (mine ? ' me' : m.error ? ' err' : '')}>
+                      {m.content
+                        ? (mine || m.error ? m.content : <Md text={m.content} sources={m.sources} />)
+                        : <span className="oc-dots" role="status" aria-label="ORIS is thinking"><i /><i /><i /></span>}
+                      {m.sources && m.sources.length > 0 && m.content && (
+                        <div className="oc-src">
+                          <div>Searched the web · sources</div>
+                          <div className="l">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{i + 1}. {s.title}{s.domain ? ` · ${s.domain}` : ''}{s.date ? ` · ${s.date}` : ''}</a>)}</div>
+                        </div>
+                      )}
+                      {m.cut && m.content && !busy && last && (
+                        <div className="oc-note">This answer reached the length limit and is not finished. <button onClick={() => send('Please continue exactly where you stopped. Do not repeat anything.')} className="oc-btn sm">Continue ▸</button></div>
+                      )}
+                      {m.note && m.content && <div className="oc-note sm">Live search did not run: {m.note}</div>}
+                      {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); void send(undefined, msgs.slice(0, i)); }} className="oc-retry">Try again</button>}
+                      {m.at && m.content && !m.error && <div className="oc-time">{clock(m.at)}</div>}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-            <div ref={bottom} />
-          </div>
+                );
+              })}
+              <div ref={bottom} />
+            </div>
+          )}
         </div>
 
-        <div className="px-3 pb-3 md:px-6 md:pb-5">
-          <div className="mx-auto max-w-3xl">
-            {text.length > api.MAX_MESSAGE_CHARS * 0.8 && (
-              <p className={`mb-1 text-right text-[11px] ${over ? 'text-red-300' : 'text-white/60'}`} role={over ? 'alert' : undefined}>
-                {text.length.toLocaleString('en-US')} / {api.MAX_MESSAGE_CHARS.toLocaleString('en-US')}{over ? ` · ${(text.length - api.MAX_MESSAGE_CHARS).toLocaleString('en-US')} too many. Please split it into more than one message. Nothing was cut.` : ''}
-              </p>
-            )}
-            <form onSubmit={(e) => { e.preventDefault(); void send(); }} className="flex items-end gap-2 rounded-3xl border border-white/15 bg-[#0e1016] p-2 shadow-[0_0_30px_rgba(79,216,232,.08)] focus-within:border-cyan/50">
-              <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} placeholder="Message ORIS…" aria-label="Message to ORIS"
-                onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }}
-                className="max-h-44 min-h-[2.75rem] flex-1 resize-none bg-transparent px-3 py-2.5 outline-none placeholder:text-white/40" />
-              {busy
-                ? <button type="button" onClick={() => abort.current?.abort()} className="h-11 shrink-0 rounded-full border border-white/40 px-4 text-sm">Stop</button>
-                : <button type="submit" disabled={!text.trim() || over} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold text-lg text-black disabled:opacity-30" aria-label="Send">➤</button>}
-            </form>
-            <p className="mt-2 text-center text-[11px] text-white/35">ORIS can make mistakes. Check important facts. Daily limit: 40 messages. AKR Genesis © All Rights Reserved.</p>
-          </div>
+        <div className="oc-compose">
+          {text.length > api.MAX_MESSAGE_CHARS * 0.8 && (
+            <p className={'oc-count' + (over ? ' bad' : '')} role={over ? 'alert' : undefined}>
+              {text.length.toLocaleString('en-US')} / {api.MAX_MESSAGE_CHARS.toLocaleString('en-US')}{over ? ` · ${(text.length - api.MAX_MESSAGE_CHARS).toLocaleString('en-US')} too many. Please split it into more than one message. Nothing was cut.` : ''}
+            </p>
+          )}
+          <form onSubmit={(e) => { e.preventDefault(); void send(); }} className="oc-form">
+            <span className="osp"><Ic n="spark" s={24} /></span>
+            <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} placeholder="Message ORIS…" aria-label="Message to ORIS"
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }} />
+            {busy
+              ? <button type="button" onClick={() => abort.current?.abort()} className="oc-stop">Stop</button>
+              : <button type="submit" disabled={!text.trim() || over} className="oc-send" aria-label="Send">➤</button>}
+          </form>
+          <p className="oc-disc"><Ic n="shield" s={16} />ORIS can make mistakes. Check important facts.<i>|</i>Daily limit: 40 messages.</p>
         </div>
       </main>
     </div>

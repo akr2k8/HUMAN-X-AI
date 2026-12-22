@@ -3,6 +3,7 @@ import { Link } from './router';
 export default function SiteFooter() {
   return (
     <footer className="sf">
+      <img className="sf-logo" src="/site/akr-coin-sm.webp" alt="AKR Genesis" width="192" height="192" loading="lazy" />
       <p className="sf-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
       <nav className="sf-links" aria-label="Legal">
         <Link to="/privacy">Privacy Policy</Link>

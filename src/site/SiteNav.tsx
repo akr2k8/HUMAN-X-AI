@@ -21,12 +21,12 @@ const Arrow = () => (
   </svg>
 );
 
-export default function SiteNav({ path, dark }: { path: string; dark?: boolean }) {
+export default function SiteNav({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
   return (
     <header className="sn">
       <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
-        <img src={dark ? '/site/mark-light.webp' : '/site/mark.webp'} alt="AKR Genesis" width="936" height="844" decoding="async" />
+        <img src="/site/akr-coin-sm.webp" alt="AKR Genesis" width="192" height="192" decoding="async" />
       </Link>
       <nav className="sn-links" aria-label="Main">
         {NAV.map(([label, to]) => (
