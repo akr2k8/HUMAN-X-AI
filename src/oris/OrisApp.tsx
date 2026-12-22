@@ -3,6 +3,7 @@ import { useAuth } from '../hooks/useAuth';
 import * as api from './api';
 import type { Conv, Msg } from './api';
 import { Md } from './md';
+import { go } from '../site/router';
 import OrisLogin from './OrisLogin';
 
 const uid = () => Math.random().toString(36).slice(2);
@@ -11,10 +12,11 @@ const CHIPS = ['Tell me about AKR Genesis', 'Help me learn something new', 'Expl
 const SUPPORT = 'mailto:akr.genesis0@gmail.com?subject=' + encodeURIComponent('Help & Support - ORIS');
 
 export default function OrisApp() {
-  const { user, loading } = useAuth();
+  const { user, loading, recovering } = useAuth();
+  useEffect(() => { if (user && !recovering && location.pathname === '/login') go('/oris'); }, [user, recovering]);
   useEffect(() => { document.title = 'ORIS | AKR Genesis'; return () => { document.title = 'AKR Genesis'; }; }, []);
   if (loading) return <div className="grid min-h-[100dvh] place-items-center bg-[#07080c] text-white/50">Loading…</div>;
-  if (!user) return <OrisLogin />;
+  if (!user || recovering) return <OrisLogin />;
   return <Chat />;
 }
 

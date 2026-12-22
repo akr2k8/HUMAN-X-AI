@@ -12,7 +12,7 @@ const Vectra = lazy(() => import('../vectra/VectraPage'));
 export default function Site() {
   const path = usePath();
   const page = NAV.find(([, to]) => to === path);
-  if (path === '/oris') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
+  if (path === '/oris' || path === '/login') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
   const vectra = path === '/vectra';
   return (
     <div className="site">
