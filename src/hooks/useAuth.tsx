@@ -10,6 +10,9 @@ type Auth = {
   signUp: (email: string, password: string, name?: string) => Promise<Result>;
   signIn: (email: string, password: string) => Promise<Result>;
   signInWithGoogle: () => Promise<Result>;
+  recovering: boolean;
+  resetPassword: (email: string) => Promise<Result>;
+  updatePassword: (password: string) => Promise<Result>;
   signOut: () => Promise<void>;
 };
 
@@ -30,6 +33,7 @@ function friendly(msg: string): string {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(authConfigured);
+  const [recovering, setRecovering] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -37,7 +41,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(data.session);
       setLoading(false);
     });
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((e, s) => {
+      setSession(s);
+      if (e === 'PASSWORD_RECOVERY') setRecovering(true);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -69,6 +76,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         provider: 'google',
         options: { redirectTo: window.location.origin + window.location.pathname },
       });
+      return { error: error ? friendly(error.message) : null };
+    },
+    recovering,
+    async resetPassword(email) {
+      if (!supabase) return notReady;
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/login' });
+      return { error: error ? friendly(error.message) : null };
+    },
+    async updatePassword(password) {
+      if (!supabase) return notReady;
+      const { error } = await supabase.auth.updateUser({ password });
+      if (!error) setRecovering(false);
       return { error: error ? friendly(error.message) : null };
     },
     async signOut() {
