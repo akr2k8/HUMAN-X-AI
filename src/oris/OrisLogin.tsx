@@ -60,7 +60,9 @@ export default function OrisLogin() {
     <div className="lg">
       <div className="lg-art" aria-hidden="true"><img src="/site/coin.webp" alt="" width="900" height="900" /></div>
       <a className="lg-top" href="/">AKR Genesis <i /></a>
-      <form className="lg-card" onSubmit={submit} noValidate>
+      <div className="lg-stage">
+      <a className="lg-home" href="/" aria-label="AKR Genesis home" />
+      <form className={'lg-card ' + m} onSubmit={submit} noValidate>
         <img className="lg-coin" src="/site/coin-sm.webp" alt="AKR Genesis" width="300" height="300" />
         <p className="lg-brand">AKR.GENESIS</p>
         <p className="lg-tag">Building the Future with Robotics &amp; AI</p>
@@ -111,6 +113,7 @@ export default function OrisLogin() {
             : <>{m === 'up' ? 'Already have an account?' : 'Remembered it?'} <button type="button" onClick={() => go('in')}>Sign In</button></>}
         </p>
       </form>
+      </div>
       <p className="lg-copy"><i />© AKR Genesis. All Rights Reserved.</p>
       <p className="lg-motto">Dream <b>•</b> Build <b>•</b> Innovate</p>
     </div>

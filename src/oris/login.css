@@ -64,3 +64,33 @@
 @media (prefers-reduced-motion:reduce){ .lg-card,.lg-coin,.lg-art img,.lg-go::after{ animation:none; } }
 .lg, .lg *, .lg *::before, .lg *::after { box-sizing:border-box; }
 .lg { grid-template-columns:minmax(0,1fr); }
+
+/* ---------- desktop: exact picture, real form on top ---------- */
+.lg-stage { display:contents; }
+.lg-home { display:none; }
+@media (min-width:901px){
+  .lg { padding:0; display:block; background:#dfe3ec; --u:calc(max(100vw, 177.68svh) / 1672); }
+  .lg::before, .lg-art, .lg-top, .lg-copy, .lg-motto, .lg-coin, .lg-brand, .lg-tag, .lg-rule { display:none; }
+  .lg-stage { display:block; position:absolute; left:50%; top:50%; width:max(100vw,177.68svh); aspect-ratio:1672/941; transform:translate(-50%,-50%); background:url(/site/login-bg.webp) center/100% 100% no-repeat; }
+  .lg-home { display:block; position:absolute; left:calc(var(--u)*1470); top:calc(var(--u)*30); width:calc(var(--u)*190); height:calc(var(--u)*50); }
+  .lg-card { position:absolute; left:calc(var(--u)*878); top:calc(var(--u)*335); width:calc(var(--u)*492); margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; animation:none; text-align:center; }
+  .lg-card::before, .lg-card::after { display:none; }
+  .lg h1 { font-size:calc(var(--u)*43); line-height:1.1; margin-top:calc(var(--u)*4); }
+  .lg-sub { font-size:calc(var(--u)*17.5); margin:calc(var(--u)*4) 0 calc(var(--u)*17); color:#1d2029; }
+  .lg-f { height:calc(var(--u)*51); gap:calc(var(--u)*16); margin-bottom:calc(var(--u)*18); padding:0 calc(var(--u)*22); background:rgba(255,255,255,.82); }
+  .lg-f svg { width:calc(var(--u)*24); height:calc(var(--u)*24); flex:none; }
+  .lg-f input { font-size:calc(var(--u)*17.5); }
+  .lg-eye svg { width:calc(var(--u)*26); height:calc(var(--u)*26); }
+  .lg-forgot { font-size:calc(var(--u)*15.5); margin:calc(var(--u)*-8) calc(var(--u)*6) calc(var(--u)*10) auto; }
+  .lg-go { height:calc(var(--u)*60); font-size:calc(var(--u)*24); }
+  .lg-go svg { width:calc(var(--u)*38); height:calc(var(--u)*38); right:calc(var(--u)*12); }
+  .lg-or { font-size:calc(var(--u)*16); margin:calc(var(--u)*6) 0 calc(var(--u)*5); }
+  .lg-google { height:calc(var(--u)*51); font-size:calc(var(--u)*19); }
+  .lg-switch { font-size:calc(var(--u)*16.5); margin-top:calc(var(--u)*16); }
+  .lg-msg { font-size:calc(var(--u)*14.5); margin-bottom:calc(var(--u)*10); padding:calc(var(--u)*8) calc(var(--u)*14); }
+  .lg-card.up .lg-f { height:calc(var(--u)*46); margin-bottom:calc(var(--u)*12); }
+  .lg-card.up .lg-sub { margin-bottom:calc(var(--u)*14); }
+  .lg-card.up .lg-or { margin:calc(var(--u)*4) 0; }
+  .lg-card.up .lg-switch { margin-top:calc(var(--u)*8); }
+  .lg-card.forgot .lg-sub { margin-bottom:calc(var(--u)*30); }
+}
