@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { useAuth } from '../hooks/useAuth';
+import Turnstile, { TURNSTILE_KEY, type TurnstileHandle } from './Turnstile';
 import './login.css';
 
 type Mode = 'in' | 'up' | 'forgot' | 'new';
@@ -29,6 +30,9 @@ export default function OrisLogin() {
   const [show, setShow] = useState(false);
   const [msg, setMsg] = useState<{ t: 'err' | 'ok'; s: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [cap, setCap] = useState('');
+  const ts = useRef<TurnstileHandle>(null);
+  const onToken = useCallback((t: string) => setCap(t), []);
   const m: Mode = recovering ? 'new' : mode;
   const go = (x: Mode) => { setMode(x); setMsg(null); };
 
@@ -38,13 +42,15 @@ export default function OrisLogin() {
     setMsg(null);
     if (m !== 'new' && !email.includes('@')) return setMsg({ t: 'err', s: 'Please enter a valid email address.' });
     if (m !== 'forgot' && pw.length < 8) return setMsg({ t: 'err', s: 'Password must be at least 8 characters.' });
+    if (TURNSTILE_KEY && m !== 'new' && !cap) return setMsg({ t: 'err', s: 'Please wait a moment for the security check, then try again.' });
     setBusy(true);
     const r =
-      m === 'in' ? await signIn(email.trim(), pw)
-      : m === 'up' ? await signUp(email.trim(), pw, name.trim() || undefined)
-      : m === 'forgot' ? await resetPassword(email.trim())
+      m === 'in' ? await signIn(email.trim(), pw, cap)
+      : m === 'up' ? await signUp(email.trim(), pw, name.trim() || undefined, cap)
+      : m === 'forgot' ? await resetPassword(email.trim(), cap)
       : await updatePassword(pw);
     setBusy(false);
+    ts.current?.reset();   // a check token works only once
     if (r.error) setMsg({ t: r.error.startsWith('Account created') ? 'ok' : 'err', s: r.error });
     else if (m === 'forgot') setMsg({ t: 'ok', s: 'If this email has an account, a reset link is on its way. Please check your inbox.' });
   };
@@ -94,6 +100,7 @@ export default function OrisLogin() {
         {msg && <p role="alert" className={'lg-msg ' + msg.t}>{msg.s}</p>}
         {!configured && !loading && <p role="alert" className="lg-msg err">Login is being connected. Please try again soon.</p>}
 
+        <Turnstile ref={ts} onToken={onToken} />
         <button className="lg-go" disabled={busy || loading}>
           <span>{busy ? 'Please wait…' : cta}</span>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

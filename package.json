@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test:security": "npx --yes tsx tests/security.test.ts",
     "test": "npx --yes tsx tests/security.test.ts && npx --yes tsx tests/oris.test.ts",
+    "test:sql": "node tests/schema-sql.test.mjs",
     "test:oris": "npx --yes tsx tests/oris.test.ts"
   },
   "dependencies": {

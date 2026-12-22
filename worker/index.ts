@@ -20,8 +20,9 @@ interface Env {
   SEARCH_MONTHLY_CAP?: string; // everybody together (default 900 of the 1,000 free)
 }
 
+const MAX_BODY_BYTES = 1_500_000;
 const json = (o: unknown, status = 200) =>
-  new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 
 /** Which AI answers. To switch provider later, change only this function. */
 const SMALL = '@cf/meta/llama-3.1-8b-instruct-fp8-fast';
@@ -59,8 +60,15 @@ async function chat(req: Request, env: Env): Promise<Response> {
   const user = await who(env, token, key).catch(() => null);
   if (!user) return json({ error: 'not_signed_in', message: 'Your session ended. Please sign in again.' }, 401);
 
+  // refuse huge bodies before reading them (14 turns x 20,000 characters, even at 4 bytes each, is far below this)
+  if (Number(req.headers.get('content-length') || 0) > MAX_BODY_BYTES) return json({ error: 'too_long', message: 'That request is too large.' }, 413);
   let body: { messages?: Msg[]; now?: string; tz?: string; name?: string };
-  try { body = await req.json(); } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
+  try {
+    const raw = await req.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ error: 'too_long', message: 'That request is too large.' }, 413);
+    body = JSON.parse(raw);
+  } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
+  if (!body || typeof body !== 'object') return json({ error: 'bad_request', message: 'Bad request.' }, 400);
   // keep only user/assistant roles and the last turns. Text is NEVER cut silently: a too-long newest message is refused with a clear message.
   const all = (body.messages || [])
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
@@ -94,16 +102,16 @@ async function chat(req: Request, env: Env): Promise<Response> {
   let note = ''; // short, safe reason shown under ORIS's answer when live search could not run
   const lastUser = turns[turns.length - 1].content;
   if (needsSearch(lastUser)) {
-    if (!env.TAVILY_API_KEY) { live = noSearch('search is not set up yet'); note = 'search key is not set in Cloudflare (TAVILY_API_KEY)'; }
+    if (!env.TAVILY_API_KEY) { live = noSearch('search is not set up yet'); note = 'live search is not available right now'; }
     else {
       try {
         const s = (await rpc(env, token, key, 'use_search', { p_user_limit: Number(env.SEARCH_DAILY_LIMIT) || 3, p_month_cap: Number(env.SEARCH_MONTHLY_CAP) || 900 })) as { ok: boolean; reason?: string };
-        if (!s.ok) { live = noSearch(s.reason === 'user_limit' ? 'this user used the free live searches for today' : 'the free live-search allowance is used up for now'); note = s.reason === 'user_limit' ? 'you used your free searches for today' : s.reason === 'month_cap' ? 'the free monthly searches are used up' : 'search limit check said: ' + String(s.reason).slice(0, 40); }
+        if (!s.ok) { live = noSearch(s.reason === 'user_limit' ? 'this user used the free live searches for today' : 'the free live-search allowance is used up for now'); note = s.reason === 'user_limit' ? 'you used your free searches for today' : s.reason === 'month_cap' ? 'the free monthly searches are used up' : 'live search is not available right now'; }
         else {
           const found = await tavilySearch(env.TAVILY_API_KEY, buildQuery(turns), isNews(lastUser), AbortSignal.timeout(8000));
           if (found.context) { sources = found.sources; live = withResults(found.context, now, found.domains); } else { live = noSearch('the search found nothing'); note = 'the search found nothing'; }
         }
-      } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'search error: ' + String((e as Error)?.message || e).replace(/[^A-Za-z0-9 :._-]/g, ' ').slice(0, 60); }
+      } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'live search is not available right now'; }
     }
   }
   const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live }, ...turns];
@@ -120,13 +128,12 @@ async function chat(req: Request, env: Env): Promise<Response> {
       transform(t, c) { c.enqueue(enc.encode(t === CUT_MARK ? `data: ${JSON.stringify({ cut: true })}\n\n` : `data: ${JSON.stringify({ t })}\n\n`)); },
       flush(c) { c.enqueue(enc.encode('data: [DONE]\n\n')); },
     }));
-    return new Response(out, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-used': String(q.used ?? ''), 'x-limit': String(limit) } });
+    return new Response(out, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-used': String(q.used ?? ''), 'x-limit': String(limit) } });
   } catch (e) {
     const m = String((e as Error)?.message || e);
     console.error('AI call failed:', m);
-    const detail = m.replace(/[^\x20-\x7e]/g, ' ').slice(0, 140);
     const busy = /429|rate|limit|capacity|neurons|quota/i.test(m);
-    return json({ error: busy ? 'busy' : 'ai_failed', message: busy ? "ORIS's free AI is very busy or has reached today's free limit. Please try again later." : 'ORIS could not answer right now. Please try again.', detail }, busy ? 429 : 502);
+    return json({ error: busy ? 'busy' : 'ai_failed', message: busy ? "ORIS's free AI is very busy or has reached today's free limit. Please try again later." : 'ORIS could not answer right now. Please try again.' }, busy ? 429 : 502);
   }
 }
 
@@ -134,7 +141,7 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat' && req.method === 'POST') return chat(req, env);
-    if (url.pathname === '/api/health') return json({ ok: true, search_key_present: !!env.TAVILY_API_KEY, ai_models: (env.AI_MODELS || 'default').split(',').length });
+    if (url.pathname === '/api/health') return json({ ok: true });   // nothing about the setup is shown here on purpose
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
   },
