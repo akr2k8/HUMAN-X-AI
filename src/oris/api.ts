@@ -14,11 +14,11 @@ export class ChatError extends Error {
   constructor(message: string, public code: string) { super(message); }
 }
 
-/** Sends the conversation to ALLY's server and calls onText for every piece that arrives. */
+/** Sends the conversation to ORIS's server and calls onText for every piece that arrives. */
 export async function streamChat(history: { role: Role; content: string }[], onText: (t: string) => void, signal: AbortSignal, onSources?: (s: Source[]) => void, onNote?: (n: string) => void, onCut?: () => void) {
   const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
   const token = data.session?.access_token;
-  if (!token) throw new ChatError('Please sign in again to chat with ALLY.', 'not_signed_in');
+  if (!token) throw new ChatError('Please sign in again to chat with ORIS.', 'not_signed_in');
   let res: Response;
   try {
     res = await fetch('/api/chat', {
@@ -29,15 +29,15 @@ export async function streamChat(history: { role: Role; content: string }[], onT
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
-    throw new ChatError('No internet connection, or ALLY is not reachable. Please check and try again.', 'network');
+    throw new ChatError('No internet connection, or ORIS is not reachable. Please check and try again.', 'network');
   }
   if (!res.ok) {
-    let m = 'ALLY could not answer right now. Please try again.', c = 'failed';
+    let m = 'ORIS could not answer right now. Please try again.', c = 'failed';
     try { const j = await res.json(); m = j.message || m; c = j.error || c; if (j.detail) m += ' [' + j.detail + ']'; } catch { /* not json */ }
     throw new ChatError(m, c);
   }
   const reader = res.body?.getReader();
-  if (!reader) throw new ChatError('ALLY sent an empty answer.', 'empty');
+  if (!reader) throw new ChatError('ORIS sent an empty answer.', 'empty');
   const dec = new TextDecoder();
   let buf = '', got = false;
   for (;;) {
@@ -59,7 +59,7 @@ export async function streamChat(history: { role: Role; content: string }[], onT
       } catch { /* ignore */ }
     }
   }
-  if (!got) throw new ChatError('ALLY sent an empty answer. Please try again.', 'empty');
+  if (!got) throw new ChatError('ORIS sent an empty answer. Please try again.', 'empty');
 }
 
 export async function listConversations(): Promise<Conv[]> {

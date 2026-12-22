@@ -1,16 +1,25 @@
-# HUMAN-X-AI
+# AKR Genesis website
 
-By AKR Genesis. Intelligence amplified by humanity.
+By AKR Genesis. Innovation, Intelligence, Infinity.
 
 ## Stack
-React 18, TypeScript, Vite, Tailwind CSS.
+React 18, TypeScript, Vite, Tailwind CSS. Cloudflare Workers (static site + `/api` Worker). Supabase (login, chats).
 
 ## Run
 ```
 npm install
 npm run dev
+npm run build     # type-checks and builds into dist/
+npm test          # security + ORIS prompt tests
 ```
-`npm run build` type-checks and builds into `dist/`.
 
-## Status
-Foundation, placeholder homepage and intro film player. The film is not in the repository yet: add it as `public/videos/intro.mp4`. Until then the intro shows Retry and Skip Introduction. Authentication and ALLY are not built yet.
+## Pages
+- Intro film (`src/pages/Intro.tsx`, do not change)
+- `/` homepage, plus About, Services, Privacy, Terms, Contact (placeholders until written)
+- `/vectra` VECTRA UNIT 1A 3D viewer (in progress)
+- `/oris` ORIS AI chat (in progress)
+
+The old HUMAN X AI / ALLY website is kept in Git history (branch `archive-human-x-ai`).
+
+## Secrets
+Never commit keys. See `.env.example`.
