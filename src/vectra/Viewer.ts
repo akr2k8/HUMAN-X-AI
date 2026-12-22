@@ -6,6 +6,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import type { Action } from './commands';
 
 const ROBOT_H = 1.9;           // the robot is scaled to this height (scene units)
+export const BG = 0xe9ebef;     // light studio colour (same as the page behind it)
 const FRONT_ROT = 0;           // turn the model so its face looks toward +Z (tuned after viewing)
 
 type Hooks = { onProgress?: (p: number) => void; onReady?: () => void; onError?: (m: string) => void; onClips?: (names: string[]) => void };
@@ -28,10 +29,11 @@ export class Viewer {
   private io: IntersectionObserver;
   private dead = false;
   private ring!: THREE.Mesh;
+  private stage: THREE.Object3D[] = [];
   center = new THREE.Vector3(0, ROBOT_H * 0.5, 0);
   clipNames: string[] = [];
 
-  constructor(private el: HTMLElement, private hooks: Hooks) {
+  constructor(private el: HTMLElement, private hooks: Hooks, private offset = true) {
     const mobile = matchMedia('(max-width: 760px)').matches;
     this.r = new THREE.WebGLRenderer({ antialias: !mobile, alpha: false, powerPreference: 'high-performance' });
     this.r.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
@@ -43,14 +45,15 @@ export class Viewer {
     this.r.domElement.setAttribute('aria-label', '3D view of VECTRA UNIT 1A. Drag to rotate, scroll or pinch to zoom.');
     el.appendChild(this.r.domElement);
 
-    this.scene.background = new THREE.Color(0x06080c);
-    this.scene.fog = new THREE.Fog(0x06080c, 9, 22);
+    this.scene.background = new THREE.Color(BG);
+    this.scene.fog = new THREE.Fog(BG, 12, 28);
     const pm = new THREE.PMREMGenerator(this.r);
     this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    (this.scene as unknown as { environmentIntensity: number }).environmentIntensity = 1;
     pm.dispose();
 
     this.cam = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
-    this.cam.position.set(0, ROBOT_H * 0.6, 5.3);
+    this.cam.position.set(0, ROBOT_H * 0.6, 5.7);
     this.ctl = new OrbitControls(this.cam, this.r.domElement);
     this.ctl.target.copy(this.center);
     this.ctl.enableDamping = true; this.ctl.dampingFactor = 0.07;
@@ -74,21 +77,22 @@ export class Viewer {
   private onVis = () => { this.clock.getDelta(); };
 
   private buildStage() {
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 2.05, 0.12, 96), new THREE.MeshStandardMaterial({ color: 0x0d1118, metalness: 0.25, roughness: 0.62, envMapIntensity: 0.12 }));
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 2.05, 0.12, 96), new THREE.MeshStandardMaterial({ color: 0xdfe3ea, metalness: 0.1, roughness: 0.55, envMapIntensity: 0.3 }));
     disc.position.y = -0.06; disc.receiveShadow = true; this.scene.add(disc);
-    this.ring = new THREE.Mesh(new THREE.TorusGeometry(1.98, 0.012, 12, 160), new THREE.MeshBasicMaterial({ color: 0x4fd8e8 }));
+    this.ring = new THREE.Mesh(new THREE.TorusGeometry(1.98, 0.012, 12, 160), new THREE.MeshBasicMaterial({ color: 0x3cc4d6 }));
     this.ring.rotation.x = Math.PI / 2; this.ring.position.y = 0.002; this.scene.add(this.ring);
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.006, 8, 140), new THREE.MeshBasicMaterial({ color: 0xd9b25f, transparent: true, opacity: 0.55 }));
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.006, 8, 140), new THREE.MeshBasicMaterial({ color: 0xd9a233, transparent: true, opacity: 0.7 }));
     ring2.rotation.x = Math.PI / 2; ring2.position.y = 0.003; this.scene.add(ring2);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x07090d, metalness: 0.1, roughness: 0.85, envMapIntensity: 0.05 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.ShadowMaterial({ opacity: 0.22 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = -0.125; floor.receiveShadow = true; this.scene.add(floor);
 
-    const key = new THREE.SpotLight(0xffffff, 95, 18, 0.5, 0.6, 1.6);
-    key.position.set(3.2, 6.2, 4.2); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; key.shadow.radius = 5;
+    const key = new THREE.SpotLight(0xffffff, 120, 20, 0.55, 0.7, 1.5);
+    key.position.set(3.4, 6.6, 4.6); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; key.shadow.radius = 6;
     this.scene.add(key, key.target);
-    const rim = new THREE.SpotLight(0x4fd8e8, 70, 16, 0.6, 0.8, 1.6); rim.position.set(-4.5, 3.4, -3.8); rim.target.position.set(0, 1.1, 0); this.scene.add(rim, rim.target);
-    const warm = new THREE.SpotLight(0xd9b25f, 28, 14, 0.7, 0.9, 1.6); warm.position.set(4, 2.2, -3.2); warm.target.position.set(0, 1.1, 0); this.scene.add(warm, warm.target);
-    this.scene.add(new THREE.HemisphereLight(0x8aa0c0, 0x05060a, 0.35));
+    const fill = new THREE.SpotLight(0xdfe8ff, 55, 18, 0.7, 0.9, 1.5); fill.position.set(-4.5, 3.2, 3.2); fill.target.position.set(0, 1.1, 0); this.scene.add(fill, fill.target);
+    const rim = new THREE.SpotLight(0xffffff, 60, 16, 0.6, 0.8, 1.5); rim.position.set(-2.5, 3.6, -4.8); rim.target.position.set(0, 1.1, 0); this.scene.add(rim, rim.target);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xaab3c2, 0.9));
+    this.stage.push(disc, this.ring, ring2);
   }
 
   private loader() { const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l; }
@@ -119,7 +123,7 @@ export class Viewer {
     const s = ROBOT_H / size.y; obj.scale.setScalar(s);
     const b2 = new THREE.Box3().setFromObject(obj); const c = b2.getCenter(new THREE.Vector3());
     obj.position.set(-c.x, -b2.min.y, -c.z); obj.rotation.y = FRONT_ROT;
-    obj.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; const mat = m.material as THREE.MeshStandardMaterial; mat.envMapIntensity = 0.7; } });
+    obj.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; const mat = m.material as THREE.MeshStandardMaterial; mat.envMapIntensity = 1.0; } });
     this.model = obj; this.root.add(obj);
     this.mixer = null; this.clips.clear();
     if (g.animations.length) { this.mixer = new THREE.AnimationMixer(obj); g.animations.forEach((a) => this.clips.set(a.name.toLowerCase(), a)); }
@@ -142,7 +146,7 @@ export class Viewer {
       case 'zoomOut': this.goTo(Math.atan2(this.cam.position.x, this.cam.position.z), Math.min(this.ctl.maxDistance, d * 1.4)); break;
       case 'spin': this.ctl.autoRotate = true; break;
       case 'stop': this.ctl.autoRotate = false; this.tween = null; this.mixer?.stopAllAction(); break;
-      case 'reset': this.mixer?.stopAllAction(); this.goTo(0, 5.3); this.ctl.autoRotate = false; break;
+      case 'reset': this.mixer?.stopAllAction(); this.goTo(0, 5.7); this.ctl.autoRotate = false; break;
     }
     return 'ok';
   }
@@ -158,7 +162,9 @@ export class Viewer {
     const w = this.el.clientWidth || 1, h = this.el.clientHeight || 1;
     this.r.setSize(w, h, false); this.cam.aspect = w / h;
     // keep the whole robot in view on tall (phone) screens
-    this.cam.fov = w / h < 0.8 ? 44 : 30; this.cam.updateProjectionMatrix();
+    this.cam.fov = w / h < 0.8 ? 44 : 30;
+    if (this.offset && w / h >= 1.2) this.cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else this.cam.clearViewOffset();
+    this.cam.updateProjectionMatrix();
   }
 
   private loop = () => {
@@ -179,6 +185,13 @@ export class Viewer {
     this.ctl.update();
     this.r.render(this.scene, this.cam);
   };
+
+  /** For making still pictures: put the camera exactly where we want it, hide the stage if asked. */
+  still(angleDeg: number, dist: number, camY: number, targetY: number, fov = 30, stage = false, tx = 0) {
+    this.ctl.minDistance = 0.3; this.ctl.autoRotate = false; this.tween = null; this.stage.forEach((o) => (o.visible = stage));
+    const a = (angleDeg * Math.PI) / 180; this.cam.fov = fov; this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
+    this.cam.position.set(tx + Math.sin(a) * dist, camY, Math.cos(a) * dist); this.ctl.target.set(tx, targetY, 0); this.ctl.update();
+  }
 
   /** For tests: where the camera is, in degrees around the robot. */
   debug() { const p = this.cam.position; return { angle: Math.round((Math.atan2(p.x, p.z) * 180) / Math.PI), dist: +p.distanceTo(this.center).toFixed(2), spin: this.ctl.autoRotate }; }
