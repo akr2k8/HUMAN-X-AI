@@ -1,9 +1,51 @@
-// Pages that are not written yet. They say so honestly instead of showing fake content.
-export default function SitePage({ title }: { title: string }) {
+import data from './pages.json';
+import { Link } from './router';
+
+type Block = [string, string];
+const PAGES = data as unknown as Record<string, { title: string; blocks: Block[] }>;
+const KEY: Record<string, string> = { '/about': 'about', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms' };
+
+const SOCIAL: Record<string, string> = {
+  'Instagram: @akr.genesis': 'https://www.instagram.com/akr.genesis',
+  'X: @AKRGENESIS': 'https://x.com/AKRGENESIS',
+};
+
+// Turns email addresses into mailto links. Nothing else is changed in the text.
+function Text({ s }: { s: string }) {
+  if (SOCIAL[s]) {
+    const [name, handle] = s.split(': ');
+    return <>{name}: <a href={SOCIAL[s]} target="_blank" rel="noopener noreferrer">{handle}</a></>;
+  }
+  const parts = s.split(/([\w.+-]+@[\w.-]+\.\w+)/);
+  return <>{parts.map((p, i) => (i % 2 ? <a key={i} href={`mailto:${p}`}>{p}</a> : p))}</>;
+}
+
+export default function SitePage({ path, title }: { path: string; title: string }) {
+  const page = PAGES[KEY[path]];
+  if (!page) {
+    return (
+      <section className="sp"><div className="sp-in">
+        <h1>{title}</h1>
+        <p>This page could not be found. <Link to="/">Back to home</Link></p>
+      </div></section>
+    );
+  }
+  const out: JSX.Element[] = [];
+  let list: string[] = [];
+  const flush = (k: number) => { if (list.length) { const l = list; out.push(<ul key={'u' + k}>{l.map((x, i) => <li key={i}><Text s={x} /></li>)}</ul>); list = []; } };
+  page.blocks.forEach(([t, s], i) => {
+    if (t === 'li') { list.push(s); return; }
+    flush(i);
+    if (t === 'h2') out.push(<h2 key={i}>{s}</h2>);
+    else if (t === 'h3') out.push(<h3 key={i}>{s}</h3>);
+    else if (t === 'meta') out.push(<p key={i} className="sp-meta">{s}</p>);
+    else out.push(<p key={i}><Text s={s} /></p>);
+  });
+  flush(9999);
   return (
-    <section className="sp">
-      <h1>{title}</h1>
-      <p>This page is being written and will be added in the next update.</p>
-    </section>
+    <section className="sp"><div className="sp-in">
+      <h1>{page.title}</h1>
+      {out}
+    </div></section>
   );
 }

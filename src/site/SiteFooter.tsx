@@ -1,0 +1,16 @@
+import { Link } from './router';
+
+export default function SiteFooter() {
+  return (
+    <footer className="sf">
+      <p className="sf-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
+      <nav className="sf-links" aria-label="Legal">
+        <Link to="/privacy">Privacy Policy</Link>
+        <Link to="/terms">Terms &amp; Conditions</Link>
+        <Link to="/contact">Contact</Link>
+        <a href="mailto:akr.genesis0@gmail.com">akr.genesis0@gmail.com</a>
+      </nav>
+      <p className="sf-copy">AKR Genesis © All Rights Reserved.</p>
+    </footer>
+  );
+}
