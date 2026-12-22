@@ -1,6 +1,6 @@
 -- FOUNDER FOUNDATION (no powers yet). Run once in Supabase -> SQL Editor. Safe to run again.
 -- Idea: who is the founder is decided ONLY by a row in `founders`, which only the project owner can add (here in the SQL Editor).
--- Nothing a user types, and nothing ALLY says, can create, change or read that table. Browsers cannot read it at all.
+-- Nothing a user types, and nothing ORIS says, can create, change or read that table. Browsers cannot read it at all.
 -- Later, Founder Mode (secret code + email code + passkey) will use is_founder() on the server for every privileged action.
 
 create table if not exists public.founders (

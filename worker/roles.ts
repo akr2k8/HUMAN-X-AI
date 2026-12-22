@@ -1,5 +1,5 @@
 // Server-side founder check. The chat NEVER grants a role: only a row in public.founders (added by hand by the project owner) can.
-// Nothing calls this for ALLY's chat yet (no founder powers exist at launch). Founder Mode will call it before every privileged action.
+// Nothing calls this for ORIS's chat yet (no founder powers exist at launch). Founder Mode will call it before every privileged action.
 // It needs the service-role key, which must exist ONLY as a Cloudflare Secret (SUPABASE_SERVICE_ROLE_KEY), never in the website or in GitHub.
 interface RoleEnv { SUPABASE_URL: string; SUPABASE_SERVICE_ROLE_KEY?: string }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

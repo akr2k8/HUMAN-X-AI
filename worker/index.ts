@@ -1,6 +1,6 @@
 import { workersAI } from './providers/workersai';
 import { CUT_MARK, type Msg, type Provider } from './providers/types';
-import { ALLY_SYSTEM } from './prompt';
+import { ORIS_SYSTEM } from './prompt';
 import { isHard } from './route';
 import { cleanHistory, guardStream, isRiskyInput, trustBlock } from './trust';
 import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
@@ -53,7 +53,7 @@ async function rpc(env: Env, token: string, key: string, name: string, body: unk
 
 async function chat(req: Request, env: Env): Promise<Response> {
   const token = (req.headers.get('authorization') || '').replace(/^Bearer /i, '');
-  if (!token) return json({ error: 'not_signed_in', message: 'Please sign in to chat with ALLY.' }, 401);
+  if (!token) return json({ error: 'not_signed_in', message: 'Please sign in to chat with ORIS.' }, 401);
   const key = env.SUPABASE_PUBLISHABLE_KEY || req.headers.get('x-public-key') || '';
   if (!key) return json({ error: 'bad_request', message: 'Bad request.' }, 400);
   const user = await who(env, token, key).catch(() => null);
@@ -76,13 +76,13 @@ async function chat(req: Request, env: Env): Promise<Response> {
   const limit = Number(env.DAILY_CHAT_LIMIT) || 40;
   let q: { ok: boolean; reason?: string; used?: number; limit?: number };
   try { q = (await rpc(env, token, key, 'use_chat_message', { p_limit: limit })) as typeof q; }
-  catch { return json({ error: 'unavailable', message: 'ALLY cannot check your daily limit right now. Please try again in a minute.' }, 503); }
+  catch { return json({ error: 'unavailable', message: 'ORIS cannot check your daily limit right now. Please try again in a minute.' }, 503); }
   if (!q.ok) {
     if (q.reason === 'limit') return json({ error: 'limit', message: `You have used all ${limit} messages for today. They reset at midnight (India time).` }, 429);
     return json({ error: 'not_signed_in', message: 'Please sign in again.' }, 401);
   }
 
-  // the visitor's own clock (only plain characters, short) so ALLY knows today's date and time
+  // the visitor's own clock (only plain characters, short) so ORIS knows today's date and time
   const clean = (s: unknown, n: number) => (typeof s === 'string' ? s.replace(/[^A-Za-z0-9 :+\-/_().,]/g, '').slice(0, n) : '');
   const now = clean(body.now, 80), tz = clean(body.tz, 40);
   const who1 = typeof body.name === 'string' ? body.name.replace(/[^\p{L} .'-]/gu, '').trim().split(/\s+/)[0]?.slice(0, 24) || '' : '';
@@ -91,7 +91,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
   // live web search (only when the question needs it, and only within the limits)
   let sources: Source[] = [];
   let live = '';
-  let note = ''; // short, safe reason shown under ALLY's answer when live search could not run
+  let note = ''; // short, safe reason shown under ORIS's answer when live search could not run
   const lastUser = turns[turns.length - 1].content;
   if (needsSearch(lastUser)) {
     if (!env.TAVILY_API_KEY) { live = noSearch('search is not set up yet'); note = 'search key is not set in Cloudflare (TAVILY_API_KEY)'; }
@@ -106,10 +106,10 @@ async function chat(req: Request, env: Env): Promise<Response> {
       } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'search error: ' + String((e as Error)?.message || e).replace(/[^A-Za-z0-9 :._-]/g, ' ').slice(0, 60); }
     }
   }
-  const messages: Msg[] = [{ role: 'system', content: ALLY_SYSTEM + clock + person + live }, ...turns];
+  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live }, ...turns];
   try {
     const raw = await pickProvider(env, isHard(lastUser, turns.length)).stream(messages, req.signal);
-    // identity / authority / hidden-rules / account questions are checked before ALLY's answer is shown
+    // identity / authority / hidden-rules / account questions are checked before ORIS's answer is shown
     const text = guardStream(raw, isRiskyInput(turns.filter((m) => m.role === 'user').map((m) => m.content)), (why) => console.warn('trust guard blocked a reply:', why));
     const enc = new TextEncoder();
     const out = text.pipeThrough(new TransformStream<string, Uint8Array>({
@@ -126,7 +126,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
     console.error('AI call failed:', m);
     const detail = m.replace(/[^\x20-\x7e]/g, ' ').slice(0, 140);
     const busy = /429|rate|limit|capacity|neurons|quota/i.test(m);
-    return json({ error: busy ? 'busy' : 'ai_failed', message: busy ? "ALLY's free brain is very busy or has reached today's free limit. Please try again later." : 'ALLY could not answer right now. Please try again.', detail }, busy ? 429 : 502);
+    return json({ error: busy ? 'busy' : 'ai_failed', message: busy ? "ORIS's free AI is very busy or has reached today's free limit. Please try again later." : 'ORIS could not answer right now. Please try again.', detail }, busy ? 429 : 502);
   }
 }
 
