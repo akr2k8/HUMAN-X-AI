@@ -3,6 +3,7 @@ import { useAuth } from '../hooks/useAuth';
 import * as api from './api';
 import type { Conv, Msg } from './api';
 import { Md } from './md';
+import { CreditsChip, CreditsPanel, LowCreditsBar, useCredits } from './credits';
 import { go } from '../site/router';
 import OrisLogin from './OrisLogin';
 
@@ -29,6 +30,9 @@ function Chat() {
   const [busy, setBusy] = useState(false);
   const [side, setSide] = useState(false); // sidebar open (phone)
   const [online, setOnline] = useState(navigator.onLine);
+  const credits = useCredits();
+  const [panel, setPanel] = useState(false);
+  const [barOff, setBarOff] = useState(false);
   const abort = useRef<AbortController | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -112,8 +116,11 @@ function Chat() {
         <header className="flex items-center gap-3 border-b border-white/10 px-3 py-3 md:px-6">
           <button onClick={() => setSide(true)} className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 md:hidden" aria-label="Open menu">☰</button>
           <div className="leading-tight"><div className="font-display tracking-[0.25em] text-gold">ORIS</div><div className="text-[11px] text-white/50">Your AI Companion</div></div>
-          {!online && <span className="ml-auto text-xs text-red-300">Offline</span>}
+          <CreditsChip bal={credits.bal} low={credits.low} onClick={() => setPanel(true)} />
+          {!online && <span className={`${credits.bal === null ? 'ml-auto ' : ''}text-xs text-red-300`}>Offline</span>}
         </header>
+        {credits.low && !barOff && <LowCreditsBar onOpen={() => setPanel(true)} onClose={() => setBarOff(true)} />}
+        {panel && credits.bal !== null && <CreditsPanel bal={credits.bal} low={credits.low} onClose={() => setPanel(false)} />}
 
         <div className="min-h-0 flex-1 overflow-y-auto px-3 py-5 md:px-6">
           <div className="mx-auto flex max-w-3xl flex-col gap-5">
