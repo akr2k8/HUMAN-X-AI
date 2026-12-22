@@ -12,12 +12,12 @@ export default function Site() {
   const path = usePath();
   const page = NAV.find(([, to]) => to === path);
   if (path === '/oris') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
-  const dark = path === '/vectra';
+  const vectra = path === '/vectra';
   return (
-    <div className={`site${dark ? ' site-dark' : ''}`}>
-      <SiteNav path={path} dark={dark} />
+    <div className="site">
+      <SiteNav path={path} />
       <main>
-        {path === '/' ? <SiteHome /> : dark ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage title={page ? page[0] : 'Page not found'} />}
+        {path === '/' ? <SiteHome /> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage title={page ? page[0] : 'Page not found'} />}
       </main>
     </div>
   );

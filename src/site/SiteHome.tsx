@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from './router';
 
 export default function SiteHome() {
   const bg = useRef<HTMLDivElement>(null);
@@ -45,6 +46,14 @@ export default function SiteHome() {
         </h1>
         <p className="sh-sub">Building the Future with Robotics &amp; AI</p>
         <span className="sh-rule" aria-hidden="true" />
+        <div className="sh-cta">
+          <Link to="/oris" className="mo">
+            <span className="mo-orb" aria-hidden="true"><i /><b>O</b></span>
+            <span className="mo-txt"><small>Your AI Companion</small>Meet ORIS</span>
+            <svg className="mo-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </Link>
+          <Link to="/vectra" className="mv">Explore VECTRA <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
 
       <button className="sh-scroll" onClick={() => window.scrollBy({ top: innerHeight * 0.9, behavior: 'smooth' })}>

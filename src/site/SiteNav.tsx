@@ -12,7 +12,7 @@ const JOIN_HREF =
 export const NAV: [string, string][] = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Services', '/services'],
+  ['Meet ORIS', '/oris'],
   ['Privacy Policy', '/privacy'],
   ['Terms & Conditions', '/terms'],
   ['Contact', '/contact'],

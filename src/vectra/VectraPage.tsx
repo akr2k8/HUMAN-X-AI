@@ -1,8 +1,26 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Viewer } from './Viewer';
 import { parse, EXAMPLES } from './commands';
+import { Link } from '../site/router';
 
 const NO_RIG = 'That move needs the animated version of the robot, which is not ready yet. For now I can show front, side and rear views, zoom, and spin.';
+
+const CARDS = [
+  { img: '/vectra/face.webp', pos: '40% 30%', title: 'Face and visor', text: 'A glossy black visor with one cyan light line, set inside a white shell.' },
+  { img: '/vectra/chest.webp', pos: '50% 40%', title: 'Armour and chest', text: 'White armour panels over black joint sections, with the A mark on the chest.' },
+  { img: '/vectra/spine.webp', pos: '50% 40%', title: 'Back and spine', text: 'Layered back plates around a black, ribbed spine section.' },
+];
+
+const SPECS: [string, string][] = [
+  ['Product', 'VECTRA UNIT 1A'],
+  ['Manufacturer', 'AKR Genesis'],
+  ['Classification', 'Humanoid robot concept'],
+  ['Status', 'Concept stage'],
+  ['3D model', 'Available on this page'],
+  ['Physical robot', 'Not built yet'],
+  ['Height, weight, battery, sensors, connectivity', 'Not announced'],
+  ['Animations', 'Planned'],
+];
 
 export default function VectraPage() {
   const host = useRef<HTMLDivElement>(null);
@@ -17,7 +35,7 @@ export default function VectraPage() {
   useEffect(() => {
     document.title = 'VECTRA UNIT 1A | AKR Genesis';
     const el = host.current; if (!el) return;
-    let v: Viewer;
+    let v: Viewer | undefined;
     try {
       v = new Viewer(el, { onProgress: setProgress, onReady: () => setReady(true), onError: setErr });
       viewer.current = v;
@@ -39,14 +57,20 @@ export default function VectraPage() {
     <div className="vp">
       <section className="vp-stage" aria-label="VECTRA UNIT 1A 3D presentation">
         <div ref={host} className="vp-canvas" />
-        {!ready && !err && (
-          <div className="vp-load" role="status"><div className="vp-bar"><i style={{ width: `${Math.max(6, progress * 100)}%` }} /></div><span>Loading VECTRA UNIT 1A…</span></div>
-        )}
+        {!ready && !err && <div className="vp-load" role="status"><div className="vp-bar"><i style={{ width: `${Math.max(6, progress * 100)}%` }} /></div><span>Loading VECTRA UNIT 1A…</span></div>}
         {err && <div className="vp-load" role="alert"><span>{err}</span></div>}
-        <div className="vp-title">
-          <p>AKR GENESIS · ROBOTICS CONCEPT</p>
-          <h1>VECTRA <span>UNIT 1A</span></h1>
+
+        <div className="vp-copy">
+          <p className="vp-eyebrow">AKR Genesis · Robotics concept</p>
+          <h1>VECTRA<span>UNIT 1A</span></h1>
+          <p className="vp-lead">Our first humanoid robot concept. Turn it, zoom in and look at it from every side. This is a 3D model of a design, not a finished machine.</p>
+          <div className="vp-nums">
+            <div><b>01</b><span>Interactive<br />3D model</span></div>
+            <div><b>02</b><span>Front, side<br />and rear views</span></div>
+            <div><b>03</b><span>Animation<br />in development</span></div>
+          </div>
         </div>
+
         <div className="vp-dock">
           {hint && ready && <p className="vp-hint">Drag to rotate · Scroll or pinch to zoom</p>}
           <div className="vp-chips">{chip('Front', 'front')}{chip('Side', 'side')}{chip('Rear', 'rear')}{chip('Zoom in', 'zoom in')}{chip('Zoom out', 'zoom out')}{chip('Spin', 'spin')}{chip('Reset', 'reset')}</div>
@@ -58,28 +82,43 @@ export default function VectraPage() {
         </div>
       </section>
 
-      <section className="vp-info">
-        <div className="vp-wrap">
-          <h2>Product information</h2>
-          <dl className="vp-grid">
-            <div><dt>Product name</dt><dd>VECTRA UNIT 1A</dd></div>
-            <div><dt>Manufacturer</dt><dd>AKR Genesis</dd></div>
-            <div><dt>Classification</dt><dd>Humanoid robot concept</dd></div>
-            <div><dt>Development status</dt><dd>Concept stage. The 3D model exists. A physical robot has not been built.</dd></div>
-          </dl>
-          <div className="vp-two">
-            <article><h3>Exterior design</h3><p>White armour panels over black joints, a glossy black face visor with a single light line, and an upright, human-sized proportion. The 3D model on this page is the design reference.</p></article>
-            <article><h3>Mechanical architecture and capabilities</h3><p>Not announced yet. We will publish them only when they are real, so nothing here is guessed.</p></article>
-          </div>
-          <h3 className="vp-sub">What is real and what is not</h3>
+      <section className="vp-cards" aria-label="Design details">
+        {CARDS.map((c) => (
+          <article key={c.title} className="vp-card">
+            <img src={c.img} alt={`Render of VECTRA UNIT 1A: ${c.title.toLowerCase()}`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} />
+            <div><h3>{c.title}</h3><p>{c.text}</p></div>
+          </article>
+        ))}
+      </section>
+
+      <section className="vp-sides">
+        <div className="vp-sides-text">
+          <h2>Seen from every side</h2>
+          <p>VECTRA UNIT 1A is shown here as a 3D model. We separate what works today from what is still an idea, so nothing on this page is guessed.</p>
           <ul className="vp-status">
-            <li><b className="ok">Working now</b> 3D model you can rotate, zoom and view from the front, side and rear.</li>
-            <li><b className="ok">Working now</b> Text commands for camera views. These are a fixed list of demo commands, not an AI.</li>
-            <li><b className="plan">Planned</b> Animations: greeting, wave, hand raise, pointing, head movement, working. They need the model to be rigged first.</li>
-            <li><b className="idea">Concept</b> Everything about a physical robot: hardware, sensors, abilities, price and dates. None of it has been built or tested.</li>
+            <li><b className="ok">Working now</b>Rotate, zoom and view the model from any side.</li>
+            <li><b className="ok">Working now</b>Text commands for camera views. A fixed list of demo commands, not an AI.</li>
+            <li><b className="plan">Planned</b>Greeting, wave, hand raise, pointing and head movement. They need a rigged model first.</li>
+            <li><b className="idea">Concept</b>The physical robot. It has not been built or tested.</li>
           </ul>
-          <p className="vp-note">VECTRA is a different product from ORIS. ORIS is our AI chatbot. <a href="/oris">Talk with ORIS →</a></p>
         </div>
+        <div className="vp-views">
+          {(['front', 'side', 'rear'] as const).map((n) => (
+            <figure key={n}><img src={`/vectra/${n}.webp`} alt={`Render of VECTRA UNIT 1A, ${n} view`} loading="lazy" decoding="async" /><figcaption>{n.toUpperCase()}</figcaption></figure>
+          ))}
+        </div>
+        <aside className="vp-specs" aria-label="Product information">
+          <h3>Product information</h3>
+          <dl>{SPECS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p>We will add real specifications only when they are real.</p>
+        </aside>
+      </section>
+
+      <section className="vp-end">
+        <p>INNOVATION • INTELLIGENCE • INFINITY</p>
+        <h2>Built with purpose.<br />Shown honestly.</h2>
+        <div className="vp-end-btns"><Link to="/oris" className="vp-btn">Meet ORIS</Link><a className="vp-btn ghost" href="mailto:akr.genesis0@gmail.com?subject=Join%20Our%20Team%20-%20AKR%20Genesis">Join Our Team</a></div>
+        <small>AKR Genesis © All Rights Reserved.</small>
       </section>
     </div>
   );
