@@ -1,5 +1,6 @@
 import SiteNav, { NAV } from './SiteNav';
 import SiteHome from './SiteHome';
+import SiteFooter from './SiteFooter';
 import SitePage from './SitePage';
 import { usePath } from './router';
 import { lazy, Suspense } from 'react';
@@ -17,8 +18,9 @@ export default function Site() {
     <div className="site">
       <SiteNav path={path} />
       <main>
-        {path === '/' ? <SiteHome /> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage title={page ? page[0] : 'Page not found'} />}
+        {path === '/' ? <SiteHome /> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
       </main>
+      <SiteFooter />
     </div>
   );
 }

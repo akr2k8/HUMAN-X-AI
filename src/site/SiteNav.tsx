@@ -12,9 +12,6 @@ const JOIN_HREF =
 export const NAV: [string, string][] = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Meet ORIS', '/oris'],
-  ['Privacy Policy', '/privacy'],
-  ['Terms & Conditions', '/terms'],
   ['Contact', '/contact'],
 ];
 
@@ -38,6 +35,7 @@ export default function SiteNav({ path, dark }: { path: string; dark?: boolean }
           </Link>
         ))}
       </nav>
+      <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>
       <a className="sn-join" href={JOIN_HREF}>
         Join Our Team <Arrow />
       </a>
@@ -51,6 +49,7 @@ export default function SiteNav({ path, dark }: { path: string; dark?: boolean }
               {label}
             </Link>
           ))}
+          <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>
           <a className="sn-join" href={JOIN_HREF}>
             Join Our Team <Arrow />
           </a>
