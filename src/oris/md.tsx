@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Source } from './api';
 
 // Tiny, safe formatter (no HTML injection): **bold**, `code`, - lists, 1. lists, links.
@@ -22,17 +22,42 @@ function inline(s: string, k: string, src?: Source[]): ReactNode[] {
   return out;
 }
 
+function Code({ code, lang }: { code: string; lang: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <div className="my-2 overflow-hidden rounded-xl border border-white/10 bg-black/50">
+      <div className="flex items-center justify-between border-b border-white/10 px-3 py-1.5 text-[11px] text-white/50">
+        <span>{lang || 'code'}</span>
+        <button type="button" onClick={() => { navigator.clipboard?.writeText(code).then(() => { setDone(true); setTimeout(() => setDone(false), 1500); }).catch(() => undefined); }} className="hover:text-white">{done ? 'Copied' : 'Copy'}</button>
+      </div>
+      <pre className="overflow-x-auto p-3 text-[13px] leading-relaxed text-white/90"><code>{code}</code></pre>
+    </div>
+  );
+}
+
 export function Md({ text, sources }: { text: string; sources?: Source[] }) {
   const lines = text.split('\n');
   const nodes: ReactNode[] = [];
   let list: ReactNode[] = [], ordered = false;
   const flush = (k: number) => { if (list.length) { nodes.push(ordered ? <ol key={'l' + k} className="my-1 ml-5 list-decimal space-y-1">{list}</ol> : <ul key={'l' + k} className="my-1 ml-5 list-disc space-y-1">{list}</ul>); list = []; } };
-  lines.forEach((ln, i) => {
+  for (let i = 0; i < lines.length; i++) {
+    const ln = lines[i];
+    const fence = ln.match(/^\s*```\s*([\w+#.-]*)/);
+    if (fence) { // fenced code block (an unfinished one, while the answer is still streaming, is shown as code too)
+      flush(i);
+      const body: string[] = [];
+      let j = i + 1;
+      while (j < lines.length && !/^\s*```/.test(lines[j])) body.push(lines[j++]);
+      nodes.push(<Code key={'c' + i} code={body.join('\n')} lang={fence[1]} />);
+      i = j; continue;
+    }
+    const h = ln.match(/^\s{0,3}(#{1,4})\s+(.*)/);
     const b = ln.match(/^\s*(?:[-*•]\s+)(.*)/), n = ln.match(/^\s*\d+[.)]\s+(.*)/);
-    if (b || n) { const o = !!n; if (list.length && o !== ordered) flush(i); ordered = o; list.push(<li key={i}>{inline((b || n)![1], 'i' + i, sources)}</li>); return; }
+    if (b || n) { const o = !!n; if (list.length && o !== ordered) flush(i); ordered = o; list.push(<li key={i}>{inline((b || n)![1], 'i' + i, sources)}</li>); continue; }
     flush(i);
-    if (ln.trim()) nodes.push(<p key={i} className="my-1">{inline(ln, 'p' + i, sources)}</p>);
-  });
+    if (h) nodes.push(<p key={i} className="mb-1 mt-3 font-semibold text-white">{inline(h[2], 'h' + i, sources)}</p>);
+    else if (ln.trim()) nodes.push(<p key={i} className="my-1">{inline(ln, 'p' + i, sources)}</p>);
+  }
   flush(lines.length);
   return <>{nodes}</>;
 }
