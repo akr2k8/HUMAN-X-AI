@@ -94,3 +94,4 @@
   .lg-card.up .lg-switch { margin-top:calc(var(--u)*8); }
   .lg-card.forgot .lg-sub { margin-bottom:calc(var(--u)*30); }
 }
+.lg-ts { display:flex; justify-content:center; margin:0 0 10px; }

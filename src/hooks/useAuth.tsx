@@ -7,11 +7,11 @@ type Auth = {
   user: User | null;
   loading: boolean;
   configured: boolean;
-  signUp: (email: string, password: string, name?: string) => Promise<Result>;
-  signIn: (email: string, password: string) => Promise<Result>;
+  signUp: (email: string, password: string, name?: string, captcha?: string) => Promise<Result>;
+  signIn: (email: string, password: string, captcha?: string) => Promise<Result>;
   signInWithGoogle: () => Promise<Result>;
   recovering: boolean;
-  resetPassword: (email: string) => Promise<Result>;
+  resetPassword: (email: string, captcha?: string) => Promise<Result>;
   updatePassword: (password: string) => Promise<Result>;
   signOut: () => Promise<void>;
 };
@@ -53,21 +53,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: session?.user ?? null,
     loading,
     configured: authConfigured,
-    async signUp(email, password, name) {
+    async signUp(email, password, name, captcha) {
       if (!supabase) return notReady;
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: name ? { full_name: name } : {} },
+        options: { data: name ? { full_name: name } : {}, captchaToken: captcha || undefined },
       });
       if (error) return { error: friendly(error.message) };
       // With "Confirm email" off, Supabase returns a session straight away.
       if (!data.session) return { error: 'Account created. Please log in.' };
       return { error: null };
     },
-    async signIn(email, password) {
+    async signIn(email, password, captcha) {
       if (!supabase) return notReady;
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await supabase.auth.signInWithPassword({ email, password, options: { captchaToken: captcha || undefined } });
       return { error: error ? friendly(error.message) : null };
     },
     async signInWithGoogle() {
@@ -79,9 +79,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: error ? friendly(error.message) : null };
     },
     recovering,
-    async resetPassword(email) {
+    async resetPassword(email, captcha) {
       if (!supabase) return notReady;
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/login' });
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/login', captchaToken: captcha || undefined });
       return { error: error ? friendly(error.message) : null };
     },
     async updatePassword(password) {
