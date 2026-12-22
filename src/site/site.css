@@ -7,10 +7,10 @@
 
 /* ---------- top bar ---------- */
 .sn { position: absolute; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center;
-  padding: clamp(14px,2.4vw,34px) clamp(16px,4.6vw,76px); gap: clamp(20px,3.4vw,56px); }
+  padding: clamp(14px,2.4vw,34px) clamp(16px,4.6vw,76px); gap: clamp(16px,2.2vw,56px); }
 .sn-logo { display: block; flex: none; }
-.sn-logo img { height: clamp(52px,6.2vw,104px); width: auto; display: block; filter: drop-shadow(0 1px 1px rgba(20,24,36,.55)) drop-shadow(0 4px 10px rgba(20,24,36,.25)); }
-.sn-links { display: flex; align-items: center; gap: clamp(14px,1.95vw,46px); margin-left: clamp(0px,1.2vw,30px); }
+.sn-logo img { height: clamp(52px,5.4vw,92px); width: auto; display: block; filter: drop-shadow(0 3px 8px rgba(20,24,36,.22)); }
+.sn-links { display: flex; align-items: center; gap: clamp(14px,1.95vw,46px); margin-left: clamp(0px,.6vw,30px); }
 .sn-links a { position: relative; font-size: clamp(13px,1.02vw,16px); font-weight: 400; color: var(--ink); text-decoration: none; padding: 8px 0; white-space: nowrap; transition: opacity .25s; }
 .sn-links a:hover { opacity: .6; }
 .sn-links a.on::after { content:''; position:absolute; left:0; right:0; bottom:0; height:2px; background: var(--gold); border-radius:2px; }
@@ -69,7 +69,7 @@
 @media (max-width: 760px) {
   .sn-links, .sn > .sn-join { display: none; }
   .sn { padding: 12px 16px; justify-content: space-between; }
-  .sn-logo img { height: 52px; }
+  .sn-logo img { height: 54px; }
   .sn-burger { display:grid; gap:5px; place-content:center; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); cursor:pointer; }
   .sn-burger span { display:block; width:18px; height:2px; background: var(--ink); border-radius:2px; }
   .sn-sheet { position:absolute; top: 72px; left: 12px; right: 12px; display:flex; flex-direction:column; gap:2px; padding:12px; border-radius:20px;

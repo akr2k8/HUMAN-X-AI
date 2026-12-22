@@ -29,7 +29,7 @@ export default function SiteNav({ path }: { path: string }) {
   return (
     <header className="sn">
       <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
-        <img src="/site/logo.webp" alt="AKR Genesis" width="1000" height="556" decoding="async" />
+        <img src="/site/mark.webp" alt="AKR Genesis" width="936" height="844" decoding="async" />
       </Link>
       <nav className="sn-links" aria-label="Main">
         {NAV.map(([label, to]) => (
