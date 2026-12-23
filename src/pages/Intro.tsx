@@ -9,7 +9,6 @@ type Status = 'loading' | 'playing' | 'error';
 export default function Intro({ onFinish, leaving = false }: { onFinish: () => void; leaving?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<Status>('loading');
-  const [muted, setMuted] = useState(false); // true when the browser blocked sound
   const [src, setSrc] = useState(() => pickSource(window.matchMedia(PORTRAIT).matches));
   const resumeAt = useRef(0);
 
@@ -40,8 +39,9 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
     };
   }, []);
 
-  // The film starts by itself. Browsers may block sound without a tap: then it plays silently
-  // and a small sound button appears. A failure shows the error screen and never counts as finishing.
+  // The film starts by itself, with sound where the browser allows it. If the browser blocks sound,
+  // it plays silently and the first tap or key press anywhere turns the sound on (no button, no gate).
+  // A failure shows the error screen and never counts as finishing.
   const start = async () => {
     const v = video.current;
     if (!v) return;
@@ -49,12 +49,10 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
     v.muted = false;
     try {
       await v.play();
-      setMuted(false);
     } catch {
       try {
         v.muted = true;
         await v.play();
-        setMuted(true);
       } catch {
         setStatus('error');
       }
@@ -69,13 +67,18 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leaving]);
 
-  const enableSound = () => {
-    const v = video.current;
-    if (!v) return;
-    v.muted = false;
-    setMuted(false);
-    v.play().catch(() => {});
-  };
+  useEffect(() => {
+    if (leaving) return;
+    const events = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+    const unmute = (e: Event) => {
+      const v = video.current;
+      if (!v || !v.muted || (e.target as Element | null)?.closest?.('[data-skip]')) return;
+      v.muted = false;
+      v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    };
+    events.forEach((n) => window.addEventListener(n, unmute));
+    return () => events.forEach((n) => window.removeEventListener(n, unmute));
+  }, [leaving]);
 
   const retry = () => {
     video.current?.load();
@@ -117,18 +120,10 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
         </div>
       )}
 
-      {!leaving && muted && status !== 'error' && (
-        <button
-          onClick={enableSound}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap [@media(max-height:500px)]:bottom-auto [@media(max-height:500px)]:top-4 [@media(max-height:500px)]:left-4 [@media(max-height:500px)]:translate-x-0 rounded-full border border-cyan/70 bg-black/60 px-6 py-3 text-xs tracking-[0.25em] text-cyan backdrop-blur"
-        >
-          🔊 TAP FOR SOUND
-        </button>
-      )}
-
       {!leaving && (
         <button
           onClick={onFinish}
+          data-skip
           className="absolute right-4 top-4 rounded-full border border-white/50 bg-black/60 px-5 py-2 text-xs tracking-[0.3em] text-white backdrop-blur hover:border-gold hover:text-gold"
         >
           SKIP

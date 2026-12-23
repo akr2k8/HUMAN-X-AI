@@ -5,7 +5,7 @@ import type { Conv, Msg } from './api';
 import { Md } from './md';
 import { CreditsChip, CreditsPanel, Gem, LowCreditsBar, Modal, useCredits } from './credits';
 import './oris.css';
-import { go } from '../site/router';
+import { go, Link } from '../site/router';
 import OrisLogin from './OrisLogin';
 
 const uid = () => Math.random().toString(36).slice(2);
@@ -104,10 +104,10 @@ function Chat() {
   const initial = (name[0] || 'U').toUpperCase();
   const Sidebar = (
     <aside className={`oc-side${side ? ' open' : ''}`} aria-label="Menu">
-      <a className="oc-brand" href="/" aria-label="AKR Genesis home">
+      <Link className="oc-brand" to="/" aria-label="AKR Genesis home">
         <span className="oc-logo"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
         <span><b>ORIS</b><small>Your AI Companion</small></span>
-      </a>
+      </Link>
       <nav className="oc-nav">
         <button onClick={newChat} className="oc-new"><span className="ico"><Ic n="spark" s={20} /></span>New Conversation<Ic n="plus" s={20} /></button>
         <button onClick={() => { setDlg('features'); setSide(false); }}><Ic n="grid" />Explore Features</button>

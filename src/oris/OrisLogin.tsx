@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { useAuth } from '../hooks/useAuth';
+import { Link } from '../site/router';
 import Turnstile, { TURNSTILE_KEY, type TurnstileHandle } from './Turnstile';
 import './login.css';
 
@@ -65,9 +66,10 @@ export default function OrisLogin() {
   return (
     <div className="lg">
       <div className="lg-art" aria-hidden="true"><img src="/site/coin.webp" alt="" width="900" height="900" /></div>
-      <a className="lg-top" href="/">AKR Genesis <i /></a>
+      <Link to="/" className="lg-back"><span aria-hidden="true">←</span> Back to Home</Link>
+      <Link className="lg-top" to="/">AKR Genesis <i /></Link>
       <div className="lg-stage">
-      <a className="lg-home" href="/" aria-label="AKR Genesis home" />
+      <Link className="lg-home" to="/" aria-label="AKR Genesis home" tabIndex={-1} />
       <form className={'lg-card ' + m} onSubmit={submit} noValidate>
         <img className="lg-coin" src="/site/coin-sm.webp" alt="AKR Genesis" width="300" height="300" />
         <p className="lg-brand">AKR.GENESIS</p>
