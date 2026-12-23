@@ -12,9 +12,6 @@ const JOIN_HREF =
 export const NAV: [string, string][] = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Services', '/services'],
-  ['Privacy Policy', '/privacy'],
-  ['Terms & Conditions', '/terms'],
   ['Contact', '/contact'],
 ];
 
@@ -29,7 +26,7 @@ export default function SiteNav({ path }: { path: string }) {
   return (
     <header className="sn">
       <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
-        <img src="/site/mark.webp" alt="AKR Genesis" width="936" height="844" decoding="async" />
+        <img src="/site/akr-coin-sm.webp" alt="AKR Genesis" width="192" height="192" decoding="async" />
       </Link>
       <nav className="sn-links" aria-label="Main">
         {NAV.map(([label, to]) => (
@@ -38,6 +35,7 @@ export default function SiteNav({ path }: { path: string }) {
           </Link>
         ))}
       </nav>
+      <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>
       <a className="sn-join" href={JOIN_HREF}>
         Join Our Team <Arrow />
       </a>
@@ -51,6 +49,7 @@ export default function SiteNav({ path }: { path: string }) {
               {label}
             </Link>
           ))}
+          <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>
           <a className="sn-join" href={JOIN_HREF}>
             Join Our Team <Arrow />
           </a>

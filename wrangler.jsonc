@@ -15,5 +15,14 @@
     "SUPABASE_URL": "https://erbhhbeofiuwsmvydkle.supabase.co",
     "AI_MODELS": "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "DAILY_CHAT_LIMIT": "40"
+  },
+  // Branch previews (wrangler preview). Same PUBLIC settings as production, no secrets.
+  // Secrets (for example TAVILY_API_KEY) are not copied to previews, so live search is off there.
+  "previews": {
+    "vars": {
+      "SUPABASE_URL": "https://erbhhbeofiuwsmvydkle.supabase.co",
+      "AI_MODELS": "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "DAILY_CHAT_LIMIT": "40"
+    }
   }
 }
