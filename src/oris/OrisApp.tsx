@@ -15,7 +15,8 @@ const FEATURES: [string, string][] = [
   ['Learn step by step', 'Ask ORIS to teach a topic slowly, with examples, until it makes sense.'],
   ['Write with you', 'Letters, messages, ideas and summaries. You stay in charge of the final words.'],
   ['Live web search', 'For news and recent facts, ORIS can search the web and show its sources. There is a small daily limit, and it may be off at times.'],
-  ['Image creation: coming soon', 'Your free credits are saved for it. It is not available yet.'],
+  ['Create pictures', 'Tap “Create image” under the message box and describe your picture in English. One picture costs 4 credits. Pictures are not saved, so download the ones you like.'],
+  ['Video: Premium only', 'Video will be for Premium members. It is not open yet.'],
 ];
 const Ic = ({ n, s = 22 }: { n: string; s?: number }) => {
   const d: Record<string, string> = {
@@ -49,7 +50,10 @@ function Chat() {
   const credits = useCredits();
   const [panel, setPanel] = useState(false);
   const [barOff, setBarOff] = useState(false);
-  const [dlg, setDlg] = useState<null | 'features' | 'settings'>(null);
+  const [dlg, setDlg] = useState<null | 'features' | 'settings' | 'video'>(null);
+  const [mode, setMode] = useState<'chat' | 'image'>('chat');
+  const [drawing, setDrawing] = useState(false); // a picture is being made: do not leave this chat
+  const follow = useRef(true); // keep the newest words in view unless the person scrolled up
   const [theme, setTheme] = useState<'light' | 'dark'>(() => { try { return localStorage.getItem('oris-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } });
   const flip = () => setTheme((t) => { const n = t === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('oris-theme', n); } catch { /* ignore */ } return n; });
   const [hist, setHist] = useState(true);
@@ -67,18 +71,42 @@ function Chat() {
   }, []);
   const refresh = useCallback(async () => setConvs(await api.listConversations()), []);
   useEffect(() => { void refresh(); }, [refresh]);
-  useEffect(() => { if (msgs.length) bottom.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs]);
+  useEffect(() => { if (msgs.length && follow.current) bottom.current?.scrollIntoView({ block: 'end' }); }, [msgs]);
   useEffect(() => { const b = box.current; if (!b) return; b.style.height = 'auto'; b.style.height = Math.min(b.scrollHeight, 180) + 'px'; }, [text]);
 
-  const newChat = () => { abort.current?.abort(); setCid(null); setMsgs([]); setBusy(false); setSide(false); box.current?.focus(); };
-  const open = async (id: string) => { abort.current?.abort(); setBusy(false); setCid(id); setSide(false); setMsgs(await api.loadMessages(id)); };
+  const newChat = () => { if (drawing) return; abort.current?.abort(); setCid(null); setMsgs([]); setBusy(false); setSide(false); box.current?.focus(); };
+  const open = async (id: string) => { if (drawing) return; follow.current = true; abort.current?.abort(); setBusy(false); setCid(id); setSide(false); setMsgs(await api.loadMessages(id)); };
   const remove = async (id: string) => { await api.deleteConversation(id); if (id === cid) newChat(); setConvs((c) => c.filter((x) => x.id !== id)); };
 
+  const makePicture = async (prompt: string, retryFrom?: Msg[]) => {
+    if (busy || !prompt.trim() || prompt.length > api.MAX_PICTURE_CHARS) return;
+    const base: Msg[] = retryFrom ?? [...msgs, { id: uid(), role: 'user', content: prompt, at: Date.now() }];
+    const ai: Msg = { id: uid(), role: 'assistant', content: '', pic: prompt, at: Date.now() };
+    const patch = (f: (m: Msg) => Msg) => setMsgs((m) => m.map((x) => (x.id === ai.id ? f(x) : x)));
+    follow.current = true;
+    setMsgs([...base, ai]); setText(''); setBusy(true); setDrawing(true);
+    try {
+      const r = await api.makeImage(prompt);
+      const said = `I made a picture for: “${prompt}”`;
+      patch((x) => ({ ...x, content: said, image: r.image }));
+      // history keeps the words only; pictures are too big for the free database
+      let id = cid;
+      if (!id) { const c = await api.createConversation(userId, prompt); if (c) { id = c.id; setCid(c.id); setConvs((x) => [c, ...x]); } }
+      if (id) { await api.saveMessage(userId, id, 'user', prompt); await api.saveMessage(userId, id, 'assistant', `${said}. Pictures are not saved yet.`); }
+    } catch (e) {
+      const code = (e as api.ChatError).code;
+      patch((x) => ({ ...x, content: (e as Error).message || 'Something went wrong.', error: true, noRetry: ['no_credits', 'refused', 'language', 'off', 'limit', 'network'].includes(code) }));
+      if (code === 'no_credits') setBarOff(false);
+    } finally { setBusy(false); setDrawing(false); void credits.refresh(); }
+  };
+
   const send = async (raw?: string, retryFrom?: Msg[]) => {
+    if (raw === undefined && !retryFrom && mode === 'image') return makePicture(text);
     const content = raw ?? text; // exactly as typed or pasted (never cut or changed)
     if (!retryFrom && (!content.trim() || busy || content.length > api.MAX_MESSAGE_CHARS)) return;
     const base: Msg[] = retryFrom ?? [...msgs, { id: uid(), role: 'user', content, at: Date.now() }];
     const ai: Msg = { id: uid(), role: 'assistant', content: '', at: Date.now() };
+    follow.current = true;
     setMsgs([...base, ai]); setText(''); setBusy(true);
     let id = cid;
     const patch = (f: (m: Msg) => Msg) => setMsgs((m) => m.map((x) => (x.id === ai.id ? f(x) : x)));
@@ -89,7 +117,7 @@ function Chat() {
       }
       const ctl = new AbortController(); abort.current = ctl;
       let acc = '';
-      await api.streamChat(base.map((m) => ({ role: m.role, content: m.content })), (piece) => { acc += piece; patch((x) => ({ ...x, content: acc })); },
+      await api.streamChat(base.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content })), (piece) => { acc += piece; patch((x) => ({ ...x, content: acc })); },
         ctl.signal, (src) => patch((x) => ({ ...x, sources: src })), (note) => patch((x) => ({ ...x, note })), () => patch((x) => ({ ...x, cut: true })));
       if (id) void api.saveMessage(userId, id, 'assistant', acc.trim());
     } catch (e) {
@@ -98,7 +126,8 @@ function Chat() {
     } finally { setBusy(false); }
   };
 
-  const over = text.length > api.MAX_MESSAGE_CHARS;
+  const limit = mode === 'image' ? api.MAX_PICTURE_CHARS : api.MAX_MESSAGE_CHARS;
+  const over = text.length > limit;
   const clock = (at?: number) => (at ? new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '');
 
   const initial = (name[0] || 'U').toUpperCase();
@@ -109,7 +138,7 @@ function Chat() {
         <span><b>ORIS</b><small>Your AI Companion</small></span>
       </Link>
       <nav className="oc-nav">
-        <button onClick={newChat} className="oc-new"><span className="ico"><Ic n="spark" s={20} /></span>New Conversation<Ic n="plus" s={20} /></button>
+        <button onClick={newChat} disabled={drawing} className="oc-new"><span className="ico"><Ic n="spark" s={20} /></span>New Conversation<Ic n="plus" s={20} /></button>
         <button onClick={() => { setDlg('features'); setSide(false); }}><Ic n="grid" />Explore Features</button>
         <button onClick={() => setHist(!hist)} aria-expanded={hist}><Ic n="clock" />My History<i className="car">{hist ? '⌃' : '⌄'}</i></button>
         {hist && (
@@ -151,6 +180,80 @@ function Chat() {
           <button onClick={flip} className="oc-icon" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><Ic n={theme === 'dark' ? 'sun' : 'moon'} /></button>
         </header>
         {credits.low && !barOff && <LowCreditsBar onOpen={() => setPanel(true)} onClose={() => setBarOff(true)} />}
+        <div className="oc-scroll" onScroll={(e) => { const b = e.currentTarget; follow.current = b.scrollHeight - b.scrollTop - b.clientHeight < 120; }}>
+          {msgs.length === 0 ? (
+            <div className="oc-hero">
+              <div className="oc-orb"><span className="halo" /><span className="coin"><img src="/site/oris-mark.webp" alt="ORIS" width="640" height="640" /></span><span className="pad" /></div>
+              <h1>Hello. I’m <b>ORIS</b>,</h1>
+              <p className="sub">Your AI Companion</p>
+              <div className="oc-rule"><i /></div>
+              <p className="ask">What would you like to explore today?</p>
+              <div className="oc-chips">{CHIPS.map(([ic, c]) => <button key={c} onClick={() => send(c)}><Ic n={ic} />{c}</button>)}</div>
+            </div>
+          ) : (
+            <div className="oc-msgs">
+              {msgs.map((m) => {
+                const mine = m.role === 'user';
+                const last = m.id === msgs[msgs.length - 1]?.id;
+                return (
+                  <div key={m.id} className={'oc-m' + (mine ? ' me' : '')}>
+                    {!mine && <span className="oc-av"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>}
+                    <div className={'oc-b' + (mine ? ' me' : m.error ? ' err' : '')}>
+                      {m.image ? (
+                        <figure className="oc-pic">
+                          <img src={m.image} alt={m.pic} onLoad={() => { if (follow.current) bottom.current?.scrollIntoView({ block: 'end' }); }} />
+                          <figcaption>
+                            <a href={m.image} download="oris-picture.jpg" className="oc-btn sm">Download</a>
+                            <span>4 credits used. Pictures are not saved, so download it now.</span>
+                          </figcaption>
+                        </figure>
+                      ) : m.content
+                        ? (mine || m.error ? m.content : <Md text={m.content} sources={m.sources} />)
+                        : <span className="oc-dots" role="status" aria-label={m.pic ? 'Making your picture' : 'ORIS is thinking'}><i /><i /><i />{m.pic && <b>Making your picture…</b>}</span>}
+                      {m.sources && m.sources.length > 0 && m.content && (
+                        <div className="oc-src">
+                          <div>Sources</div>
+                          <div className="l">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{i + 1}. {s.title}{s.domain ? ` · ${s.domain}` : ''}{s.date ? ` · ${s.date}` : ''}</a>)}</div>
+                        </div>
+                      )}
+                      {m.cut && m.content && !busy && last && (
+                        <div className="oc-note">This answer reached the length limit and is not finished. <button onClick={() => send('Please continue exactly where you stopped. Do not repeat anything.')} className="oc-btn sm">Continue ▸</button></div>
+                      )}
+                      {m.note && m.content && <div className="oc-note sm">Live search did not run: {m.note}</div>}
+                      {m.error && !m.noRetry && <button onClick={() => { const before = msgs.slice(0, msgs.findIndex((x) => x.id === m.id)); void (m.pic ? makePicture(m.pic, before) : send(undefined, before)); }} className="oc-retry">Try again</button>}
+                      {m.at && m.content && !m.error && <div className="oc-time">{clock(m.at)}</div>}
+                    </div>
+                  </div>
+                );
+              })}
+              <div ref={bottom} />
+            </div>
+          )}
+        </div>
+
+        <div className="oc-compose">
+          <div className="oc-modes" role="group" aria-label="What to do">
+            <button type="button" aria-pressed={mode === 'chat'} onClick={() => setMode('chat')}>Chat</button>
+            <button type="button" aria-pressed={mode === 'image'} onClick={() => { setMode('image'); box.current?.focus(); }}>Create image <small>4 credits</small></button>
+            <button type="button" onClick={() => setDlg('video')}>Video <small>Premium</small></button>
+          </div>
+          {text.length > limit * 0.8 && (
+            <p className={'oc-count' + (over ? ' bad' : '')} role={over ? 'alert' : undefined}>
+              {text.length.toLocaleString('en-US')} / {limit.toLocaleString('en-US')}{over ? ` · ${(text.length - limit).toLocaleString('en-US')} too many. ${mode === 'image' ? 'Please describe it in fewer words.' : 'Please split it into more than one message.'} Nothing was cut.` : ''}
+            </p>
+          )}
+          <form onSubmit={(e) => { e.preventDefault(); void send(); }} className="oc-form">
+            <span className="osp"><Ic n="spark" s={24} /></span>
+            <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} placeholder={mode === 'image' ? 'Describe it in English…' : 'Message ORIS…'} aria-label={mode === 'image' ? 'Picture description' : 'Message to ORIS'}
+              // on phones Enter makes a new line (there is no Shift key to hold); the button sends
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !window.matchMedia('(pointer: coarse)').matches) { e.preventDefault(); void send(); } }} />
+            {busy && !drawing
+              ? <button type="button" onClick={() => abort.current?.abort()} className="oc-stop">Stop</button>
+              : <button type="submit" disabled={!text.trim() || over || drawing} className="oc-send" aria-label={mode === 'image' ? 'Make picture' : 'Send'}>➤</button>}
+          </form>
+          <p className="oc-disc"><Ic n="shield" s={16} /><span>ORIS can make mistakes. Check important facts.</span><i>|</i><span>Daily limit: 40 messages.</span></p>
+        </div>
+      </main>
         {panel && credits.bal !== null && <CreditsPanel bal={credits.bal} low={credits.low} onClose={() => setPanel(false)} />}
         {dlg === 'features' && (
           <Modal title="Explore ORIS" onClose={() => setDlg(null)}>
@@ -174,67 +277,12 @@ function Chat() {
             </div>
           </Modal>
         )}
-
-        <div className="oc-scroll">
-          {msgs.length === 0 ? (
-            <div className="oc-hero">
-              <div className="oc-orb"><span className="halo" /><span className="coin"><img src="/site/oris-mark.webp" alt="ORIS" width="640" height="640" /></span><span className="pad" /></div>
-              <h1>Hello. I’m <b>ORIS</b>,</h1>
-              <p className="sub">Your AI Companion</p>
-              <div className="oc-rule"><i /></div>
-              <p className="ask">What would you like to explore today?</p>
-              <div className="oc-chips">{CHIPS.map(([ic, c]) => <button key={c} onClick={() => send(c)}><Ic n={ic} />{c}</button>)}</div>
-            </div>
-          ) : (
-            <div className="oc-msgs">
-              {msgs.map((m) => {
-                const mine = m.role === 'user';
-                const last = m.id === msgs[msgs.length - 1]?.id;
-                return (
-                  <div key={m.id} className={'oc-m' + (mine ? ' me' : '')}>
-                    {!mine && <span className="oc-av"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>}
-                    <div className={'oc-b' + (mine ? ' me' : m.error ? ' err' : '')}>
-                      {m.content
-                        ? (mine || m.error ? m.content : <Md text={m.content} sources={m.sources} />)
-                        : <span className="oc-dots" role="status" aria-label="ORIS is thinking"><i /><i /><i /></span>}
-                      {m.sources && m.sources.length > 0 && m.content && (
-                        <div className="oc-src">
-                          <div>Searched the web · sources</div>
-                          <div className="l">{m.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{i + 1}. {s.title}{s.domain ? ` · ${s.domain}` : ''}{s.date ? ` · ${s.date}` : ''}</a>)}</div>
-                        </div>
-                      )}
-                      {m.cut && m.content && !busy && last && (
-                        <div className="oc-note">This answer reached the length limit and is not finished. <button onClick={() => send('Please continue exactly where you stopped. Do not repeat anything.')} className="oc-btn sm">Continue ▸</button></div>
-                      )}
-                      {m.note && m.content && <div className="oc-note sm">Live search did not run: {m.note}</div>}
-                      {m.error && <button onClick={() => { const i = msgs.findIndex((x) => x.id === m.id); void send(undefined, msgs.slice(0, i)); }} className="oc-retry">Try again</button>}
-                      {m.at && m.content && !m.error && <div className="oc-time">{clock(m.at)}</div>}
-                    </div>
-                  </div>
-                );
-              })}
-              <div ref={bottom} />
-            </div>
-          )}
-        </div>
-
-        <div className="oc-compose">
-          {text.length > api.MAX_MESSAGE_CHARS * 0.8 && (
-            <p className={'oc-count' + (over ? ' bad' : '')} role={over ? 'alert' : undefined}>
-              {text.length.toLocaleString('en-US')} / {api.MAX_MESSAGE_CHARS.toLocaleString('en-US')}{over ? ` · ${(text.length - api.MAX_MESSAGE_CHARS).toLocaleString('en-US')} too many. Please split it into more than one message. Nothing was cut.` : ''}
-            </p>
-          )}
-          <form onSubmit={(e) => { e.preventDefault(); void send(); }} className="oc-form">
-            <span className="osp"><Ic n="spark" s={24} /></span>
-            <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} placeholder="Message ORIS…" aria-label="Message to ORIS"
-              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }} />
-            {busy
-              ? <button type="button" onClick={() => abort.current?.abort()} className="oc-stop">Stop</button>
-              : <button type="submit" disabled={!text.trim() || over} className="oc-send" aria-label="Send">➤</button>}
-          </form>
-          <p className="oc-disc"><Ic n="shield" s={16} />ORIS can make mistakes. Check important facts.<i>|</i>Daily limit: 40 messages.</p>
-        </div>
-      </main>
+        {dlg === 'video' && (
+          <Modal title="Video" onClose={() => setDlg(null)}>
+            <p className="oc-warn">Video is only for Premium members. Premium is not open yet, so video is not available to anyone yet.</p>
+            <button onClick={() => { setDlg(null); setPanel(true); }} className="oc-btn wide">See Premium</button>
+          </Modal>
+        )}
     </div>
   );
 }
