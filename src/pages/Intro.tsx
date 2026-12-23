@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-const VIDEO_SRC = '/videos/intro.mp4';
+// Two cuts of the same film: tall (9:16) for upright screens, wide (16:9) for the rest.
+const PORTRAIT = '(max-aspect-ratio: 1/1)';
+const pickSource = (portrait: boolean) => (portrait ? '/videos/intro-tall.mp4' : '/videos/intro-wide.mp4');
 
 type Status = 'loading' | 'playing' | 'error';
 
@@ -8,6 +10,28 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [muted, setMuted] = useState(false); // true when the browser blocked sound
+  const [src, setSrc] = useState(() => pickSource(window.matchMedia(PORTRAIT).matches));
+  const resumeAt = useRef(0);
+
+  // Turning the phone swaps the cut and carries on from the same moment.
+  useEffect(() => {
+    if (leaving) return;
+    const query = window.matchMedia(PORTRAIT);
+    const swap = () => {
+      resumeAt.current = video.current?.currentTime ?? 0;
+      setSrc(pickSource(query.matches));
+    };
+    query.addEventListener('change', swap);
+    return () => query.removeEventListener('change', swap);
+  }, [leaving]);
+
+  const resume = () => {
+    const v = video.current;
+    if (!v || !resumeAt.current) return;
+    v.currentTime = resumeAt.current;
+    resumeAt.current = 0;
+    start();
+  };
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -65,8 +89,10 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
     <div className="fixed inset-0 z-50 bg-black">
       <video
         ref={video}
-        src={VIDEO_SRC}
-        className="h-full w-full object-contain"
+        src={src}
+        // Fills the screen. Almost-square windows show the whole frame so the logo is never cut.
+        className="h-full w-full object-cover [@media(min-aspect-ratio:1001/1000)_and_(max-aspect-ratio:13/10)]:object-contain"
+        onLoadedMetadata={resume}
         preload="auto"
         autoPlay
         playsInline
@@ -94,7 +120,7 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
       {!leaving && muted && status !== 'error' && (
         <button
           onClick={enableSound}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-cyan/70 bg-black/60 px-6 py-3 text-xs tracking-[0.25em] text-cyan backdrop-blur"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap [@media(max-height:500px)]:bottom-auto [@media(max-height:500px)]:top-4 [@media(max-height:500px)]:left-4 [@media(max-height:500px)]:translate-x-0 rounded-full border border-cyan/70 bg-black/60 px-6 py-3 text-xs tracking-[0.25em] text-cyan backdrop-blur"
         >
           🔊 TAP FOR SOUND
         </button>
