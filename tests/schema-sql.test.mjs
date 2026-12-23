@@ -51,6 +51,16 @@ ok('4th message of a limit of 3 is refused', (await as('authenticated', B, 'sele
 ok('user cannot touch usage_daily', !!(await as('authenticated', B, 'update public.usage_daily set chat_count=0')).err);
 ok('user cannot touch search_usage', !!(await as('authenticated', B, 'delete from public.search_usage')).err);
 
+// picture tries
+const tryq = (u, ul, sc) => `select public.use_image_try('${u}',${ul},${sc}) r`;
+ok('users cannot call use_image_try', !!(await as('authenticated', A, tryq(A, 99, 99))).err);
+ok('users cannot touch image_usage', !!(await as('authenticated', A, 'delete from public.image_usage')).err);
+ok('server counts a try', (await as('service_role', '', tryq(A, 2, 3))).rows[0].r.ok === true);
+await as('service_role', '', tryq(A, 2, 3));
+ok('per-person daily limit holds', (await as('service_role', '', tryq(A, 2, 3))).rows[0].r.reason === 'user_limit');
+await as('service_role', '', tryq(B, 2, 3));
+ok('site-wide daily limit holds', (await as('service_role', '', tryq(B, 2, 3))).rows[0].r.reason === 'site_limit');
+
 // row caps
 await db.exec(`reset role; insert into public.conversations(user_id) select '${B}' from generate_series(1,300)`);
 ok('conversation cap: the 301st is refused', !!(await as('authenticated', B, `insert into public.conversations(user_id) values ('${B}')`)).err);

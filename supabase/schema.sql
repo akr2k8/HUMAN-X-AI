@@ -173,6 +173,38 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
+-- 3b. PICTURE TRIES PER DAY (protects the free AI allowance; separate from credits)
+-- ---------------------------------------------------------------------
+create table if not exists public.image_usage (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day date not null,
+  n int not null default 0,
+  primary key (user_id, day)
+);
+alter table public.image_usage enable row level security;   -- no policy = users can never read or change it
+revoke all on table public.image_usage from anon, authenticated;
+
+-- SERVER-ONLY. The day is in UTC because Cloudflare's free AI allowance resets at 00:00 UTC.
+create or replace function public.use_image_try(p_user uuid, p_user_limit int default 10, p_site_cap int default 60)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  d date := (now() at time zone 'utc')::date;
+  total int;
+  mine int;
+begin
+  perform pg_advisory_xact_lock(hashtext('oris_image_day'));   -- two requests cannot both take the last place
+  select coalesce(sum(i.n), 0) into total from public.image_usage i where i.day = d;
+  if total >= p_site_cap then return jsonb_build_object('ok', false, 'reason', 'site_limit'); end if;
+  insert into public.image_usage (user_id, day, n) values (p_user, d, 0) on conflict do nothing;
+  update public.image_usage set n = image_usage.n + 1
+    where user_id = p_user and day = d and image_usage.n < p_user_limit returning image_usage.n into mine;
+  if mine is null then return jsonb_build_object('ok', false, 'reason', 'user_limit'); end if;
+  return jsonb_build_object('ok', true);
+end $$;
+revoke all on function public.use_image_try(uuid, int, int) from public, anon, authenticated;
+grant execute on function public.use_image_try(uuid, int, int) to service_role;
+
+-- ---------------------------------------------------------------------
 -- 4. PERMISSIONS (belt and braces on top of RLS)
 -- ---------------------------------------------------------------------
 -- nobody who is not signed in can touch anything

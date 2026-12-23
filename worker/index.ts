@@ -4,6 +4,7 @@ import { ORIS_SYSTEM } from './prompt';
 import { isHard } from './route';
 import { cleanHistory, guardStream, isRiskyInput, trustBlock } from './trust';
 import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
+import { makeImage } from './image';
 import { buildQuery, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
@@ -18,6 +19,9 @@ interface Env {
   TAVILY_API_KEY?: string;     // SECRET (Cloudflare dashboard). Never commit.
   SEARCH_DAILY_LIMIT?: string; // per person per day (default 3)
   SEARCH_MONTHLY_CAP?: string; // everybody together (default 900 of the 1,000 free)
+  SUPABASE_SERVICE_ROLE_KEY?: string; // SECRET. Only used to take and give back image credits. Never commit.
+  IMAGE_USER_DAILY?: string;   // picture tries per person per day (default 10)
+  IMAGE_SITE_DAILY?: string;   // picture tries for everybody per day (default 60), so chat keeps its share of the free AI
 }
 
 const MAX_BODY_BYTES = 1_500_000;
@@ -137,10 +141,36 @@ async function chat(req: Request, env: Env): Promise<Response> {
   }
 }
 
+async function image(req: Request, env: Env): Promise<Response> {
+  const token = (req.headers.get('authorization') || '').replace(/^Bearer /i, '');
+  if (!token) return json({ error: 'not_signed_in', message: 'Please sign in to make pictures.' }, 401);
+  const key = env.SUPABASE_PUBLISHABLE_KEY || req.headers.get('x-public-key') || '';
+  if (!key) return json({ error: 'bad_request', message: 'Bad request.' }, 400);
+  const user = await who(env, token, key).catch(() => null);
+  if (!user) return json({ error: 'not_signed_in', message: 'Your session ended. Please sign in again.' }, 401);
+  const service = env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!service) return json({ error: 'off', message: 'Picture making is not switched on yet.' }, 503);
+  if (Number(req.headers.get('content-length') || 0) > 10_000) return json({ error: 'too_long', message: 'That request is too large.' }, 413);
+  let body: { prompt?: unknown };
+  try {
+    const raw = await req.text();
+    if (raw.length > 10_000) return json({ error: 'too_long', message: 'That request is too large.' }, 413);
+    body = JSON.parse(raw);
+  } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
+  // the account comes from the checked login, never from the request body
+  const r = await makeImage(user.id, body?.prompt, {
+    ai: (model, input) => env.AI.run(model, input),
+    userRpc: (name, b) => rpc(env, token, key, name, b),
+    serverRpc: (name, b) => rpc(env, service, service, name, b),
+  }, { user: Number(env.IMAGE_USER_DAILY) || 10, site: Number(env.IMAGE_SITE_DAILY) || 60 });
+  return json(r.body, r.status);
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat' && req.method === 'POST') return chat(req, env);
+    if (url.pathname === '/api/image' && req.method === 'POST') return image(req, env);
     if (url.pathname === '/api/health') return json({ ok: true });   // nothing about the setup is shown here on purpose
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
