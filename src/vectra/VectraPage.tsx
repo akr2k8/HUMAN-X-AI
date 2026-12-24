@@ -115,10 +115,8 @@ export default function VectraPage() {
       </section>
 
       <section className="vp-end">
-        <p>INNOVATION • INTELLIGENCE • INFINITY</p>
         <h2>Built with purpose.<br />Shown honestly.</h2>
         <div className="vp-end-btns"><Link to="/oris" className="vp-btn">Meet ORIS</Link><a className="vp-btn ghost" href="mailto:akr.genesis0@gmail.com?subject=Join%20Our%20Team%20-%20AKR%20Genesis">Join Our Team</a></div>
-        <small>AKR Genesis © All Rights Reserved.</small>
       </section>
     </div>
   );

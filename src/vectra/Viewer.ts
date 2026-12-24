@@ -163,7 +163,8 @@ export class Viewer {
     this.r.setSize(w, h, false); this.cam.aspect = w / h;
     // keep the whole robot in view on tall (phone) screens
     this.cam.fov = w / h < 0.8 ? 44 : 30;
-    if (this.offset && w / h >= 1.2) this.cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else this.cam.clearViewOffset();
+    // shift the robot right only when the view fills the whole screen (words sit on its left half)
+    if (this.offset && w / h >= 1.2 && w > innerWidth * 0.9) this.cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else this.cam.clearViewOffset();
     this.cam.updateProjectionMatrix();
   }
 
