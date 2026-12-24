@@ -84,6 +84,8 @@ function Chat() {
     const ai: Msg = { id: uid(), role: 'assistant', content: '', pic: prompt, at: Date.now() };
     const patch = (f: (m: Msg) => Msg) => setMsgs((m) => m.map((x) => (x.id === ai.id ? f(x) : x)));
     follow.current = true;
+    // one picture per "Create image" tap: the next message goes to ORIS as chat, not as a new picture
+    setMode('chat');
     setMsgs([...base, ai]); setText(''); setBusy(true); setDrawing(true);
     try {
       const r = await api.makeImage(prompt);
