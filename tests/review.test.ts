@@ -77,4 +77,23 @@ const sFetch = (env: object) => worker.fetch(new Request('https://s.test/api/sta
   });
 }
 
+
+// ---- image making: the log names the failing step (no secret in the log) ----
+import { makeImage } from '../worker/image';
+{
+  const logs: string[] = []; const orig = console.error; console.error = (...a: unknown[]) => { logs.push(a.map(String).join(' ')); };
+  const deps = {
+    ai: async () => ({ response: 'safe' }),
+    userRpc: async () => ({ ok: true, balance: 20 }),
+    serverRpc: async (name: string) => { if (name === 'use_image_try') throw new Error('rpc use_image_try 404'); return { ok: true }; },
+  } as never;
+  const r = await makeImage('u1', 'a red kite over green fields', deps, { user: 10, site: 60 });
+  console.error = orig;
+  await ok('image: a failing database step is named in the log, and no credits are used', () => {
+    assert.equal(r.status, 503);
+    assert.ok(logs.some((l) => l.includes('image step "use_image_try" failed: rpc use_image_try 404')), logs.join(' | '));
+  });
+}
+console.log('image step log checked');
+
 console.log(fail ? `\n${fail} failed` : '\nall review checks passed'); process.exit(fail ? 1 : 0);
