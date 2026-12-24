@@ -8,11 +8,15 @@ export function needsSearch(text: string): boolean {
   // 1) the user asks for a search directly
   if (/^(please )?(search|google|look ?up)\b/.test(t) || /\b(search|google|look ?up|find out|check) (for |about |up |online|the web|the internet)/.test(t) || /\bon the (web|internet)\b/.test(t)) return true;
   // 2) clearly live things (typo-tolerant: "tempppp", "wether")
-  if (/\b(temp(erature)?s?|tem+pp+\w*|temper?ature\w*|we+a?th+e?r\w*|forecast|will it rain|is it raining|humidity|news|headlines?|breaking|live score|match score|score of|who won|stock price|share price|bitcoin|ethereum|crypto price|petrol price|diesel price|gold rate|silver rate|exchange rate|trending|release date|(what('s| is) the )?price of)\b/.test(t)) return true;
+  if (/\b(temp(erature)?s?|tem+pp+\w*|temper?ature\w*|we+a?th+e?r\w*|forecast|will it rain|is it raining|humidity|news|headlines?|breaking|live score|match score|score of|who won|stock price|share price|bitcoin|ethereum|crypto price|petrol price|diesel price|gold rate|silver rate|exchange rate|trending|release date|(what('s| is) the )?price of (?!my\b|our\b))\b/.test(t)) return true;
   // 3) "latest / current ..." about the real world (not "current in a wire", "latest version of my code")
-  if (/\b(latest|newest|most recent) (news|update|version|model|iphone|android|movie|release|episode|season|score|election|result)/.test(t)) return true;
+  const mine = /\b(my|our) (code|project|app|file|game|website|bike|phone|car|homework)\b/.test(t);
+  if (!mine && /\b(latest|newest|most recent) (news|update|version|model|iphone|android|movie|release|episode|season|score|election|result|mission|discovery|launch|study|research|price|rate)/.test(t)) return true;
   if (/\b(current|new|present) (prime minister|president|ceo|chief minister|governor|champion|holder|price|rate|temperature|weather|situation)\b/.test(t)) return true;
   if (/\bwho is (the )?(current|new) /.test(t)) return true;
+  if (!mine && /\b(latest|newest|most recent) (\w+ )?(mission|discovery|launch|study|research)\b/.test(t)) return true;
+  // who holds a post now ("who was" is past, so it is not caught)
+  if (/\bwho is (the )?(current )?(president|prime minister|pm|ceo|chief minister|cm|governor|chairman|leader|king|queen|mayor|head) (of|at|in)\b/.test(t)) return true;
   // 4) years beyond what the model knows
   if (/\b(in|during|for|of) (20(2[7-9]|[3-9]\d))\b/.test(t)) return true;
   return false;
