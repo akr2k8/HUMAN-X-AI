@@ -53,4 +53,28 @@ await ok('comebacks: kind words and praise do not trigger one', () => {
 });
 await ok('comebacks: a sad or hurt message stops it even with an insult', () => assert.equal(comebackState('you are a loser and I feel hurt').on, false));
 await ok('comebacks: the comeback rule asks for clever, not cruel', () => assert.match(comebackState('you are a fool').block, /not cruel/));
+
+// ---- image making: diagnostics (run separately so the file above stays readable) ----
+import worker from '../worker/index';
+const sFetch = (env: object) => worker.fetch(new Request('https://s.test/api/status'), env as never);
+{
+  let fails = 0;
+  const check = async (n: string, f: () => Promise<void>) => { try { await f(); console.log('ok  ', n); } catch (e) { fails++; fail++; console.log('FAIL', n, String((e as Error).message).slice(0, 200)); } };
+  await check('status: shows imageReady false when the secret is missing, and no values', async () => {
+    const r = await sFetch({ SUPABASE_URL: 'https://x.co', AI: {} });
+    const j = await r.json() as { imageReady: boolean; namesSeen: string[] };
+    assert.equal(j.imageReady, false); assert.ok(!JSON.stringify(j).includes('https://x.co'));
+  });
+  await check('status: shows imageReady true when the secret is visible, and never returns its value', async () => {
+    const r = await sFetch({ SUPABASE_URL: 'https://x.co', SUPABASE_SERVICE_ROLE_KEY: 'SECRETVALUE123', AI: {} });
+    const text = await r.text(); const j = JSON.parse(text);
+    assert.equal(j.imageReady, true); assert.ok(!text.includes('SECRETVALUE123'));
+    assert.ok(j.namesSeen.includes('SUPABASE_SERVICE_ROLE_KEY'));
+  });
+  await check('status: a misspelled name is visible in namesSeen, so the mistake can be seen', async () => {
+    const j = await (await sFetch({ SUPABASE_SERVICE_KEY: 'x', AI: {} })).json() as { imageReady: boolean; namesSeen: string[] };
+    assert.equal(j.imageReady, false); assert.deepEqual(j.namesSeen, ['SUPABASE_SERVICE_KEY']);
+  });
+}
+
 console.log(fail ? `\n${fail} failed` : '\nall review checks passed'); process.exit(fail ? 1 : 0);
