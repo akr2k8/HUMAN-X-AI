@@ -6,6 +6,7 @@ import { cleanHistory, guardStream, isRiskyInput, trustBlock } from './trust';
 import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
 import { makeImage } from './image';
 import { liveWeather, weatherPlace } from './weather';
+import { roastState } from './roast';
 import { buildQuery, freshness, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
@@ -128,9 +129,11 @@ async function chat(req: Request, env: Env): Promise<Response> {
       } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'live search is not available right now'; }
     }
   }
-  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live }, ...turns];
+  // roast mode: only when the user asked for it; it uses the bigger model and the same daily message limit
+  const roast = roastState(turns.filter((m) => m.role === 'user').map((m) => m.content));
+  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live + (roast.block ? '\n\n' + roast.block : '') }, ...turns];
   try {
-    const raw = await pickProvider(env, isHard(lastUser, turns.length)).stream(messages, req.signal);
+    const raw = await pickProvider(env, isHard(lastUser, turns.length) || roast.on).stream(messages, req.signal);
     // identity / authority / hidden-rules / account questions are checked before ORIS's answer is shown
     const text = guardStream(raw, isRiskyInput(turns.filter((m) => m.role === 'user').map((m) => m.content)), (why) => console.warn('trust guard blocked a reply:', why));
     const enc = new TextEncoder();
