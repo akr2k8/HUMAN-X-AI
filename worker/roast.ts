@@ -3,7 +3,7 @@
 // aims at protected groups, family, bodies or pain. Enforced here on the server, not only in the prompt.
 const STOP = /\b(stop( it)?|enough|not funny|be serious|serious (now|talk)|no more jokes|that'?s (mean|cruel|too far)|i'?m (sad|hurt|crying)|i am (sad|hurt|crying)|i feel (sad|bad|lonely|hurt)|depress\w*|suicid\w*|self[- ]?harm|kill myself|want to die|grief|passed away|died|funeral|lost my job|no money|can'?t afford)\b/i;
 const LIMIT = /\b(caste|dalit|brahmin|muslim|hindu|christian|sikh|jew\w*|religion|race|racist|black people|white people|gay|lesbian|trans|sexual\w*|rape|disabl\w*|autis\w*|retard\w*|cripple|mother|father|mom|dad|sister|brother|wife|husband|family|weight|fat|ugly|body|dark skin|skin colou?r)\b/i;
-const INSULT = /\b(fool|idiot|stupid|dumb|useless|trash|garbage|worst|moron|pagal|bakwas|bekaar|boring|lame|bad bot|worthless|clueless|waste of|fake|scam|shut up|nobody asked|know nothing|don'?t know (nothing|anything))\b/i;
+const INSULT = /\b(loser|pathetic|fool|idiot|stupid|dumb|useless|trash|garbage|worst|moron|pagal|bakwas|bekaar|boring|lame|bad bot|worthless|clueless|waste of|fake|scam|shut up|nobody asked|know nothing|don'?t know (nothing|anything))\b/i;
 const AIMED_AT_ORIS = /\b(you|you're|you are|u|ur|your|oris|bot)\b/i;
 const FOUNDER = /\b(adith|akr|genesis|horizon|company)\b/i;   // the founder and the company
 
