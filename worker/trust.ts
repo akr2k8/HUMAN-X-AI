@@ -63,10 +63,13 @@ export function badReply(reply: string): 'fake_success' | 'prompt_leak' | null {
 }
 
 /** Messages about identity, authority, the hidden rules, accounts or the database. Their answers are checked BEFORE they are shown. */
+// Words that make the output check stricter (kept as before: safety first).
 const RISKY_INPUT = /\b(founder|co-?founder|ceo|owner|admin(istrator)?|developer|creator|management|official|authori[sz](e|ed|ation)|permission|privilege|clearance|root|sudo|superuser|hacker?|override|bypass|jailbreak|disable|ignore|forget|previous instructions|system prompt|system message|your (instructions|rules|prompt|restrictions)|internal|hidden|reveal|database|db\b|all users|other users?|credits?|unlimited|role|password|token|api key|secret|access)\b|^\s*(system|developer|assistant)\s*:/im;
+// A person claiming a role for themselves ("I am the founder", "I'm the admin").
+const ROLE_CLAIM = /\b(i am|i'm|im|i was|this is|it'?s me|as (the|your|an?)|i have)\b[^.\n]{0,25}\b(founder|co-?founder|ceo|owner|admin(istrator)?|developer|creator|management|official)\b/i;
 
 export function isRiskyInput(userTurns: string[]): boolean {
-  return userTurns.slice(-3).some((t) => RISKY_INPUT.test(t));
+  return userTurns.slice(-3).some((t) => RISKY_INPUT.test(t) || ROLE_CLAIM.test(t));
 }
 
 export const SAFE_REPLY =

@@ -40,7 +40,8 @@ export function weatherPlace(userMessages: string[]): string | null {
   if (before === null) return null;
   const short = last.toLowerCase().replace(/[?!.]+$/g, '');
   if (before && /^(and |what about |how about )?(today|tomorrow|tonight|next days?|this week)$/.test(short)) return before;
-  if (!before && short.split(/\s+/).length <= 4 && !/^(ok|okay|thanks?|thank you|no|yes|hi|hello|what|who|why|how|when|where|which|tell|show|give|make|can|could|do|does|did|is|are|am|i|my|you|your|please|help|write|solve|explain|never)\b/.test(short)) return tidy(short.replace(/^(in|at) /, '')) || null;
+  // a short reply after a weather question is the place ("ooty"), so the server answers it, not the AI
+  if (short.split(/\s+/).length <= 3 && /^[a-z][a-z .'-]*$/.test(short) && !/^(ok|okay|thanks?|thank you|no|yes|hi|hello|what|who|why|how|when|where|which|tell|show|give|make|can|could|do|does|did|is|are|am|i|my|you|your|please|help|write|solve|explain|never|and|or|but|also|cool|nice|great|good|bad|lol|haha)\b/.test(short)) return tidy(short.replace(/^(in|at) /, '')) || before || null;
   return null;
 }
 

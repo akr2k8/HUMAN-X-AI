@@ -7,6 +7,7 @@ import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
 import { makeImage } from './image';
 import { liveWeather, weatherPlace } from './weather';
 import { comebackState } from './roast';
+import { COMPANY_FACTS } from './facts';
 import { buildQuery, freshness, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
@@ -131,7 +132,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
   }
   // automatic comeback: only for this one reply, when the newest message insults ORIS or jokes about the founder
   const roast = comebackState(lastUser);
-  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live + (roast.block ? '\n\n' + roast.block : '') }, ...turns];
+  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live + (roast.block ? '\n\n' + roast.block : '') + '\n\n' + COMPANY_FACTS }, ...turns];
   try {
     const raw = await pickProvider(env, isHard(lastUser, turns.length) || roast.on).stream(messages, req.signal);
     // identity / authority / hidden-rules / account questions are checked before ORIS's answer is shown
@@ -162,7 +163,10 @@ async function image(req: Request, env: Env): Promise<Response> {
   const user = await who(env, token, key).catch(() => null);
   if (!user) return json({ error: 'not_signed_in', message: 'Your session ended. Please sign in again.' }, 401);
   const service = env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!service) return json({ error: 'off', message: 'Picture making is not switched on yet.' }, 503);
+  if (!service) {
+    console.warn('image off: SUPABASE_SERVICE_ROLE_KEY is not visible to this Worker. Names seen: ' + Object.keys(env).filter((k) => /SUPABASE|IMAGE/.test(k)).join(', '));
+    return json({ error: 'off', message: 'Picture making is not switched on yet.' }, 503);
+  }
   if (Number(req.headers.get('content-length') || 0) > 10_000) return json({ error: 'too_long', message: 'That request is too large.' }, 413);
   let body: { prompt?: unknown };
   try {

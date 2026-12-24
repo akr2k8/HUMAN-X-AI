@@ -42,27 +42,30 @@ export async function makeImage(userId: string, raw: unknown, deps: ImageDeps, l
   if (BLOCKED.test(prompt)) return fail(400, 'refused', REFUSED);
 
   const down = fail(503, 'unavailable', 'Picture making is not available right now. No credits were used.');
+  // logs WHICH step failed (never a secret). Shows up in Cloudflare Logs as: image step "use_image_try" failed: ...
+  const step = async <T>(name: string, f: () => Promise<T>): Promise<T> => {
+    try { return await f(); } catch (e) { console.error(`image step "${name}" failed: ${String((e as Error)?.message || e).slice(0, 200)}`); throw e; }
+  };
   try {
-    const c = (await deps.userRpc('get_credits', {})) as Rpc;
+    const c = (await step('get_credits', () => deps.userRpc('get_credits', {}))) as Rpc;
     if (!c?.ok) return down;
     if (Number(c.balance) < IMAGE_COST) return fail(402, 'no_credits', NO_CREDITS);
-    const t = (await deps.serverRpc('use_image_try', { p_user: userId, p_user_limit: limits.user, p_site_cap: limits.site })) as Rpc;
+    const t = (await step('use_image_try', () => deps.serverRpc('use_image_try', { p_user: userId, p_user_limit: limits.user, p_site_cap: limits.site }))) as Rpc;
     if (!t?.ok) return fail(429, 'limit', t?.reason === 'user_limit' ? 'You reached today\'s picture limit. Please try again tomorrow. No credits were used.' : 'ORIS has made all of today\'s free pictures. Please try again tomorrow. No credits were used.');
-    const verdict = await deps.ai(GUARD_MODEL, { messages: [{ role: 'user', content: prompt }], max_tokens: 30, temperature: 0 });
+    const verdict = await step('safety check', () => deps.ai(GUARD_MODEL, { messages: [{ role: 'user', content: prompt }], max_tokens: 30, temperature: 0 }));
     if (!isSafeVerdict(verdict)) return fail(400, 'refused', REFUSED);
   } catch (e) {
-    console.error('image checks failed:', String((e as Error)?.message || e));
     return down;
   }
 
   const ref = crypto.randomUUID();
   let spent: Rpc;
-  try { spent = (await deps.serverRpc('spend_credits', { p_user: userId, p_amount: IMAGE_COST, p_ref: ref })) as Rpc; }
-  catch (e) { console.error('spend failed:', ref, String((e as Error)?.message || e)); return down; }
+  try { spent = (await step('spend_credits', () => deps.serverRpc('spend_credits', { p_user: userId, p_amount: IMAGE_COST, p_ref: ref }))) as Rpc; }
+  catch { return down; }
   if (!spent?.ok) return spent?.reason === 'not_enough' ? fail(402, 'no_credits', NO_CREDITS) : down;
 
   try {
-    const out = (await deps.ai(IMAGE_MODEL, { prompt, steps: 4, seed: Math.floor(Math.random() * 2 ** 31) })) as { image?: unknown };
+    const out = (await step('picture model', () => deps.ai(IMAGE_MODEL, { prompt, steps: 4 }))) as { image?: unknown };
     if (typeof out?.image !== 'string' || !out.image) throw new Error('empty image');
     return { status: 200, body: { image: `data:image/jpeg;base64,${out.image}`, balance: spent.balance, cost: IMAGE_COST } };
   } catch (e) {

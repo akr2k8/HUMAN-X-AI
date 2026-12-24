@@ -86,4 +86,22 @@ await t('route: without the server secret, picture making is off', async () => {
   const r = await call({ authorization: 'Bearer good', 'x-public-key': 'p' }, env()); assert.equal(r.status, 503); assert.equal(((await r.json()) as { error: string }).error, 'off');
 });
 globalThis.fetch = real;
+// Regression: flux-1-schnell rejected an unsupported "seed" property in production. The picture-model payload must only use supported keys.
+await t('picture model payload has only supported keys (no seed)', async () => {
+  let sent: Record<string, unknown> | undefined;
+  const f = fake();
+  const deps: ImageDeps = { ...f.deps, ai: async (model, input) => { if (model === IMAGE_MODEL) sent = input as Record<string, unknown>; return f.deps.ai(model, input); } };
+  const r = await makeImage('user-1', 'a red fox in snow', deps, L);
+  assert.equal(r.status, 200);
+  assert.ok(sent, 'picture model was not called');
+  assert.deepEqual(Object.keys(sent!).sort(), ['prompt', 'steps']);
+  assert.equal(sent!.steps, 4);
+});
+// Regression: when the model fails, credits must be refunded and the limit still applies.
+await t('picture model failure refunds credits', async () => {
+  const r = await run('a red fox in snow', { imageDown: 'Additional or unevaluated properties' });
+  assert.equal(r.r.status, 502);
+  assert.ok(r.log.includes('grant_credits'), 'refund not called');
+});
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
