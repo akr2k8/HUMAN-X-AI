@@ -65,7 +65,7 @@ export async function makeImage(userId: string, raw: unknown, deps: ImageDeps, l
   if (!spent?.ok) return spent?.reason === 'not_enough' ? fail(402, 'no_credits', NO_CREDITS) : down;
 
   try {
-    const out = (await step('picture model', () => deps.ai(IMAGE_MODEL, { prompt, steps: 4, seed: Math.floor(Math.random() * 2 ** 31) }))) as { image?: unknown };
+    const out = (await step('picture model', () => deps.ai(IMAGE_MODEL, { prompt, steps: 4 }))) as { image?: unknown };
     if (typeof out?.image !== 'string' || !out.image) throw new Error('empty image');
     return { status: 200, body: { image: `data:image/jpeg;base64,${out.image}`, balance: spent.balance, cost: IMAGE_COST } };
   } catch (e) {
