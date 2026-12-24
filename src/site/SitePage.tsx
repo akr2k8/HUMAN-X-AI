@@ -3,7 +3,7 @@ import { Link } from './router';
 
 type Block = [string, string];
 const PAGES = data as unknown as Record<string, { title: string; blocks: Block[] }>;
-const KEY: Record<string, string> = { '/about': 'about', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms' };
+const KEY: Record<string, string> = { '/about': 'about', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms', '/guides': 'guides', '/guides/what-is-robotics': 'guide-what-is-robotics', '/guides/how-ai-helps-robots': 'guide-how-ai-helps-robots', '/guides/how-to-start-learning': 'guide-how-to-start-learning', '/guides/safety-and-responsibility': 'guide-safety-and-responsibility' };
 
 const SOCIAL: Record<string, string> = {
   'Instagram: @akr.genesis': 'https://www.instagram.com/akr.genesis',
@@ -39,6 +39,7 @@ export default function SitePage({ path, title }: { path: string; title: string 
     if (t === 'h2') out.push(<h2 key={i}>{s}</h2>);
     else if (t === 'h3') out.push(<h3 key={i}>{s}</h3>);
     else if (t === 'meta') out.push(<p key={i} className="sp-meta">{s}</p>);
+    else if (t === 'link') { const [label, to] = s.split('|'); out.push(<p key={i}><Link to={to}>{label}</Link></p>); }
     else out.push(<p key={i}><Text s={s} /></p>);
   });
   flush(9999);
