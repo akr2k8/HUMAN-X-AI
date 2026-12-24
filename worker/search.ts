@@ -41,13 +41,13 @@ export async function tavilySearch(key: string, query: string, news: boolean, si
   });
   if (!r.ok) throw new Error('search ' + r.status);
   const j = (await r.json()) as { results?: { title?: string; url?: string; content?: string; published_date?: string }[] };
-  const rows = (j.results || []).filter((x) => x.url && /^https?:\/\//.test(String(x.url)) && x.content).slice(0, 5);
+  const rows = (j.results || []).filter((x) => x.url && /^https?:\/\//.test(String(x.url)) && x.content && !isPrivateRow(String(x.url), String(x.title || ''))).slice(0, 5);
   const sources: Source[] = rows.map((x) => {
     const domain = new URL(String(x.url)).hostname.replace(/^www\./, '');
     const d = x.published_date ? new Date(x.published_date) : null;
     return { title: String(x.title || domain).replace(/\s+/g, ' ').slice(0, 140), url: String(x.url), domain, date: d && !isNaN(+d) ? d.toISOString().slice(0, 10) : undefined };
   });
-  const context = rows.map((x, i) => `[${i + 1}] "${sources[i].title}" | publisher: ${sources[i].domain} | published: ${sources[i].date || 'date not given'} | link: ${sources[i].url}\nSnippet: ${String(x.content).replace(/\s+/g, ' ').slice(0, 600)}`).join('\n\n');
+  const context = rows.map((x, i) => `[${i + 1}] "${sources[i].title}" | publisher: ${sources[i].domain} | published: ${sources[i].date || 'date not given'} | link: ${sources[i].url}\nSnippet: ${redactPrivate(String(x.content).replace(/\s+/g, ' ')).slice(0, 600)}`).join('\n\n');
   return { sources, context, domains: new Set(sources.map((s) => s.domain)).size };
 }
 
@@ -70,3 +70,23 @@ RULES FOR USING THEM:
 - ${age}
 ${context}`;
 export const noSearch = (why: string) => `\n\nLIVE SEARCH IS NOT AVAILABLE FOR THIS MESSAGE (${why}). If the user needs live information (weather, news, prices, scores), tell them honestly that you cannot check it right now, and suggest a weather app or search engine. Never guess live data.`;
+
+// ---- privacy: never show private people's contact details from web search ----
+// Profile pages (one person each) and people-finder sites are dropped. Email addresses and phone numbers in snippets are hidden.
+const PROFILE_URL = /linkedin\.com\/(in|pub)\/|facebook\.com\/(people|profile\.php)|instagram\.com\/[^/?#]+\/?$|twitter\.com\/[^/?#]+\/?$|x\.com\/[^/?#]+\/?$/i;
+const FINDER_HOST = /(^|\.)(prospeo\.io|rocketreach\.co|contactout\.com|zoominfo\.com|signalhire\.com|lusha\.com|hunter\.io|truecaller\.com|spokeo\.com|whitepages\.com|peekyou\.com|fastpeoplesearch\.com|radaris\.com|intelius\.com|beenverified\.com|theofficialboard\.com|clearbit\.com|apollo\.io)$/i;
+const FINDER_TITLE = /\b(email (address|id)|phone number|contact (details|information)|mobile number|e-?mail & phone)\b/i;
+const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
+
+export function isPrivateRow(url: string, title = ''): boolean {
+  let host = '';
+  try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { return true; }   // unreadable address: drop it
+  return PROFILE_URL.test(url) || FINDER_HOST.test(host) || FINDER_TITLE.test(title);
+}
+
+/** Hides emails and phone numbers (10 or more digits). Dates and years are kept. */
+export function redactPrivate(text: string): string {
+  return text
+    .replace(EMAIL, '[email hidden]')
+    .replace(/\+?\d[\d\s().-]{8,}\d/g, (m) => (m.replace(/\D/g, '').length >= 10 ? '[number hidden]' : m));
+}

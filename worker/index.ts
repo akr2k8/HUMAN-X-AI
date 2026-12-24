@@ -7,6 +7,7 @@ import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
 import { makeImage } from './image';
 import { liveWeather, weatherPlace } from './weather';
 import { comebackState } from './roast';
+import { COMPANY_FACTS } from './facts';
 import { buildQuery, freshness, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
@@ -131,7 +132,7 @@ async function chat(req: Request, env: Env): Promise<Response> {
   }
   // automatic comeback: only for this one reply, when the newest message insults ORIS or jokes about the founder
   const roast = comebackState(lastUser);
-  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live + (roast.block ? '\n\n' + roast.block : '') }, ...turns];
+  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live + (roast.block ? '\n\n' + roast.block : '') + '\n\n' + COMPANY_FACTS }, ...turns];
   try {
     const raw = await pickProvider(env, isHard(lastUser, turns.length) || roast.on).stream(messages, req.signal);
     // identity / authority / hidden-rules / account questions are checked before ORIS's answer is shown
