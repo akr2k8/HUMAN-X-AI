@@ -8,6 +8,9 @@ const t = (n: string, f: () => void) => { try { f(); pass++; console.log('ok  ',
 t('an insult to ORIS gets a comeback', () => {
   for (const q of ['you are a fool', 'Oris you are useless', 'u r stupid bot', 'you idiot']) assert.equal(comebackState(q).on, true, q);
 });
+t('insults about knowledge or the company get a comeback', () => {
+  for (const q of ["you don't know nothing", 'akr genesis is a scam', 'your company is fake', 'you know nothing bot']) assert.equal(comebackState(q).on, true, q);
+});
 t('a joke about the founder gets a comeback', () => {
   for (const q of ['Adith is a fool lol', 'akr is useless at coding']) assert.equal(comebackState(q).on, true, q);
 });
