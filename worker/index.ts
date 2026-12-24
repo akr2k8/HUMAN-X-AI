@@ -155,13 +155,6 @@ async function chat(req: Request, env: Env): Promise<Response> {
   }
 }
 
-// Health check for the owner. Says only whether each feature is ready and which variable NAMES this Worker can see.
-// Values are never returned. Use it to see if a secret is missing or named differently.
-export function status(env: Env): Response {
-  const names = Object.keys(env).filter((k) => /SUPABASE|IMAGE|TAVILY|WEATHER|AI_MODELS/.test(k)).sort();
-  return json({ imageReady: Boolean(env.SUPABASE_SERVICE_ROLE_KEY), searchReady: Boolean(env.TAVILY_API_KEY), namesSeen: names }, 200);
-}
-
 async function image(req: Request, env: Env): Promise<Response> {
   const token = (req.headers.get('authorization') || '').replace(/^Bearer /i, '');
   if (!token) return json({ error: 'not_signed_in', message: 'Please sign in to make pictures.' }, 401);
@@ -194,7 +187,6 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat' && req.method === 'POST') return chat(req, env);
-    if (url.pathname === '/api/status' && req.method === 'GET') return status(env);
     if (url.pathname === '/api/image' && req.method === 'POST') return image(req, env);
     if (url.pathname === '/api/health') return json({ ok: true });   // nothing about the setup is shown here on purpose
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
