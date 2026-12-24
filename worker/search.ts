@@ -8,11 +8,15 @@ export function needsSearch(text: string): boolean {
   // 1) the user asks for a search directly
   if (/^(please )?(search|google|look ?up)\b/.test(t) || /\b(search|google|look ?up|find out|check) (for |about |up |online|the web|the internet)/.test(t) || /\bon the (web|internet)\b/.test(t)) return true;
   // 2) clearly live things (typo-tolerant: "tempppp", "wether")
-  if (/\b(tem+p\w*|we+a?th+e?r\w*|forecast|will it rain|is it raining|humidity|news|headlines?|breaking|live score|match score|score of|who won|stock price|share price|bitcoin|ethereum|crypto price|petrol price|diesel price|gold rate|silver rate|exchange rate|trending|release date|(what('s| is) the )?price of)\b/.test(t)) return true;
+  if (/\b(temp(erature)?s?|tem+pp+\w*|temper?ature\w*|we+a?th+e?r\w*|forecast|will it rain|is it raining|humidity|news|headlines?|breaking|live score|match score|score of|who won|stock price|share price|bitcoin|ethereum|crypto price|petrol price|diesel price|gold rate|silver rate|exchange rate|trending|release date|(what('s| is) the )?price of (?!my\b|our\b))\b/.test(t)) return true;
   // 3) "latest / current ..." about the real world (not "current in a wire", "latest version of my code")
-  if (/\b(latest|newest|most recent) (news|update|version|model|iphone|android|movie|release|episode|season|score|election|result)/.test(t)) return true;
+  const mine = /\b(my|our) (code|project|app|file|game|website|bike|phone|car|homework)\b/.test(t);
+  if (!mine && /\b(latest|newest|most recent) (news|update|version|model|iphone|android|movie|release|episode|season|score|election|result|mission|discovery|launch|study|research|price|rate)/.test(t)) return true;
   if (/\b(current|new|present) (prime minister|president|ceo|chief minister|governor|champion|holder|price|rate|temperature|weather|situation)\b/.test(t)) return true;
   if (/\bwho is (the )?(current|new) /.test(t)) return true;
+  if (!mine && /\b(latest|newest|most recent) (\w+ )?(mission|discovery|launch|study|research)\b/.test(t)) return true;
+  // who holds a post now ("who was" is past, so it is not caught)
+  if (/\bwho is (the )?(current )?(president|prime minister|pm|ceo|chief minister|cm|governor|chairman|leader|king|queen|mayor|head) (of|at|in)\b/.test(t)) return true;
   // 4) years beyond what the model knows
   if (/\b(in|during|for|of) (20(2[7-9]|[3-9]\d))\b/.test(t)) return true;
   return false;
@@ -47,12 +51,22 @@ export async function tavilySearch(key: string, query: string, news: boolean, si
   return { sources, context, domains: new Set(sources.map((s) => s.domain)).size };
 }
 
-export const withResults = (context: string, at: string, domains: number) => `\n\nLIVE WEB SEARCH RESULTS (fetched just now${at ? ', ' + at : ''}; ${domains} different websites). You only see short snippets, not the full articles.
+/** Says in plain words how old the newest dated result is, so an old report is not passed off as today's. */
+export function freshness(sources: Source[], now = Date.now()): string {
+  const newest = Math.max(...sources.map((s) => (s.date ? Date.parse(s.date) : NaN)).filter((n) => !isNaN(n)), -Infinity);
+  if (newest === -Infinity) return 'NONE of these results shows a publication date: say that you cannot confirm how recent this is.';
+  const days = Math.max(0, Math.floor((now - newest) / 86_400_000));
+  return days <= 1 ? 'The newest dated result is from today or yesterday. Still say the date.' : `The newest dated result is ${days} days old: start by saying that, and do not call it current.`;
+}
+
+export const withResults = (context: string, at: string, domains: number, age = '') => `\n\nLIVE WEB SEARCH RESULTS (fetched just now${at ? ', ' + at : ''}; ${domains} different websites). You only see short snippets, not the full articles.
 RULES FOR USING THEM:
 - Cite with the number in square brackets, like [1] or [2][3], right after each claim that comes from a result. The website turns the numbers into links.
 - Only cite numbers that exist below. Never write a publisher, article title, date or link that is not in this list. Never write a raw link.
 - A claim is "verified" only if at least 2 results from different websites support it. If only one result supports it, say "one source reports". If the snippets do not show it, say you could not confirm it.
 - If results disagree or are old (check the dates), say so. Do not present an old report as current news.
 - If the results do not answer the question, say that plainly. Do not fill the gap from memory.
+- A snippet is not a live reading. Never state a live price, score or measurement as current unless the result shows its date and it is today.
+- ${age}
 ${context}`;
 export const noSearch = (why: string) => `\n\nLIVE SEARCH IS NOT AVAILABLE FOR THIS MESSAGE (${why}). If the user needs live information (weather, news, prices, scores), tell them honestly that you cannot check it right now, and suggest a weather app or search engine. Never guess live data.`;

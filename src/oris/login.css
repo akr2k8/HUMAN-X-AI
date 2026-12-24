@@ -94,4 +94,8 @@
   .lg-card.up .lg-switch { margin-top:calc(var(--u)*8); }
   .lg-card.forgot .lg-sub { margin-bottom:calc(var(--u)*30); }
 }
+.lg-back { position:absolute; left:max(14px, env(safe-area-inset-left)); top:max(14px, env(safe-area-inset-top)); z-index:5; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px 0 14px;
+  border-radius:999px; background:rgba(255,255,255,.9); border:1px solid rgba(242,140,40,.45); color:#14161c; font-size:14.5px; font-weight:600; text-decoration:none; box-shadow:0 6px 18px rgba(40,50,80,.18); }
+.lg-back span { color:var(--o); font-size:18px; line-height:1; }
+.lg-back:hover { background:#fff; }
 .lg-ts { display:flex; justify-content:center; margin:0 0 10px; }

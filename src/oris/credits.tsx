@@ -4,8 +4,7 @@ import { supabase } from '../lib/supabase';
 // Official credit and price rules (founder, 19 and 22 Dec 2026). The database enforces the credit rules; this file only SHOWS them.
 export const FREE_CREDITS = 20;       // given once per account, never refreshed
 export const PER_IMAGE = 4;
-export const PREMIUM_INR = 129;       // per month, Indian rupees
-export const PREMIUM_USD_APPROX = 1.39; // guide only: 129 x 0.01077 (Wise, 22 Dec 2026). Changes with the exchange rate.
+export const PREMIUM_USD = 1.39;      // per month, US dollars (founder, 23 Dec 2026). Checkout must charge the same currency.
 const SUBSCRIBE_MAIL = 'mailto:akr.genesis0@gmail.com?subject=' + encodeURIComponent('Tell me when ORIS Premium opens');
 
 export function useCredits() {
@@ -69,13 +68,12 @@ export function CreditsPanel({ bal, low, onClose }: { bal: number; low: boolean;
       <ul className="oc-list">
         <li>Every account gets {FREE_CREDITS} free credits, once. They do not refresh.</li>
         <li>One image costs {PER_IMAGE} credits.</li>
-        <li>Image creation is being added to ORIS. Your credits are saved for it.</li>
+        <li>Tap “Create image” under the message box to use them.</li>
       </ul>
       <div className="oc-prem">
         <div className="k">ORIS PREMIUM</div>
-        <div className="p"><b>₹{PREMIUM_INR}</b> / month</div>
-        <div className="u">about ${PREMIUM_USD_APPROX.toFixed(2)} USD</div>
-        <p>The price is in Indian rupees. The dollar amount is only a guide and changes with the exchange rate. What Premium includes will be shown here before you pay.</p>
+        <div className="p"><b>${PREMIUM_USD.toFixed(2)}</b> / month</div>
+        <p>What Premium includes will be shown here before you pay.</p>
         <button disabled className="oc-btn wide off">Subscribe · opening soon</button>
         <a href={SUBSCRIBE_MAIL} className="oc-mail">Email us to be told when it opens</a>
       </div>

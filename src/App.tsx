@@ -6,7 +6,9 @@ import Intro from './pages/Intro';
 type Phase = 'intro' | 'entering' | 'home';
 
 export default function App() {
-  const [phase, setPhase] = useState<Phase>('intro');
+  // The film is the homepage's welcome. Direct links (login, ORIS, a password reset, Google sign-in
+  // coming back) go straight to the page.
+  const [phase, setPhase] = useState<Phase>(() => (location.pathname === '/' ? 'intro' : 'home'));
   useEffect(() => {
     if (phase !== 'entering') return;
     const t = setTimeout(() => setPhase('home'), 2300);

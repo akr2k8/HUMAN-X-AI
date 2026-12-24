@@ -4,7 +4,9 @@ export type Role = 'user' | 'assistant';
 /** Must match worker/limits.ts and the database (messages.content <= 20000). */
 export const MAX_MESSAGE_CHARS = 20000;
 export interface Source { title: string; url: string; domain?: string; date?: string }
-export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number; sources?: Source[]; note?: string; cut?: boolean }
+export interface Msg { id: string; role: Role; content: string; error?: boolean; at?: number; sources?: Source[]; note?: string; cut?: boolean; image?: string; pic?: string; noRetry?: boolean }
+/** Must match MAX_PROMPT in worker/image.ts. */
+export const MAX_PICTURE_CHARS = 1000;
 export interface Conv { id: string; title: string; updated_at: string }
 export interface Credits { balance: number; per_image: number; free_grant: number }
 
@@ -60,6 +62,23 @@ export async function streamChat(history: { role: Role; content: string }[], onT
     }
   }
   if (!got) throw new ChatError('ORIS sent an empty answer. Please try again.', 'empty');
+}
+
+/** Asks the server to make one picture. The server checks the account and takes the credits; this only asks. */
+export async function makeImage(prompt: string): Promise<{ image: string; balance: number }> {
+  const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+  const token = data.session?.access_token;
+  if (!token) throw new ChatError('Please sign in again to make pictures.', 'not_signed_in');
+  let res: Response;
+  try {
+    res = await fetch('/api/image', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}`, 'x-public-key': KEY || '' }, body: JSON.stringify({ prompt }) });
+  } catch {
+    throw new ChatError('No internet connection, or ORIS is not reachable. Check your credits before you try again.', 'network');
+  }
+  let j: { image?: string; balance?: number; message?: string; error?: string } = {};
+  try { j = await res.json(); } catch { /* not json */ }
+  if (!res.ok || typeof j.image !== 'string' || !j.image.startsWith('data:image/')) throw new ChatError(j.message || 'The picture could not be made. Please try again.', j.error || 'failed');
+  return { image: j.image, balance: Number(j.balance) };
 }
 
 export async function listConversations(): Promise<Conv[]> {

@@ -35,7 +35,8 @@ export default function SiteNav({ path }: { path: string }) {
           </Link>
         ))}
       </nav>
-      <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>
+      {/* The homepage has its own single ORIS button in the first section; other pages keep this one. */}
+      {path !== '/' && <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>}
       <a className="sn-join" href={JOIN_HREF}>
         Join Our Team <Arrow />
       </a>
@@ -49,7 +50,7 @@ export default function SiteNav({ path }: { path: string }) {
               {label}
             </Link>
           ))}
-          <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>
+          {path !== '/' && <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>}
           <a className="sn-join" href={JOIN_HREF}>
             Join Our Team <Arrow />
           </a>

@@ -4,7 +4,10 @@ import { ORIS_SYSTEM } from './prompt';
 import { isHard } from './route';
 import { cleanHistory, guardStream, isRiskyInput, trustBlock } from './trust';
 import { MAX_MESSAGE_CHARS, fitHistory } from './limits';
-import { buildQuery, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
+import { makeImage } from './image';
+import { liveWeather, weatherPlace } from './weather';
+import { comebackState } from './roast';
+import { buildQuery, freshness, isNews, needsSearch, noSearch, tavilySearch, withResults, type Source } from './search';
 
 interface Env {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
@@ -18,6 +21,10 @@ interface Env {
   TAVILY_API_KEY?: string;     // SECRET (Cloudflare dashboard). Never commit.
   SEARCH_DAILY_LIMIT?: string; // per person per day (default 3)
   SEARCH_MONTHLY_CAP?: string; // everybody together (default 900 of the 1,000 free)
+  WEATHER?: string;            // "off" switches live weather (and its place search) off without a code change
+  SUPABASE_SERVICE_ROLE_KEY?: string; // SECRET. Only used to take and give back image credits. Never commit.
+  IMAGE_USER_DAILY?: string;   // picture tries per person per day (default 10)
+  IMAGE_SITE_DAILY?: string;   // picture tries for everybody per day (default 60), so chat keeps its share of the free AI
 }
 
 const MAX_BODY_BYTES = 1_500_000;
@@ -96,6 +103,14 @@ async function chat(req: Request, env: Env): Promise<Response> {
   const who1 = typeof body.name === 'string' ? body.name.replace(/[^\p{L} .'-]/gu, '').trim().split(/\s+/)[0]?.slice(0, 24) || '' : '';
   const person = trustBlock(who1);
   const clock = now ? `\n\nCURRENT DATE AND TIME (from the user's device${tz ? ', time zone ' + tz : ''}): ${now}. Use it for any question about today's date, day, time or year.` : '';
+  // weather has its own live data source: answered directly from the numbers, no AI and no web search used
+  const place = env.WEATHER === 'off' ? null : weatherPlace(turns.filter((m) => m.role === 'user').map((m) => m.content));
+  if (place !== null) {
+    const w = await liveWeather(place, tz);
+    const events = [...(w.sources.length ? [{ src: w.sources }] : []), { t: w.text }];
+    return new Response(events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join('') + 'data: [DONE]\n\n', { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-used': String(q.used ?? ''), 'x-limit': String(limit) } });
+  }
+
   // live web search (only when the question needs it, and only within the limits)
   let sources: Source[] = [];
   let live = '';
@@ -109,14 +124,16 @@ async function chat(req: Request, env: Env): Promise<Response> {
         if (!s.ok) { live = noSearch(s.reason === 'user_limit' ? 'this user used the free live searches for today' : 'the free live-search allowance is used up for now'); note = s.reason === 'user_limit' ? 'you used your free searches for today' : s.reason === 'month_cap' ? 'the free monthly searches are used up' : 'live search is not available right now'; }
         else {
           const found = await tavilySearch(env.TAVILY_API_KEY, buildQuery(turns), isNews(lastUser), AbortSignal.timeout(8000));
-          if (found.context) { sources = found.sources; live = withResults(found.context, now, found.domains); } else { live = noSearch('the search found nothing'); note = 'the search found nothing'; }
+          if (found.context) { sources = found.sources; live = withResults(found.context, now, found.domains, freshness(found.sources)); } else { live = noSearch('the search found nothing'); note = 'the search found nothing'; }
         }
       } catch (e) { console.error('search failed:', String((e as Error)?.message || e)); live = noSearch('the search service did not answer'); note = 'live search is not available right now'; }
     }
   }
-  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live }, ...turns];
+  // automatic comeback: only for this one reply, when the newest message insults ORIS or jokes about the founder
+  const roast = comebackState(lastUser);
+  const messages: Msg[] = [{ role: 'system', content: ORIS_SYSTEM + clock + person + live + (roast.block ? '\n\n' + roast.block : '') }, ...turns];
   try {
-    const raw = await pickProvider(env, isHard(lastUser, turns.length)).stream(messages, req.signal);
+    const raw = await pickProvider(env, isHard(lastUser, turns.length) || roast.on).stream(messages, req.signal);
     // identity / authority / hidden-rules / account questions are checked before ORIS's answer is shown
     const text = guardStream(raw, isRiskyInput(turns.filter((m) => m.role === 'user').map((m) => m.content)), (why) => console.warn('trust guard blocked a reply:', why));
     const enc = new TextEncoder();
@@ -137,10 +154,36 @@ async function chat(req: Request, env: Env): Promise<Response> {
   }
 }
 
+async function image(req: Request, env: Env): Promise<Response> {
+  const token = (req.headers.get('authorization') || '').replace(/^Bearer /i, '');
+  if (!token) return json({ error: 'not_signed_in', message: 'Please sign in to make pictures.' }, 401);
+  const key = env.SUPABASE_PUBLISHABLE_KEY || req.headers.get('x-public-key') || '';
+  if (!key) return json({ error: 'bad_request', message: 'Bad request.' }, 400);
+  const user = await who(env, token, key).catch(() => null);
+  if (!user) return json({ error: 'not_signed_in', message: 'Your session ended. Please sign in again.' }, 401);
+  const service = env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!service) return json({ error: 'off', message: 'Picture making is not switched on yet.' }, 503);
+  if (Number(req.headers.get('content-length') || 0) > 10_000) return json({ error: 'too_long', message: 'That request is too large.' }, 413);
+  let body: { prompt?: unknown };
+  try {
+    const raw = await req.text();
+    if (raw.length > 10_000) return json({ error: 'too_long', message: 'That request is too large.' }, 413);
+    body = JSON.parse(raw);
+  } catch { return json({ error: 'bad_request', message: 'Bad request.' }, 400); }
+  // the account comes from the checked login, never from the request body
+  const r = await makeImage(user.id, body?.prompt, {
+    ai: (model, input) => env.AI.run(model, input),
+    userRpc: (name, b) => rpc(env, token, key, name, b),
+    serverRpc: (name, b) => rpc(env, service, service, name, b),
+  }, { user: Number(env.IMAGE_USER_DAILY) || 10, site: Number(env.IMAGE_SITE_DAILY) || 60 });
+  return json(r.body, r.status);
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat' && req.method === 'POST') return chat(req, env);
+    if (url.pathname === '/api/image' && req.method === 'POST') return image(req, env);
     if (url.pathname === '/api/health') return json({ ok: true });   // nothing about the setup is shown here on purpose
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
