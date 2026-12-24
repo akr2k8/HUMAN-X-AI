@@ -7,6 +7,7 @@ import { CreditsChip, CreditsPanel, Gem, LowCreditsBar, Modal, useCredits } from
 import './oris.css';
 import { go, Link } from '../site/router';
 import OrisLogin from './OrisLogin';
+import { pictureRequest } from './pictureText';
 
 const uid = () => Math.random().toString(36).slice(2);
 const CHIPS: [string, string][] = [['star', 'Tell me about AKR Genesis'], ['book', 'Help me learn something new'], ['bulb', 'Explain a topic simply'], ['pen', 'Help me write something']];
@@ -88,7 +89,8 @@ function Chat() {
     setMode('chat');
     setMsgs([...base, ai]); setText(''); setBusy(true); setDrawing(true);
     try {
-      const r = await api.makeImage(prompt);
+      const lastPic = [...msgs].reverse().find((m) => m.pic && !m.error)?.pic;
+      const r = await api.makeImage(pictureRequest(prompt, lastPic));
       const said = `I made a picture for: “${prompt}”`;
       patch((x) => ({ ...x, content: said, image: r.image }));
       // history keeps the words only; pictures are too big for the free database
