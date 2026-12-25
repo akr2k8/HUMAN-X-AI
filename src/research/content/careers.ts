@@ -1,0 +1,48 @@
+import type { Paper } from '../types';
+
+export const careers: Paper = {
+  slug: 'future-proofing-careers',
+  number: '05',
+  title: 'Beyond Boilerplate: How to Future-Proof Your Skills and Career in an AI-Native World',
+  author: 'AKR Research Division',
+  date: 'December 2026',
+  category: 'Future of Work, Career Strategy, AI Engineering',
+  pillar: 'Careers',
+  theme: 'glassblocks',
+  abstract:
+    'With foundation models now capable of generating routine code, standard analysis, and first-draft content in seconds, traditional career ladders built on manual execution are rapidly eroding. This paper presents a practical skill-evolution framework for professionals in an AI-native economy. We detail how workers can move up the value chain by transitioning from syntax execution to system architecture, probabilistic quality evaluation, multi-agent orchestration, and uniquely human competencies such as high-stakes ethical judgment and cross-functional leadership.',
+  blocks: [
+    ['h2', '1. Introduction'],
+    ['p', 'For decades, professional advancement relied on mastering specialized execution: writing clean syntax, formatting spreadsheets, drafting standard reports, or executing repetitive workflows faster than peers. Today, generative AI performs routine execution at superhuman speed.'],
+    ['p', 'Attempting to out-work or out-type an AI model on boilerplate tasks is a losing strategy. To thrive in an AI-native economy, professionals must reposition themselves above the automation layer—becoming architects, evaluators, and strategic directors of intelligent systems.'],
+    ['h2', '2. Shifting Up the Value Chain'],
+    ['p', 'Future-proofing a career requires deliberately cultivating three high-leverage technical capabilities:'],
+    ['li', '1. From Syntax Execution to System Architecture: Knowing how to write isolated functions matters far less than knowing how to design resilient end-to-end systems—connecting APIs, databases, retrieval pipelines (RAG), and user interfaces into cohesive products.'],
+    ['li', '2. Probabilistic Evaluation & Quality Control: Unlike deterministic software, AI outputs vary statistically and can fail subtly through hallucinations or edge-case drift. Professionals who can build automated evaluation harnesses, audit model accuracy, and verify safety are indispensable.'],
+    ['li', '3. Problem Framing & Domain Synthesis: AI excels at answering well-defined prompts, but it rarely knows which problem is worth solving. Combining AI literacy with deep domain expertise (in engineering, healthcare, finance, or design) allows humans to translate messy real-world needs into precise technical specifications.'],
+    ['h2', '3. Mastering AI-Native Workflows'],
+    ['p', 'High-performing professionals treat AI not as a search bar, but as a fleet of specialized collaborators:'],
+    ['li', 'Multi-Agent Orchestration: Breaking complex initiatives into modular subtasks, delegating execution to coding, research, and testing agents, and synthesizing their outputs into production-grade results.'],
+    ['li', 'First-Principles Troubleshooting: Using AI to accelerate prototyping while maintaining deep foundational knowledge. When an AI-generated system breaks under production load, human engineers must understand the underlying mechanics to diagnose and resolve the root cause.'],
+    ['h2', '4. Doubling Down on Uniquely Human Capabilities'],
+    ['p', 'As technical execution becomes commoditized, distinctly human traits rise in economic value:'],
+    ['li', 'Accountability & High-Stakes Judgment: Organizations cannot hold an autonomous model legally or ethically responsible. Human leaders remain essential for navigating ambiguity, weighing ethical trade-offs, and signing off on critical decisions.'],
+    ['li', 'Empathy, Trust & Cross-Team Alignment: Building client relationships, conducting nuanced user discovery, and rallying teams around a shared vision rely on emotional intelligence that synthetic systems cannot replicate.'],
+    ['h2', '5. Practical Habits for Continuous Relevance'],
+    ['li', 'Build Public Proof of Work: Static credentials age rapidly; living portfolios, open-source repositories, and working prototypes demonstrate real-world adaptability.'],
+    ['li', 'Adopt Deliberate Learning Loops: Dedicate weekly time to experimenting with emerging architectures, testing model boundaries, and documenting lessons learned.'],
+    ['h2', '6. Conclusion'],
+    ['p', 'AI will not replace every worker, but professionals who master AI-native workflows will rapidly outpace those who rely on legacy habits. By combining system-level architecture, rigorous quality evaluation, and irreplaceable human judgment, individuals can turn technological disruption into lasting career leverage.'],
+  ],
+  references: [
+    'Mollick, E. (2024). Co-Intelligence: Living and Working with AI. Portfolio / Penguin Random House.',
+    "Dell'Acqua, F., et al. (2023). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper.",
+    'Karpathy, A. (2023). Software 2.0 and the Evolution of Programming Workflows. Technical Essays.',
+    'World Economic Forum. (2025). The Future of Jobs Report: Core Skills for an AI-Augmented Workforce.',
+  ],
+  reviewNotes: [
+    'Replaced with the newer version of this paper (updated abstract, sections and references). Please confirm that this is the final version.',
+    'The title is from the design brief. Please confirm it.',
+    'Removed the chat timestamp lines that appeared in an earlier version.',
+  ],
+};
