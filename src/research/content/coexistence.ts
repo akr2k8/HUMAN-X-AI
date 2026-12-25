@@ -1,0 +1,37 @@
+import type { Paper } from '../types';
+
+export const coexistence: Paper = {
+  slug: 'together-by-design',
+  number: '06',
+  title: 'Together by Design: A Practical Blueprint for Healthy Human-AI Coexistence',
+  subtitle: 'Defining the co-pilot model, human-in-the-loop guardrails, and legible robotics for shared digital and physical worlds.',
+  author: 'AKR Research Division',
+  date: 'December 2026',
+  category: 'Coexistence Framework',
+  pillar: 'Coexistence',
+  theme: 'orbitals',
+  abstract: 'Designing AI as an amplifier of human agency rather than a replacement for human judgment.',
+  blocks: [
+    ['h2', '1. Clear Division of Roles (The Co-Pilot Model)'],
+    ['p', 'Coexistence breaks down when AI is treated either as a magic oracle that needs no oversight or as a direct competitor to human workers. Instead, systems should follow a complementary split:'],
+    ['li', 'AI handles the heavy lifting: Processing massive datasets, generating initial drafts or code, running simulations, and automating repetitive administrative tasks.'],
+    ['li', 'Humans steer and verify: Setting the strategic direction, bringing real-world context, making ethical trade-offs, and validating high-stakes outputs before action is taken.'],
+    ['h2', '2. Human-Centric Technical Design'],
+    ['p', 'For coexistence to work in daily life, engineers must build AI interfaces around human psychology and safety:'],
+    ['li', 'Transparent Reasoning: AI systems should show how they reached a conclusion, cite sources, and communicate uncertainty rather than presenting guesses as absolute facts.'],
+    ['li', 'Human-in-the-Loop Guardrails: Critical decisions—such as medical diagnoses, legal rulings, financial approvals, and physical robotics movements—must require explicit human sign-off or real-time override controls.'],
+    ['li', 'Privacy & Data Sovereignty: Individuals need control over their personal data, supported by local, on-device AI models that keep sensitive information private.'],
+    ['h2', '3. Shared Physical & Digital Spaces'],
+    ['p', 'As AI moves from chat screens into the physical world through robotics and smart environments, coexistence requires predictable behavior:'],
+    ['li', 'Legible Robotics: Physical robots must move smoothly, respect personal space, and signal their intentions clearly (through visual cues or gentle motion) so humans feel safe working alongside them.'],
+    ['li', 'Ambient Assistance: Digital AI should act like a quiet, helpful assistant that steps in when needed rather than an intrusive system constantly demanding attention.'],
+    ['h2', '4. Cultural & Educational Adaptation'],
+    ['p', 'Technology alone cannot guarantee healthy coexistence; society must adapt how it learns and distributes value:'],
+    ['li', 'Education for Collaboration: Schools and universities must teach critical thinking, system design, and AI literacy so people know how to question and direct AI tools effectively.'],
+    ['li', 'Broad Economic Benefit: Policies, reskilling programs, and accessible open-source tools are essential so the productivity gains from AI uplift communities broadly rather than concentrating wealth in a few hands.'],
+  ],
+  reviewNotes: [
+    'The source has no separate abstract. The line "designing AI as an amplifier of human agency…" is shown as the lead. Please confirm or send a proper abstract.',
+    'Removed the chat timestamp line and the stray duplicate heading that appeared in the source text.',
+  ],
+};

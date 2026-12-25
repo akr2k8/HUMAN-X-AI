@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://human-x-ai.akr-genesis0.workers.dev/sitemap.xml

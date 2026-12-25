@@ -8,6 +8,7 @@ import './site.css';
 
 const Oris = lazy(() => import('../oris/OrisApp'));
 const Vectra = lazy(() => import('../vectra/VectraPage'));
+const Research = lazy(() => import('../research/Research'));
 
 export default function Site() {
   const path = usePath();
@@ -18,7 +19,7 @@ export default function Site() {
     <div className="site">
       <SiteNav path={path} />
       <main>
-        {path === '/' ? <SiteHome /> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
+        {path === '/' ? <SiteHome /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
       </main>
       <SiteFooter />
     </div>
