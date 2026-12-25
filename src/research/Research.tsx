@@ -167,6 +167,13 @@ export function ResearchReader({ slug }: { slug: string }) {
             })}
           </div>
 
+          {paper.references && (
+            <section className="rs-refs" aria-labelledby="rs-refs-h">
+              <h2 id="rs-refs-h" className="rs-refs-title">References</h2>
+              <ol>{paper.references.map((r, i) => <li key={i}>{r}</li>)}</ol>
+            </section>
+          )}
+
           <nav className="rs-pager" aria-label="Paper navigation">
             {prev ? <Link to={`/research/${prev.slug}`}>← {prev.number} · {prev.title.split(':')[0]}</Link> : <span />}
             {next ? <Link to={`/research/${next.slug}`}>{next.number} · {next.title.split(':')[0]} →</Link> : <span />}

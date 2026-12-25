@@ -6,9 +6,11 @@ export const disruption: Paper = {
   title: "Between Disruption and Augmentation: Navigating AI's Impact on Jobs, Society, and Global Safety",
   author: 'AKR Research Division',
   date: 'December 2026',
-  category: 'Ethics & Society',
+  category: 'Ethics & Society, AI Economics, Global Safety',
   pillar: 'Ethics & Society',
   theme: 'topo',
+  abstract:
+    'As generative AI and autonomous agents rapidly automate cognitive and routine tasks, society faces a critical tension between economic disruption and human augmentation. This paper examines the dual impact of large-scale AI deployment—analyzing white-collar task automation, wealth concentration, and alignment risks alongside historical patterns of technological job creation and scientific acceleration. We argue that AI’s societal outcome is not predetermined, outlining the governance frameworks, reskilling initiatives, and human-centric design principles required to ensure equitable prosperity and global safety.',
   blocks: [
     ['h2', '1. The Case for Concern: Job Displacement & Existential Risk'],
     ['p', 'Critics, labor economists, and AI safety researchers highlight several real hazards:'],
@@ -27,7 +29,8 @@ export const disruption: Paper = {
     ['li', 'Human-Centric Design: Building systems explicitly designed to amplify human creativity and agency rather than replace human judgment.'],
   ],
   reviewNotes: [
-    'No abstract was supplied for this paper, so none is shown. Please send one if you want it added. The text has no introduction, so the page opens with section 1.',
+    'INCOMPLETE: the newer text supplied for this paper stops partway through section 3 ("…mandatory."). The body below is still the earlier version, whose section headings differ from the new text. Please resend the complete paper before publishing.',
+    'The abstract is from the newer text.',
     'Removed the chat timestamp line that appeared in the source text. The source title and section names are otherwise unchanged.',
   ],
 };

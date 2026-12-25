@@ -107,3 +107,7 @@
 @media (prefers-reduced-motion: reduce) {
   .rs-card, .rs-card:hover { transition: none; transform: none; }
 }
+
+.rs-refs { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rs-line); }
+.rs-refs-title { font-size: 20px; margin: 0 0 12px; }
+.rs-refs ol { padding-left: 20px; color: #d1d5db; font-size: 14px; line-height: 1.7; display: grid; gap: 8px; }

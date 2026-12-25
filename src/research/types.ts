@@ -16,6 +16,7 @@ export interface Paper {
   flagship?: boolean;
   abstract?: string;
   blocks: Block[];
+  references?: string[];
   // Notes for the reviewer: what was changed from the supplied text (never the meaning).
   reviewNotes?: string[];
 }
