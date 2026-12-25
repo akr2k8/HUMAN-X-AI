@@ -12,6 +12,7 @@ const JOIN_HREF =
 export const NAV: [string, string][] = [
   ['Home', '/'],
   ['About', '/about'],
+  ['Guides', '/guides'],
   ['Contact', '/contact'],
 ];
 
