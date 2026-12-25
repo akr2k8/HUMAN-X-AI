@@ -990,5 +990,302 @@
     "Website: Official AKR GENESIS website."
    ]
   ]
+ },
+ "guides": {
+  "title": "Guides",
+  "blocks": [
+   [
+    "meta",
+    "Guides from AKR GENESIS"
+   ],
+   [
+    "p",
+    "Short, plain-English guides about robotics and artificial intelligence. They explain the ideas behind the technology, so you can learn and decide what to explore next."
+   ],
+   [
+    "h2",
+    "Read the guides"
+   ],
+   [
+    "link",
+    "What is robotics? A simple introduction.|/guides/what-is-robotics"
+   ],
+   [
+    "link",
+    "How AI helps robots see and decide.|/guides/how-ai-helps-robots"
+   ],
+   [
+    "link",
+    "How to start learning robotics and AI.|/guides/how-to-start-learning"
+   ],
+   [
+    "link",
+    "Safety and responsibility in robotics and AI.|/guides/safety-and-responsibility"
+   ],
+   [
+    "p",
+    "These guides are for learning. They are not a substitute for professional engineering, safety or legal advice."
+   ]
+  ]
+ },
+ "guide-what-is-robotics": {
+  "title": "What is robotics?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Robotics basics"
+   ],
+   [
+    "p",
+    "A robot is a machine that can sense its surroundings, decide what to do, and act on that decision. Most robots have three main parts."
+   ],
+   [
+    "li",
+    "Sensors: cameras, microphones, touch sensors or distance sensors that collect information."
+   ],
+   [
+    "li",
+    "A controller: a computer or chip that uses the information to choose an action."
+   ],
+   [
+    "li",
+    "Actuators: motors, wheels, grippers or arms that move the robot."
+   ],
+   [
+    "h2",
+    "Common kinds of robots"
+   ],
+   [
+    "li",
+    "Industrial robot arms, used in factories for welding, painting and assembly."
+   ],
+   [
+    "li",
+    "Mobile robots, such as warehouse robots and cleaning robots that move around a space."
+   ],
+   [
+    "li",
+    "Drones, which fly and are controlled by software and sensors."
+   ],
+   [
+    "li",
+    "Humanoid robots, which have a body shaped like a person. They are still mostly in research and early products."
+   ],
+   [
+    "h2",
+    "Why robotics matters"
+   ],
+   [
+    "p",
+    "Robots can do work that is repetitive, dangerous or very precise. They are also used in medicine, farming, research and exploration."
+   ],
+   [
+    "h2",
+    "Key ideas to remember"
+   ],
+   [
+    "li",
+    "Robotics combines mechanics, electronics and software."
+   ],
+   [
+    "li",
+    "A robot is only as good as its sensors and the software that makes decisions from them."
+   ],
+   [
+    "p",
+    "Next: read How AI helps robots see and decide."
+   ]
+  ]
+ },
+ "guide-how-ai-helps-robots": {
+  "title": "How AI helps robots see and decide",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI and robotics"
+   ],
+   [
+    "p",
+    "Traditional robots follow fixed instructions. AI lets a robot handle situations that were not programmed in advance, such as an object in a new position or a changing room."
+   ],
+   [
+    "h2",
+    "Seeing: computer vision"
+   ],
+   [
+    "p",
+    "Computer vision uses machine learning to find objects, people and obstacles in camera images. A robot can use it to recognise a part on a conveyor belt or to avoid a person walking into its path."
+   ],
+   [
+    "h2",
+    "Deciding: planning and learning"
+   ],
+   [
+    "li",
+    "Planning: choosing a safe path from one place to another."
+   ],
+   [
+    "li",
+    "Learning from examples: a model is trained on many examples, then used on new ones."
+   ],
+   [
+    "li",
+    "Reinforcement learning: a robot tries actions in a simulation and learns from rewards. This needs careful testing before it is used in the real world."
+   ],
+   [
+    "h2",
+    "The limits"
+   ],
+   [
+    "p",
+    "AI models can make mistakes, especially in situations unlike their training examples. Good robotics teams test in many conditions, measure errors, and keep a human able to stop the robot."
+   ],
+   [
+    "h2",
+    "A simple way to picture it"
+   ],
+   [
+    "p",
+    "Sensors give the robot information. AI turns that information into a guess about what is happening. The controller then picks an action and the actuators carry it out. Each step can fail, so each one needs checks."
+   ],
+   [
+    "p",
+    "Next: read How to start learning robotics and AI."
+   ]
+  ]
+ },
+ "guide-how-to-start-learning": {
+  "title": "How to start learning robotics and AI",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Learning path"
+   ],
+   [
+    "p",
+    "You do not need to be an expert to begin. A simple, steady path works well for most beginners."
+   ],
+   [
+    "h2",
+    "Step 1: Learn Python"
+   ],
+   [
+    "p",
+    "Python is the most common language for AI and a good first language for robotics. Practise small programs every day, such as a calculator or a number guessing game."
+   ],
+   [
+    "h2",
+    "Step 2: Learn the basic maths"
+   ],
+   [
+    "li",
+    "Algebra and functions, for understanding formulas."
+   ],
+   [
+    "li",
+    "Linear algebra (vectors and matrices), which AI models use heavily."
+   ],
+   [
+    "li",
+    "Basic probability and statistics, for understanding data and errors."
+   ],
+   [
+    "h2",
+    "Step 3: Try hardware"
+   ],
+   [
+    "p",
+    "Small boards such as Arduino or Raspberry Pi let you connect sensors and motors. Start with one LED, then a motor, then a simple sensor."
+   ],
+   [
+    "h2",
+    "Step 4: Build small projects"
+   ],
+   [
+    "li",
+    "A line-following robot with a basic sensor."
+   ],
+   [
+    "li",
+    "A camera program that recognises one object."
+   ],
+   [
+    "li",
+    "A small chatbot or data tool in Python."
+   ],
+   [
+    "h2",
+    "Step 5: Share and repeat"
+   ],
+   [
+    "p",
+    "Write down what you built, what failed and what you changed. Clear notes help you learn faster and show your progress to others."
+   ],
+   [
+    "p",
+    "Always use safe power levels and protective equipment when working with motors, batteries and tools."
+   ]
+  ]
+ },
+ "guide-safety-and-responsibility": {
+  "title": "Safety and responsibility in robotics and AI",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Safety and ethics"
+   ],
+   [
+    "p",
+    "Robots and AI can help people, but they can also cause harm if they are built or used carelessly. Responsible builders think about safety from the start."
+   ],
+   [
+    "h2",
+    "Physical safety for robots"
+   ],
+   [
+    "li",
+    "Keep people out of the robot’s working area, or stop the robot when people are close."
+   ],
+   [
+    "li",
+    "Add an emergency stop that works even if the software fails."
+   ],
+   [
+    "li",
+    "Test in a safe space before moving to a real environment."
+   ],
+   [
+    "h2",
+    "Safety for AI systems"
+   ],
+   [
+    "li",
+    "AI can be wrong. Check answers before relying on them, especially for health, money or legal decisions."
+   ],
+   [
+    "li",
+    "Keep a human in charge of important decisions."
+   ],
+   [
+    "li",
+    "Protect personal data. Collect only what you need, and explain how it is used."
+   ],
+   [
+    "h2",
+    "Fairness and honesty"
+   ],
+   [
+    "p",
+    "AI learns from data, and data can contain unfair patterns. Test systems on different groups of people, and be honest about what the system can and cannot do."
+   ],
+   [
+    "h2",
+    "Our commitment"
+   ],
+   [
+    "p",
+    "AKR GENESIS builds for learning and useful everyday help. We describe our early products honestly, and we want users to understand the limits of AI before they trust it."
+   ]
+  ]
  }
 }
