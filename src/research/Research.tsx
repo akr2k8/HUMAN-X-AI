@@ -7,6 +7,7 @@ const EXTRA: Record<string, string[]> = {
   'symbiotic-intelligence': ['/research/art/extra/symbiotic-woman.jpg'],
   'reimagining-ai-education': ['/research/art/extra/education-book.jpg', '/research/art/extra/education-classroom.jpg', '/research/art/extra/education-infographic.jpg', '/research/art/extra/education-change.jpg'],
   'future-proofing-careers': ['/research/art/extra/careers-jobs.jpg', '/research/art/extra/careers-humanoid.jpg'],
+  'akr-genesis-architecting-the-future': ['/research/art/extra/architecting-poster.jpg'],
 };
 // Pictures made by AKR Genesis for each paper (files in public/research/art).
 const ART: Record<string, string> = {

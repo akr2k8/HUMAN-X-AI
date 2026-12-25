@@ -1233,6 +1233,7 @@
  "guide-safety-and-responsibility": {
   "title": "Safety and responsibility in robotics and AI",
   "blocks": [
+   ["img", "/research/art/extra/safety-poster.jpg|AI and robotics safety guide poster from AKR Genesis"],
    ["img", "/research/art/guide-safety.jpg|A human head split between fire and ice, with balanced hands"],
    [
     "meta",
