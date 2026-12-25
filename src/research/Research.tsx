@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../site/router';
 import Wallpaper from './Wallpaper';
+
+// Pictures made by AKR Genesis for each paper (files in public/research/art).
+const ART: Record<string, string> = {
+  'symbiotic-intelligence': '/research/art/symbiotic-intelligence.jpg',
+  'embodied-intelligence': '/research/art/embodied-intelligence.jpg',
+  'reimagining-ai-education': '/research/art/reimagining-ai-education.jpg',
+  'between-disruption-and-augmentation': '/research/art/between-disruption-and-augmentation.jpg',
+  'future-proofing-careers': '/research/art/future-proofing-careers.jpg',
+  'together-by-design': '/research/art/together-by-design.jpg',
+  'akr-genesis-architecting-the-future': '/research/art/akr-genesis-architecting-the-future.jpg',
+};
 import { PAPERS, PILLARS, getPaper, slugId } from './index';
 import type { Paper } from './types';
 import './research.css';
@@ -46,7 +57,7 @@ function PaperCard({ p, index }: { p: Paper; index: number }) {
       onFocus={() => setHot(true)}
       onBlur={() => setHot(false)}
     >
-      <div className="rs-card-bg" aria-hidden="true"><Wallpaper theme={p.theme} speed={hot ? 1.2 : 0.45} /></div>
+      <div className="rs-card-bg" aria-hidden="true">{ART[p.slug] ? <img src={ART[p.slug]} alt="" loading="lazy" decoding="async" /> : <Wallpaper theme={p.theme} speed={hot ? 1.2 : 0.45} />}</div>
       <div className="rs-card-scrim" aria-hidden="true" />
       <span className="rs-tag">Research Paper</span>
       <Link to={`/research/${p.slug}`} className="rs-card-link" aria-label={p.title} />
@@ -172,7 +183,7 @@ export function ResearchReader({ slug }: { slug: string }) {
     <article className="rs">
       <div className="rs-ambient" aria-hidden="true"><Wallpaper theme={paper.theme} speed={0.3} /></div>
       <header className="rs-head">
-        <div className="rs-head-bg" aria-hidden="true"><Wallpaper theme={paper.theme} speed={0.5} /></div>
+        <div className="rs-head-bg" aria-hidden="true">{ART[paper.slug] ? <img src={ART[paper.slug]} alt="" decoding="async" /> : <Wallpaper theme={paper.theme} speed={0.5} />}</div>
         <div className="rs-head-scrim" aria-hidden="true" />
         <div className="rs-in rs-head-in">
           <Link to="/research" className="rs-back">← Back to research</Link>
@@ -190,6 +201,12 @@ export function ResearchReader({ slug }: { slug: string }) {
               <h2 id="rs-abs" className="rs-label">Abstract</h2>
               <p>{paper.abstract}</p>
             </section>
+          )}
+
+          {ART[paper.slug] && (
+            <figure className="rs-art rs-reveal">
+              <img src={ART[paper.slug]} alt={`Illustration for ${paper.title}`} loading="lazy" decoding="async" />
+            </figure>
           )}
 
           <div className="rs-body">

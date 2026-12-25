@@ -142,3 +142,8 @@
 
 /* Keep the reader alive: glowing side rule that moves with the scroll position. */
 .rs-body-glow { position: relative; }
+
+/* AKR Genesis pictures for papers and cards */
+.rs-card-bg img, .rs-head-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-art { margin: 8px 0 40px; border-radius: 20px; overflow: hidden; border: 1px solid var(--rs-line); }
+.rs-art img { display: block; width: 100%; height: auto; }
