@@ -75,8 +75,8 @@ function Chat() {
   useEffect(() => { if (msgs.length && follow.current) bottom.current?.scrollIntoView({ block: 'end' }); }, [msgs]);
   useEffect(() => { const b = box.current; if (!b) return; b.style.height = 'auto'; b.style.height = Math.min(b.scrollHeight, 180) + 'px'; }, [text]);
 
-  const newChat = () => { if (drawing) return; abort.current?.abort(); setCid(null); setMsgs([]); setBusy(false); setSide(false); box.current?.focus(); };
-  const open = async (id: string) => { if (drawing) return; follow.current = true; abort.current?.abort(); setBusy(false); setCid(id); setSide(false); setMsgs(await api.loadMessages(id)); };
+  const newChat = () => { if (drawing) return; abort.current?.abort(); setCid(null); setMsgs([]); setBusy(false); setSide(false); setMode('chat'); box.current?.focus(); };
+  const open = async (id: string) => { if (drawing) return; follow.current = true; abort.current?.abort(); setBusy(false); setCid(id); setSide(false); setMode('chat'); setMsgs(await api.loadMessages(id)); };
   const remove = async (id: string) => { await api.deleteConversation(id); if (id === cid) newChat(); setConvs((c) => c.filter((x) => x.id !== id)); };
 
   const makePicture = async (prompt: string, retryFrom?: Msg[]) => {
