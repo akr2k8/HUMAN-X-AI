@@ -170,6 +170,7 @@ export function ResearchReader({ slug }: { slug: string }) {
 
   return (
     <article className="rs">
+      <div className="rs-ambient" aria-hidden="true"><Wallpaper theme={paper.theme} speed={0.7} /></div>
       <header className="rs-head">
         <div className="rs-head-bg" aria-hidden="true"><Wallpaper theme={paper.theme} speed={1.1} /></div>
         <div className="rs-head-scrim" aria-hidden="true" />

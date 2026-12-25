@@ -91,6 +91,12 @@
 /* Reader header */
 .rs-head { position: relative; min-height: 70svh; display: flex; align-items: flex-end; padding: 120px 0 56px; overflow: hidden; }
 .rs-head-bg { position: absolute; inset: 0; }
+.rs { position: relative; }
+.rs-ambient { position: fixed; inset: 0; z-index: 0; opacity: 0.32; pointer-events: none; }
+.rs-ambient .rw-canvas { opacity: 1; }
+.rs > header, .rs > section, .rs > div:not(.rs-ambient) { position: relative; z-index: 1; }
+.rs-head { min-height: 86svh; }
+
 .rs-head-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,13,15,0.3) 0%, rgba(13,13,15,0.9) 80%, #0d0d0f 100%); }
 .rs-back { color: var(--rs-muted); text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 22px; }
 .rs-back:hover { color: var(--rs-text); }
@@ -133,3 +139,6 @@
   .rs-enter, .rs-reveal, .rs-card, .rs-btn, .rs-read { animation: none !important; transition: none !important; opacity: 1; transform: none; }
   .rs-scroll span { animation: none; }
 }
+
+/* Keep the reader alive: glowing side rule that moves with the scroll position. */
+.rs-body-glow { position: relative; }

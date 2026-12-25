@@ -35,20 +35,22 @@ const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 17.3) * 43758.5453; 
 
 function fade(ctx: Ctx, w: number, h: number, a = 0.22) {
   ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = `rgba(10,10,13,${a})`;
+  // lower fade = longer glowing trails (more visible motion)
+  ctx.fillStyle = `rgba(10,10,13,${a * 0.6})`;
   ctx.fillRect(0, 0, w, h);
   ctx.globalCompositeOperation = 'lighter';
 }
 
 function dot(ctx: Ctx, s: HTMLCanvasElement, x: number, y: number, r: number, alpha: number) {
-  ctx.globalAlpha = alpha;
-  ctx.drawImage(s, x - r, y - r, r * 2, r * 2);
+  ctx.globalAlpha = Math.min(1, alpha * 1.35);
+  const rr = r * 1.25;
+  ctx.drawImage(s, x - rr, y - rr, rr * 2, rr * 2);
 }
 
 const FRAMES: Record<Theme, (pal: Pal, w: number, h: number) => Frame> = {
   // Golden nebula: particles on two swirling arms with a pulsing core.
   nebula: (_pal: Pal, w: number, _h: number) => {
-    const N = w < 500 ? 140 : 220;
+    const N = w < 500 ? 220 : 340;
     const P = Array.from({ length: N }, (_, i) => ({ r: 0.1 + rnd(i) * 0.9, arm: i % 2, p: rnd(i + 9) * 6.28, s: 0.4 + rnd(i + 3) * 0.6 }));
     return (ctx, W, H, t, sp) => {
       fade(ctx, W, H, 0.18);
@@ -84,7 +86,7 @@ const FRAMES: Record<Theme, (pal: Pal, w: number, h: number) => Frame> = {
   },
   // Cyan and coral light-streaks rising like data.
   ascend: (pal: Pal, w: number, _h: number) => {
-    const N = w < 500 ? 36 : 60;
+    const N = w < 500 ? 60 : 96;
     const S = Array.from({ length: N }, (_, i) => ({ x: rnd(i + 2), y: rnd(i + 40), v: 0.4 + rnd(i + 5) * 0.9, c: i % 4 === 0 }));
     return (ctx, W, H, t, sp) => {
       fade(ctx, W, H, 0.2);
@@ -104,7 +106,7 @@ const FRAMES: Record<Theme, (pal: Pal, w: number, h: number) => Frame> = {
   // Topographic wave mesh of fine orange and gold particles.
   topo: (_pal: Pal, _w: number, _h: number) => (ctx, W, H, t, sp) => {
     fade(ctx, W, H, 0.25);
-    const cols = W < 500 ? 30 : 46, rows = W < 500 ? 16 : 24;
+    const cols = W < 500 ? 36 : 56, rows = W < 500 ? 18 : 28;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const x = (c / (cols - 1)) * W;
       const y = H * 0.18 + (r / (rows - 1)) * H * 0.7;
@@ -146,7 +148,7 @@ const FRAMES: Record<Theme, (pal: Pal, w: number, h: number) => Frame> = {
   manifesto: (pal: Pal, _w: number, _h: number) => (ctx, W, H, t) => {
     fade(ctx, W, H, 0.2);
     const mid = H / 2;
-    for (let line = 0; line < 18; line++) {
+    for (let line = 0; line < 26; line++) {
       ctx.beginPath();
       for (let x = 0; x <= W; x += 4) {
         const k = x / W;
@@ -154,7 +156,7 @@ const FRAMES: Record<Theme, (pal: Pal, w: number, h: number) => Frame> = {
         const y = mid + Math.sin(k * 28 + t * 2.2 + line * 0.3) * env * H * (0.035 + line * 0.011) * (line % 2 ? -1 : 1);
         x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
-      ctx.strokeStyle = line % 3 ? pal.a : pal.b; ctx.globalAlpha = 0.18 + line * 0.035; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = line % 3 ? pal.a : pal.b; ctx.globalAlpha = 0.28 + line * 0.035; ctx.lineWidth = 1.4;
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
