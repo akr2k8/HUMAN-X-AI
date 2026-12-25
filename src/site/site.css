@@ -281,3 +281,25 @@
 .ab-link img { transition: transform .6s ease; }
 .ab-link:hover img { transform: scale(1.04); }
 .ab-open { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 500; color: #0f1117; border-bottom: 1px solid #e0a21f; padding-bottom: 2px; }
+
+/* Explore Research button under Meet ORIS on the homepage */
+.sh-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.mr { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: clamp(12px,1vw,16px); padding: 10px clamp(18px,1.6vw,26px) 10px 12px; border-radius: 999px; color: #fff; text-decoration: none; overflow: hidden; background: linear-gradient(120deg, #0d1017 0%, #161c2b 55%, #0d1017 100%); border: 1px solid rgba(217,178,95,.45); box-shadow: 0 14px 34px rgba(12,16,28,.35), inset 0 1px 0 rgba(255,255,255,.12); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+.mr::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 15% 50%, rgba(79,216,232,.22), transparent 55%), radial-gradient(circle at 90% 20%, rgba(217,178,95,.2), transparent 50%); animation: mr-glow 6s ease-in-out infinite; }
+.mr::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; z-index: -1; background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); transform: skewX(-18deg); animation: mo-shine 7s ease-in-out infinite 2.5s; }
+.mr:hover { transform: translateY(-3px); box-shadow: 0 22px 46px rgba(12,16,28,.45), 0 0 0 4px rgba(217,178,95,.14); }
+.mr:active { transform: translateY(0) scale(.98); }
+.mr:focus-visible { outline: 2px solid #4fd8e8; outline-offset: 4px; }
+.mr-ico { position: relative; display: grid; place-items: center; width: clamp(42px,3.3vw,52px); height: clamp(42px,3.3vw,52px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #232a3a, #07080c); border: 1px solid rgba(79,216,232,.5); overflow: visible; }
+.mr-ico i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #4fd8e8; box-shadow: 0 0 10px #4fd8e8; }
+.mr-ico i:nth-child(1) { top: 9px; left: 50%; margin-left: -3px; animation: mr-pulse 2.4s ease-in-out infinite; }
+.mr-ico i:nth-child(2) { top: 50%; right: 7px; margin-top: -3px; background: #d9b25f; box-shadow: 0 0 10px #d9b25f; animation: mr-pulse 2.4s ease-in-out infinite .6s; }
+.mr-ico i:nth-child(3) { bottom: 9px; left: 50%; margin-left: -3px; animation: mr-pulse 2.4s ease-in-out infinite 1.2s; }
+.mr-ico i:nth-child(4) { top: 50%; left: 7px; margin-top: -3px; background: #f6e3a8; box-shadow: 0 0 10px #f6e3a8; animation: mr-pulse 2.4s ease-in-out infinite 1.8s; }
+.mr-txt { display: grid; gap: 2px; font: 500 clamp(15px,1.25vw,19px)/1.1 Inter, sans-serif; letter-spacing: .01em; }
+.mr-txt small { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; color: #f0c466; }
+.mr-arrow { transition: transform .35s cubic-bezier(.2,.7,.2,1); margin-left: 4px; }
+.mr:hover .mr-arrow { transform: translateX(5px); }
+@keyframes mr-pulse { 0%,100% { transform: scale(.7); opacity: .45; } 50% { transform: scale(1.35); opacity: 1; } }
+@keyframes mr-glow { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mr::before, .mr::after, .mr-ico i { animation: none !important; } }
