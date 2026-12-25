@@ -2,6 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../site/router';
 import Wallpaper from './Wallpaper';
 
+// Extra pictures shown after the main one, per paper slug.
+const EXTRA: Record<string, string[]> = {
+  'symbiotic-intelligence': ['/research/art/extra/symbiotic-woman.jpg'],
+  'reimagining-ai-education': ['/research/art/extra/education-book.jpg', '/research/art/extra/education-classroom.jpg', '/research/art/extra/education-infographic.jpg', '/research/art/extra/education-change.jpg'],
+  'future-proofing-careers': ['/research/art/extra/careers-jobs.jpg', '/research/art/extra/careers-humanoid.jpg'],
+};
 // Pictures made by AKR Genesis for each paper (files in public/research/art).
 const ART: Record<string, string> = {
   'symbiotic-intelligence': '/research/art/symbiotic-intelligence.jpg',
@@ -208,6 +214,12 @@ export function ResearchReader({ slug }: { slug: string }) {
               <img src={ART[paper.slug]} alt={`Illustration for ${paper.title}`} loading="lazy" decoding="async" />
             </figure>
           )}
+
+          {(EXTRA[paper.slug] ?? []).map((src) => (
+            <figure key={src} className="rs-art rs-reveal">
+              <img src={src} alt={`Illustration for ${paper.title}`} loading="lazy" decoding="async" />
+            </figure>
+          ))}
 
           <div className="rs-body">
             {paper.blocks.map(([t, s], i) => {
