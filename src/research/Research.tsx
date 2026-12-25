@@ -46,7 +46,7 @@ function PaperCard({ p, index }: { p: Paper; index: number }) {
       onFocus={() => setHot(true)}
       onBlur={() => setHot(false)}
     >
-      <div className="rs-card-bg" aria-hidden="true"><Wallpaper theme={p.theme} speed={hot ? 2.4 : 1} /></div>
+      <div className="rs-card-bg" aria-hidden="true"><Wallpaper theme={p.theme} speed={hot ? 1.2 : 0.45} /></div>
       <div className="rs-card-scrim" aria-hidden="true" />
       <span className="rs-tag">Research Paper</span>
       <Link to={`/research/${p.slug}`} className="rs-card-link" aria-label={p.title} />
@@ -80,7 +80,7 @@ export function ResearchHub() {
   return (
     <div className="rs">
       <section className="rs-hero">
-        <div className="rs-hero-bg" aria-hidden="true"><Wallpaper theme="manifesto" speed={1.2} /></div>
+        <div className="rs-hero-bg" aria-hidden="true"><Wallpaper theme="manifesto" speed={0.5} /></div>
         <div className="rs-hero-scrim" aria-hidden="true" />
         <div className="rs-in rs-hero-in">
           <p className="rs-kicker rs-enter">AKR Research Division · December 2026</p>
@@ -170,9 +170,9 @@ export function ResearchReader({ slug }: { slug: string }) {
 
   return (
     <article className="rs">
-      <div className="rs-ambient" aria-hidden="true"><Wallpaper theme={paper.theme} speed={0.7} /></div>
+      <div className="rs-ambient" aria-hidden="true"><Wallpaper theme={paper.theme} speed={0.3} /></div>
       <header className="rs-head">
-        <div className="rs-head-bg" aria-hidden="true"><Wallpaper theme={paper.theme} speed={1.1} /></div>
+        <div className="rs-head-bg" aria-hidden="true"><Wallpaper theme={paper.theme} speed={0.5} /></div>
         <div className="rs-head-scrim" aria-hidden="true" />
         <div className="rs-in rs-head-in">
           <Link to="/research" className="rs-back">← Back to research</Link>
