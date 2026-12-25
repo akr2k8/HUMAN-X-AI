@@ -1,6 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../site/router';
 import Wallpaper from './Wallpaper';
+
+// Extra pictures shown after the main one, per paper slug.
+const EXTRA: Record<string, string[]> = {
+  'symbiotic-intelligence': ['/research/art/extra/symbiotic-woman.jpg'],
+  'reimagining-ai-education': ['/research/art/extra/education-book.jpg', '/research/art/extra/education-classroom.jpg', '/research/art/extra/education-infographic.jpg', '/research/art/extra/education-change.jpg'],
+  'future-proofing-careers': ['/research/art/extra/careers-jobs.jpg', '/research/art/extra/careers-humanoid.jpg'],
+  'akr-genesis-architecting-the-future': ['/research/art/extra/architecting-poster.jpg'],
+};
+// Pictures made by AKR Genesis for each paper (files in public/research/art).
+const ART: Record<string, string> = {
+  'symbiotic-intelligence': '/research/art/symbiotic-intelligence.jpg',
+  'embodied-intelligence': '/research/art/embodied-intelligence.jpg',
+  'reimagining-ai-education': '/research/art/reimagining-ai-education.jpg',
+  'between-disruption-and-augmentation': '/research/art/between-disruption-and-augmentation.jpg',
+  'future-proofing-careers': '/research/art/future-proofing-careers.jpg',
+  'together-by-design': '/research/art/together-by-design.jpg',
+  'akr-genesis-architecting-the-future': '/research/art/akr-genesis-architecting-the-future.jpg',
+};
 import { PAPERS, PILLARS, getPaper, slugId } from './index';
 import type { Paper } from './types';
 import './research.css';
@@ -12,39 +30,92 @@ function setMeta(name: string, content: string) {
   if (!el) { el = document.createElement('meta'); el.name = name; document.head.appendChild(el); }
   el.content = content;
 }
+function upsertCanonical(href: string) {
+  let el = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
+  el.href = href;
+}
 
-// Hub: flagship card, a pillar filter, and a staggered grid of article cards.
+const Arrow = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+);
+
+// Fades elements in as they scroll into view. Shows them immediately if the browser cannot observe.
+function useReveal(deps: unknown[]) {
+  useEffect(() => {
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.rs-reveal'));
+    if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('in')); return; }
+    const io = new IntersectionObserver((seen) => seen.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+function PaperCard({ p, index }: { p: Paper; index: number }) {
+  const [hot, setHot] = useState(false);
+  return (
+    <article
+      className={'rs-card rs-reveal ' + (index % 2 ? 'rs-card-b' : 'rs-card-a')}
+      onPointerEnter={() => setHot(true)}
+      onPointerLeave={() => setHot(false)}
+      onFocus={() => setHot(true)}
+      onBlur={() => setHot(false)}
+    >
+      <div className="rs-card-bg" aria-hidden="true">{ART[p.slug] ? <img src={ART[p.slug]} alt="" loading="lazy" decoding="async" /> : <Wallpaper theme={p.theme} speed={hot ? 1.2 : 0.45} />}</div>
+      <div className="rs-card-scrim" aria-hidden="true" />
+      <span className="rs-tag">Research Paper</span>
+      <Link to={`/research/${p.slug}`} className="rs-card-link" aria-label={p.title} />
+      <div className="rs-card-body">
+        <p className="rs-cat">{p.category.split(',')[0]}</p>
+        <h3 className="rs-card-title">{p.title}</h3>
+        <p className="rs-by">By {p.author}</p>
+        <div className="rs-card-foot">
+          <span className="rs-date">{p.date}</span>
+          <span className="rs-read" aria-hidden="true">Read <Arrow /></span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+// Hub: full-height animated hero, a pillar filter, and a staggered grid of animated paper cards.
 export function ResearchHub() {
   const [pillar, setPillar] = useState('All');
+  const flagship = PAPERS.find((p) => p.flagship)!;
+  const rest = PAPERS.filter((p) => !p.flagship);
+  const list = useMemo(() => (pillar === 'All' ? rest : rest.filter((p) => p.pillar === pillar)), [pillar]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     document.title = 'Research | AKR Genesis';
     setMeta('description', 'AKR Genesis research: papers on symbiotic AI, embodied intelligence and collaborative robotics, AI education, ethics and careers in the AI era.');
     upsertCanonical(`${SITE}/research`);
   }, []);
-
-  const flagship = PAPERS.find((p) => p.flagship)!;
-  const rest = PAPERS.filter((p) => !p.flagship);
-  const list = useMemo(() => (pillar === 'All' ? rest : rest.filter((p) => p.pillar === pillar)), [pillar]); // eslint-disable-line react-hooks/exhaustive-deps
+  useReveal([list.length]);
 
   return (
     <div className="rs">
       <section className="rs-hero">
-        <div className="rs-hero-bg" aria-hidden="true"><Wallpaper theme="manifesto" /></div>
+        <div className="rs-hero-bg" aria-hidden="true"><Wallpaper theme="manifesto" speed={0.5} /></div>
         <div className="rs-hero-scrim" aria-hidden="true" />
         <div className="rs-in rs-hero-in">
-          <p className="rs-kicker">AKR Research Division</p>
-          <h1 className="rs-hero-title">Architecting the Future of <span>Human-AI Coexistence</span></h1>
-          <p className="rs-lede">{flagship.abstract}</p>
-          <div className="rs-actions">
-            <Link to={`/research/${flagship.slug}`} className="rs-pill rs-pill-main">Read Manifesto</Link>
-            <a href="#explore" className="rs-pill">Explore Research</a>
+          <p className="rs-kicker rs-enter">AKR Research Division · December 2026</p>
+          <h1 className="rs-hero-title rs-enter rs-enter-2">Architecting the Future of <span>Human-AI Coexistence</span></h1>
+          <p className="rs-lede rs-enter rs-enter-3">{flagship.abstract}</p>
+          <div className="rs-actions rs-enter rs-enter-4">
+            <Link to={`/research/${flagship.slug}`} className="rs-btn rs-btn-primary">Read Manifesto <Arrow /></Link>
+            <a href="#explore" className="rs-btn rs-btn-ghost">Explore Research</a>
           </div>
         </div>
+        <a href="#explore" className="rs-scroll" aria-label="Scroll to research papers"><span /></a>
       </section>
 
       <section className="rs-in rs-explore" id="explore">
-        <div className="rs-filter-row">
+        <div className="rs-filter-row rs-reveal">
           <div>
+            <p className="rs-kicker">Research collection</p>
             <h2 className="rs-h2">Explore Research</h2>
             <p className="rs-muted">Papers on the systems, skills and safeguards that shape how humans and AI work together.</p>
           </div>
@@ -57,21 +128,7 @@ export function ResearchHub() {
         </div>
 
         <div className="rs-grid">
-          {list.map((p, i) => (
-            <article key={p.slug} className={'rs-card rs-card-' + (i % 2 ? 'b' : 'a')}>
-              <Link to={`/research/${p.slug}`} className="rs-card-link" aria-label={p.title}>
-                <div className="rs-card-bg" aria-hidden="true"><Wallpaper theme={p.theme} /></div>
-                <div className="rs-card-scrim" aria-hidden="true" />
-                <span className="rs-tag">Research Paper</span>
-                <div className="rs-card-body">
-                  <p className="rs-cat">{p.category.split(',')[0]}</p>
-                  <h3 className="rs-card-title">{p.title}</h3>
-                  <p className="rs-by">By {p.author}</p>
-                  <p className="rs-date">{p.date}</p>
-                </div>
-              </Link>
-            </article>
-          ))}
+          {list.map((p, i) => <PaperCard key={p.slug} p={p} index={i} />)}
           {list.length === 0 && <p className="rs-muted">No papers in this pillar yet.</p>}
         </div>
       </section>
@@ -79,21 +136,16 @@ export function ResearchHub() {
   );
 }
 
-function upsertCanonical(href: string) {
-  let el = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
-  el.href = href;
-}
-
 function paragraphText(p: Paper): string {
   const first = p.blocks.find((b) => b[0] === 'p');
   return (p.abstract ?? first?.[1] ?? p.title).slice(0, 158);
 }
 
-// Reader: one paper, with its own title, description, structured data, table of contents and related links.
+// Reader: one paper, with its own title, description, structured data, contents, references and related papers.
 export function ResearchReader({ slug }: { slug: string }) {
   const paper = getPaper(slug);
   const index = PAPERS.findIndex((p) => p.slug === slug);
+  useReveal([slug]);
 
   useEffect(() => {
     if (!paper) return;
@@ -101,6 +153,7 @@ export function ResearchReader({ slug }: { slug: string }) {
     document.title = `${paper.title} | AKR Genesis`;
     setMeta('description', paragraphText(paper));
     upsertCanonical(url);
+    document.getElementById('rs-ld')?.remove();
     const ld = document.createElement('script');
     ld.type = 'application/ld+json';
     ld.id = 'rs-ld';
@@ -114,7 +167,6 @@ export function ResearchReader({ slug }: { slug: string }) {
       datePublished: '2026-12',
       mainEntityOfPage: url,
     });
-    document.getElementById('rs-ld')?.remove();
     document.head.appendChild(ld);
     window.scrollTo({ top: 0 });
     return () => { document.getElementById('rs-ld')?.remove(); };
@@ -136,30 +188,43 @@ export function ResearchReader({ slug }: { slug: string }) {
 
   return (
     <article className="rs">
+      <div className="rs-ambient" aria-hidden="true"><Wallpaper theme={paper.theme} speed={0.3} /></div>
       <header className="rs-head">
-        <div className="rs-head-bg" aria-hidden="true"><Wallpaper theme={paper.theme} /></div>
+        <div className="rs-head-bg" aria-hidden="true">{ART[paper.slug] ? <img src={ART[paper.slug]} alt="" decoding="async" /> : <Wallpaper theme={paper.theme} speed={0.5} />}</div>
         <div className="rs-head-scrim" aria-hidden="true" />
         <div className="rs-in rs-head-in">
           <Link to="/research" className="rs-back">← Back to research</Link>
-          <p className="rs-cat">{paper.number} · {paper.category}</p>
-          <h1 className="rs-title">{paper.title}</h1>
-          {paper.subtitle && <p className="rs-subtitle">{paper.subtitle}</p>}
-          <p className="rs-meta">By {paper.author} · {paper.date}</p>
+          <p className="rs-cat rs-enter">{paper.number} · {paper.category}</p>
+          <h1 className="rs-title rs-enter rs-enter-2">{paper.title}</h1>
+          {paper.subtitle && <p className="rs-subtitle rs-enter rs-enter-3">{paper.subtitle}</p>}
+          <p className="rs-meta rs-enter rs-enter-4">By {paper.author} · {paper.date}</p>
         </div>
       </header>
 
       <div className="rs-in rs-layout">
         <div className="rs-main">
           {paper.abstract && (
-            <section className="rs-abstract" aria-labelledby="rs-abs">
+            <section className="rs-abstract rs-reveal" aria-labelledby="rs-abs">
               <h2 id="rs-abs" className="rs-label">Abstract</h2>
               <p>{paper.abstract}</p>
             </section>
           )}
 
+          {ART[paper.slug] && (
+            <figure className="rs-art rs-reveal">
+              <img src={ART[paper.slug]} alt={`Illustration for ${paper.title}`} loading="lazy" decoding="async" />
+            </figure>
+          )}
+
+          {(EXTRA[paper.slug] ?? []).map((src) => (
+            <figure key={src} className="rs-art rs-reveal">
+              <img src={src} alt={`Illustration for ${paper.title}`} loading="lazy" decoding="async" />
+            </figure>
+          ))}
+
           <div className="rs-body">
             {paper.blocks.map(([t, s], i) => {
-              if (t === 'h2') return <h2 key={i} id={slugId(s)}>{s}</h2>;
+              if (t === 'h2') return <h2 key={i} id={slugId(s)} className="rs-reveal">{s}</h2>;
               if (t === 'h3') return <h3 key={i}>{s}</h3>;
               if (t === 'li') return <p key={i} className="rs-li">{s}</p>;
               if (t === 'quote') return <blockquote key={i}>{s}</blockquote>;
@@ -168,17 +233,17 @@ export function ResearchReader({ slug }: { slug: string }) {
           </div>
 
           {paper.references && (
-            <section className="rs-refs" aria-labelledby="rs-refs-h">
+            <section className="rs-refs rs-reveal" aria-labelledby="rs-refs-h">
               <h2 id="rs-refs-h" className="rs-refs-title">References</h2>
               <ol>{paper.references.map((r, i) => <li key={i}>{r}</li>)}</ol>
             </section>
           )}
 
           <nav className="rs-pager" aria-label="Paper navigation">
-            {prev ? <Link to={`/research/${prev.slug}`}>← {prev.number} · {prev.title.split(':')[0]}</Link> : <span />}
-            {next ? <Link to={`/research/${next.slug}`}>{next.number} · {next.title.split(':')[0]} →</Link> : <span />}
+            {prev ? <Link to={`/research/${prev.slug}`} className="rs-btn rs-btn-ghost">← {prev.number} · {prev.title.split(':')[0]}</Link> : <span />}
+            {next ? <Link to={`/research/${next.slug}`} className="rs-btn rs-btn-ghost">{next.number} · {next.title.split(':')[0]} →</Link> : <span />}
           </nav>
-          <p className="rs-back-wrap"><Link to="/research" className="rs-pill">All research</Link></p>
+          <p className="rs-back-wrap"><Link to="/research" className="rs-btn rs-btn-primary">All research</Link></p>
         </div>
 
         <aside className="rs-side">
