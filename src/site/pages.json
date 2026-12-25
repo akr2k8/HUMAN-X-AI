@@ -1031,6 +1031,7 @@
  "guide-what-is-robotics": {
   "title": "What is robotics?",
   "blocks": [
+   ["img", "/research/art/guide-robotics.jpg|Robot hands reaching toward a glowing AI network"],
    [
     "meta",
     "Guide · Robotics basics"
@@ -1100,6 +1101,7 @@
  "guide-how-ai-helps-robots": {
   "title": "How AI helps robots see and decide",
   "blocks": [
+   ["img", "/research/art/guide-ai-robots.jpg|A city model with glowing AI towers"],
    [
     "meta",
     "Guide · AI and robotics"
@@ -1157,6 +1159,7 @@
  "guide-how-to-start-learning": {
   "title": "How to start learning robotics and AI",
   "blocks": [
+   ["img", "/research/art/guide-start.jpg|A person learning at a computer with a brain and data streams"],
    [
     "meta",
     "Guide · Learning path"
@@ -1230,6 +1233,7 @@
  "guide-safety-and-responsibility": {
   "title": "Safety and responsibility in robotics and AI",
   "blocks": [
+   ["img", "/research/art/guide-safety.jpg|A human head split between fire and ice, with balanced hands"],
    [
     "meta",
     "Guide · Safety and ethics"

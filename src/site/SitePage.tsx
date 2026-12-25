@@ -39,6 +39,7 @@ export default function SitePage({ path, title }: { path: string; title: string 
     if (t === 'h2') out.push(<h2 key={i}>{s}</h2>);
     else if (t === 'h3') out.push(<h3 key={i}>{s}</h3>);
     else if (t === 'meta') out.push(<p key={i} className="sp-meta">{s}</p>);
+    else if (t === 'img') { const [src, alt] = s.split('|'); out.push(<figure key={i} className="sp-art"><img src={src} alt={alt} loading="lazy" decoding="async" /></figure>); }
     else if (t === 'link') { const [label, to] = s.split('|'); out.push(<p key={i}><Link to={to}>{label}</Link></p>); }
     else out.push(<p key={i}><Text s={s} /></p>);
   });
