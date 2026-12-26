@@ -124,7 +124,9 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
         <button
           onClick={onFinish}
           data-skip
-          className="intro-skip absolute right-4 top-4 rounded-full border border-gold/70 bg-void/70 px-5 py-2 font-display text-xs tracking-[0.3em] text-gold backdrop-blur transition hover:bg-gold hover:text-void"
+          // Position is inline: a global button rule sets position:relative and would otherwise push SKIP off screen.
+          style={{ position: 'absolute', top: 16, right: 16 }}
+          className="intro-skip rounded-full border border-gold/70 bg-void/70 px-5 py-2 font-display text-xs tracking-[0.3em] text-gold backdrop-blur transition hover:bg-gold hover:text-void"
         >
           <span className="intro-skip-glow" aria-hidden="true" />
           <span className="relative">SKIP ›</span>
