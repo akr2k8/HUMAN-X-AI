@@ -44,6 +44,13 @@ function Chat() {
   const [convs, setConvs] = useState<Conv[]>([]);
   const [cid, setCid] = useState<string | null>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
+  // Live count from the server (after each message this visit). Shown only when the server has sent it.
+  const [usage, setUsage] = useState<{ used: number; limit: number } | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => setUsage((e as CustomEvent).detail);
+    window.addEventListener('oris-usage', on);
+    return () => window.removeEventListener('oris-usage', on);
+  }, []);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [side, setSide] = useState(false); // sidebar open (phone)
@@ -255,7 +262,7 @@ function Chat() {
               ? <button type="button" onClick={() => abort.current?.abort()} className="oc-stop">Stop</button>
               : <button type="submit" disabled={!text.trim() || over || drawing} className="oc-send" aria-label={mode === 'image' ? 'Make picture' : 'Send'}>➤</button>}
           </form>
-          <p className="oc-disc"><Ic n="shield" s={16} /><span>ORIS can make mistakes. Check important facts.</span><i>|</i><span>Daily limit: 40 messages.</span></p>
+          <p className="oc-disc"><Ic n="shield" s={16} /><span>ORIS can make mistakes. Check important facts.</span><i>|</i><span>{usage ? `${Math.max(0, usage.limit - usage.used)} of ${usage.limit} messages left today` : 'Daily limit: 40 messages.'}</span></p>
         </div>
       </main>
         {panel && credits.bal !== null && <CreditsPanel bal={credits.bal} low={credits.low} onClose={() => setPanel(false)} />}
