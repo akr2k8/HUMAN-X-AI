@@ -18,10 +18,29 @@ export default function SiteHome() {
   // Cards rise gently when they come into view.
   useEffect(() => {
     const items = about.current?.querySelectorAll('.rv') ?? [];
+    // Stagger the cards slightly so they arrive one after another, not all at once.
+    items.forEach((el, i) => ((el as HTMLElement).style.transitionDelay = `${Math.min(i, 4) * 90}ms`));
     if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('in')); return; }
     const io = new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
+  }, []);
+
+  // Hero picture drifts a little as you scroll. Skipped for reduced motion.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const img = document.querySelector<HTMLElement>('.sh-vis img');
+    if (!img) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, 600);
+        img.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(1.04)`;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); img.style.transform = ''; };
   }, []);
 
   return (
