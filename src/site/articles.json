@@ -1,0 +1,2939 @@
+[
+ {
+  "num": 1,
+  "slug": "what-is-artificial-intelligence",
+  "title": "What Is Artificial Intelligence?",
+  "category": "Artificial Intelligence",
+  "intro": "Artificial Intelligence (AI) is a field of computer science that focuses on developing machines and computer systems capable of performing tasks that normally require human intelligence.",
+  "summary": "Artificial Intelligence enables computer systems to perform tasks involving pattern recognition, prediction, language and problem-solving. It is already transforming many industries, but its capabilities and limitations must be understood before relying on it.",
+  "blocks": [
+   [
+    "lead",
+    "Artificial Intelligence (AI) is a field of computer science that focuses on developing machines and computer systems capable of performing tasks that normally require human intelligence."
+   ],
+   [
+    "p",
+    "These tasks include understanding language, recognizing images, solving problems, identifying patterns, making predictions and assisting with decisions."
+   ],
+   [
+    "p",
+    "Traditional computer programs generally follow instructions written by developers. AI systems can also use data to identify patterns and produce outputs based on what they have learned."
+   ],
+   [
+    "h2",
+    "How Does AI Work?"
+   ],
+   [
+    "p",
+    "AI systems typically involve three important elements:"
+   ],
+   [
+    "li",
+    "Data: Information used to develop or operate an AI system. This may include text, images, audio or numerical information."
+   ],
+   [
+    "li",
+    "Algorithms: Mathematical procedures that help computers process information and identify patterns."
+   ],
+   [
+    "li",
+    "Computing power: The hardware and processing resources required to perform calculations."
+   ],
+   [
+    "p",
+    "For example, an image-recognition system can be trained using thousands of labelled photographs. During training, it learns patterns associated with different objects. Later, it can analyze a new photograph and predict what it contains."
+   ],
+   [
+    "h2",
+    "Types of Artificial Intelligence"
+   ],
+   [
+    "p",
+    "AI can be classified in different ways."
+   ],
+   [
+    "li",
+    "Narrow AI: Designed for particular tasks, such as translation, image recognition or recommendation systems. Most AI systems available today belong to this category."
+   ],
+   [
+    "li",
+    "Artificial General Intelligence (AGI): A proposed form of AI that could perform a broad range of intellectual tasks at a human-comparable level."
+   ],
+   [
+    "li",
+    "Artificial Superintelligence (ASI): A hypothetical form of intelligence that would significantly exceed human intellectual capabilities."
+   ],
+   [
+    "p",
+    "AGI and ASI should not be confused with existing commercial AI products."
+   ],
+   [
+    "h2",
+    "Where Is AI Used?"
+   ],
+   [
+    "p",
+    "AI is used in healthcare, education, transportation, manufacturing, scientific research, finance and entertainment."
+   ],
+   [
+    "p",
+    "For example, AI can help doctors analyze medical images, assist students with learning, detect unusual financial activity and support autonomous navigation."
+   ],
+   [
+    "h2",
+    "Challenges and Limitations"
+   ],
+   [
+    "p",
+    "AI systems can produce incorrect information, reflect biases in their training data and misunderstand situations. They may also create privacy, security and employment concerns."
+   ],
+   [
+    "p",
+    "Human oversight, responsible development and careful evaluation are therefore important."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Artificial Intelligence enables computer systems to perform tasks involving pattern recognition, prediction, language and problem-solving. It is already transforming many industries, but its capabilities and limitations must be understood before relying on it."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 2,
+  "slug": "what-is-machine-learning",
+  "title": "What Is Machine Learning?",
+  "category": "Machine Learning",
+  "intro": "Machine Learning (ML) is a branch of Artificial Intelligence that allows computer systems to learn patterns from data and use those patterns to make predictions or decisions.",
+  "summary": "Machine Learning enables computers to learn patterns from data and apply them to new situations. It is a fundamental part of modern AI and an important subject for anyone interested in intelligent technologies.",
+  "blocks": [
+   [
+    "lead",
+    "Machine Learning (ML) is a branch of Artificial Intelligence that allows computer systems to learn patterns from data and use those patterns to make predictions or decisions."
+   ],
+   [
+    "p",
+    "Instead of manually programming every possible situation, developers provide data and learning algorithms that help a computer build a mathematical model."
+   ],
+   [
+    "p",
+    "Machine learning is one of the major technologies behind modern recommendation systems, spam filters, image recognition and predictive applications."
+   ],
+   [
+    "h2",
+    "How Does Machine Learning Work?"
+   ],
+   [
+    "p",
+    "A typical machine-learning process includes several stages."
+   ],
+   [
+    "h3",
+    "Data collection"
+   ],
+   [
+    "p",
+    "The system receives information relevant to the problem. For example, a model designed to identify spam emails needs examples of spam and legitimate messages."
+   ],
+   [
+    "h3",
+    "Data preparation"
+   ],
+   [
+    "p",
+    "The collected information is cleaned, organized and converted into a suitable format."
+   ],
+   [
+    "h3",
+    "Model training"
+   ],
+   [
+    "p",
+    "A learning algorithm processes the training data and adjusts its internal parameters to identify useful patterns."
+   ],
+   [
+    "h3",
+    "Evaluation"
+   ],
+   [
+    "p",
+    "Developers test the model using data that was not used during training. This helps determine whether it can generalize to new situations."
+   ],
+   [
+    "h3",
+    "Deployment"
+   ],
+   [
+    "p",
+    "After testing, the model can be integrated into an application or service."
+   ],
+   [
+    "h2",
+    "Three Major Types of Machine Learning"
+   ],
+   [
+    "h2",
+    "Supervised Learning"
+   ],
+   [
+    "p",
+    "The model learns from labelled examples."
+   ],
+   [
+    "p",
+    "For instance, a system receives photographs labelled as cats or dogs and learns to distinguish between them."
+   ],
+   [
+    "h2",
+    "Unsupervised Learning"
+   ],
+   [
+    "p",
+    "The model searches for patterns in data without predefined labels."
+   ],
+   [
+    "p",
+    "An example is grouping customers according to similarities in their purchasing behaviour."
+   ],
+   [
+    "h2",
+    "Reinforcement Learning"
+   ],
+   [
+    "p",
+    "An agent learns by interacting with an environment and receiving rewards or penalties."
+   ],
+   [
+    "p",
+    "This approach is used in research involving robotics, games and autonomous decision-making."
+   ],
+   [
+    "h2",
+    "Machine Learning in Everyday Life"
+   ],
+   [
+    "p",
+    "Machine learning powers email spam detection, video recommendations, speech recognition, fraud detection, predictive maintenance and many other technologies."
+   ],
+   [
+    "h2",
+    "Challenges"
+   ],
+   [
+    "p",
+    "Machine-learning models depend heavily on data quality. Poor or biased data can lead to unreliable results. Models can also overfit, meaning they perform well on training examples but poorly on unfamiliar data."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Machine Learning enables computers to learn patterns from data and apply them to new situations. It is a fundamental part of modern AI and an important subject for anyone interested in intelligent technologies."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 3,
+  "slug": "what-is-a-neural-network",
+  "title": "What Is a Neural Network?",
+  "category": "Machine Learning",
+  "intro": "A neural network is a computational model inspired in a simplified way by how biological nervous systems process information.",
+  "summary": "Neural networks are mathematical systems that learn patterns through interconnected computational units. They form the foundation of many modern deep-learning technologies and are essential to understanding advanced AI.",
+  "blocks": [
+   [
+    "lead",
+    "A neural network is a computational model inspired in a simplified way by how biological nervous systems process information."
+   ],
+   [
+    "p",
+    "It is widely used in Artificial Intelligence, especially in image recognition, language processing, speech recognition and complex pattern identification."
+   ],
+   [
+    "p",
+    "Despite the biological inspiration, artificial neural networks are mathematical systems. They do not reproduce the full complexity of the human brain."
+   ],
+   [
+    "h2",
+    "How Is a Neural Network Structured?"
+   ],
+   [
+    "p",
+    "A basic neural network contains three main types of layers."
+   ],
+   [
+    "p",
+    "Input layer: Receives information, such as numerical values representing an image."
+   ],
+   [
+    "p",
+    "Hidden layers: Process information using mathematical operations and learned parameters."
+   ],
+   [
+    "p",
+    "Output layer: Produces the final prediction or result."
+   ],
+   [
+    "p",
+    "Each artificial neuron receives numerical inputs, multiplies them by adjustable weights, adds a bias and applies an activation function."
+   ],
+   [
+    "p",
+    "The resulting value is passed to other neurons."
+   ],
+   [
+    "h2",
+    "How Does a Network Learn?"
+   ],
+   [
+    "p",
+    "Neural networks learn through a process called training."
+   ],
+   [
+    "p",
+    "During training:"
+   ],
+   [
+    "h3",
+    "The network receives an input."
+   ],
+   [
+    "h3",
+    "It generates a prediction."
+   ],
+   [
+    "h3",
+    "The prediction is compared with the expected answer."
+   ],
+   [
+    "h3",
+    "A loss function measures the prediction error."
+   ],
+   [
+    "h3",
+    "An optimization algorithm adjusts the network's parameters to reduce that error."
+   ],
+   [
+    "p",
+    "One commonly used learning method is backpropagation. It calculates how changes in network parameters affect the error."
+   ],
+   [
+    "p",
+    "The network repeats this process across many training examples."
+   ],
+   [
+    "h2",
+    "What Are Deep Neural Networks?"
+   ],
+   [
+    "p",
+    "A deep neural network contains multiple hidden layers."
+   ],
+   [
+    "p",
+    "Deep learning uses these networks to identify increasingly complex patterns in large datasets."
+   ],
+   [
+    "p",
+    "For example, an image-recognition model may learn simple visual patterns before identifying more complex structures such as faces, animals or vehicles."
+   ],
+   [
+    "h2",
+    "Real-World Applications"
+   ],
+   [
+    "p",
+    "Neural networks are used in:"
+   ],
+   [
+    "li",
+    "Facial and object recognition."
+   ],
+   [
+    "li",
+    "Speech-to-text systems."
+   ],
+   [
+    "li",
+    "Language translation."
+   ],
+   [
+    "li",
+    "Medical image analysis."
+   ],
+   [
+    "li",
+    "Autonomous driving research."
+   ],
+   [
+    "li",
+    "Generative AI systems."
+   ],
+   [
+    "h2",
+    "Limitations"
+   ],
+   [
+    "p",
+    "Neural networks can require significant computing resources and large datasets. They may also produce incorrect predictions and are not always easy to interpret."
+   ],
+   [
+    "p",
+    "Their performance depends on their architecture, training data and evaluation methods."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Neural networks are mathematical systems that learn patterns through interconnected computational units. They form the foundation of many modern deep-learning technologies and are essential to understanding advanced AI."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 4,
+  "slug": "what-is-a-humanoid-robot",
+  "title": "What Is a Humanoid Robot?",
+  "category": "Humanoid Robotics",
+  "intro": "A humanoid robot is a robot designed with a body structure that resembles the general form of a human.",
+  "summary": "Humanoid robots are machines designed around a human-like body structure. They combine mechanical engineering, electronics, sensors, control systems and sometimes AI to perform tasks in environments designed for people.",
+  "blocks": [
+   [
+    "lead",
+    "A humanoid robot is a robot designed with a body structure that resembles the general form of a human."
+   ],
+   [
+    "p",
+    "Many humanoid robots have a head, torso, arms and legs. Some can walk, manipulate objects, recognize speech or interact with people."
+   ],
+   [
+    "p",
+    "However, not every humanoid robot performs all these functions. Their capabilities depend on their mechanical design, sensors, software and computing systems."
+   ],
+   [
+    "h2",
+    "Main Components"
+   ],
+   [
+    "h3",
+    "Mechanical Structure"
+   ],
+   [
+    "p",
+    "The frame provides physical support. It may use materials such as aluminium, steel, polymers and composite materials."
+   ],
+   [
+    "h3",
+    "Actuators"
+   ],
+   [
+    "p",
+    "Actuators produce movement. Electric motors and specialized joint mechanisms are commonly used."
+   ],
+   [
+    "h3",
+    "Sensors"
+   ],
+   [
+    "p",
+    "Sensors collect information about the environment and the robot's own movement."
+   ],
+   [
+    "p",
+    "Examples include cameras, microphones, force sensors, depth sensors and inertial measurement units."
+   ],
+   [
+    "h3",
+    "Controller"
+   ],
+   [
+    "p",
+    "The controller processes information and coordinates the robot's actions."
+   ],
+   [
+    "h3",
+    "Power System"
+   ],
+   [
+    "p",
+    "Batteries or external power sources provide the energy required for movement and computation."
+   ],
+   [
+    "h3",
+    "Artificial Intelligence"
+   ],
+   [
+    "p",
+    "AI can help humanoid robots interpret visual information, understand commands and plan certain actions."
+   ],
+   [
+    "h2",
+    "Why Build Humanoid Robots?"
+   ],
+   [
+    "p",
+    "Many human environments are designed around human body dimensions. Stairs, doors, workstations and tools are examples."
+   ],
+   [
+    "p",
+    "A humanoid structure may allow a robot to operate in some of these environments without requiring extensive changes."
+   ],
+   [
+    "p",
+    "However, wheels, robotic arms and specialized machines can be more efficient for many tasks."
+   ],
+   [
+    "h2",
+    "Where Are Humanoid Robots Used?"
+   ],
+   [
+    "p",
+    "Humanoid robots are being researched and developed for manufacturing, research laboratories, education, assistance and human–robot interaction."
+   ],
+   [
+    "p",
+    "Their practical usefulness depends on reliability, safety, cost and task performance."
+   ],
+   [
+    "h2",
+    "Challenges"
+   ],
+   [
+    "p",
+    "Humanoid robots face difficult engineering problems, including balance, walking, energy efficiency, dexterity and safe interaction with people."
+   ],
+   [
+    "p",
+    "Human-like movement is particularly challenging because it requires coordination between multiple joints and continuous environmental feedback."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Humanoid robots are machines designed around a human-like body structure. They combine mechanical engineering, electronics, sensors, control systems and sometimes AI to perform tasks in environments designed for people."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 5,
+  "slug": "how-robots-sense-the-world",
+  "title": "How Robots Sense the World",
+  "category": "Sensors and Control",
+  "intro": "Robots need information about their surroundings before they can interact with the physical world.",
+  "summary": "Robotic sensors provide information about the physical world. Cameras, distance sensors, touch sensors, motion sensors and microphones help robots observe their surroundings and interact with objects and people.",
+  "blocks": [
+   [
+    "lead",
+    "Robots need information about their surroundings before they can interact with the physical world."
+   ],
+   [
+    "p",
+    "Human beings use senses such as sight, hearing and touch. Robots use electronic sensors to collect different kinds of information."
+   ],
+   [
+    "p",
+    "These sensors allow a robot to detect objects, estimate distances, recognize movement and understand aspects of its physical environment."
+   ],
+   [
+    "h3",
+    "Cameras and Visual Sensors"
+   ],
+   [
+    "p",
+    "Cameras capture images and video."
+   ],
+   [
+    "p",
+    "A robot can use camera data to identify objects, recognize visual patterns and observe changes in its surroundings."
+   ],
+   [
+    "p",
+    "Computer vision algorithms help interpret this information."
+   ],
+   [
+    "p",
+    "Some robots also use depth cameras to estimate the distance between objects and the camera."
+   ],
+   [
+    "h3",
+    "Distance Sensors"
+   ],
+   [
+    "p",
+    "Distance sensors estimate how far away an object is."
+   ],
+   [
+    "p",
+    "Common technologies include:"
+   ],
+   [
+    "li",
+    "Ultrasonic sensors."
+   ],
+   [
+    "li",
+    "Infrared sensors."
+   ],
+   [
+    "li",
+    "LiDAR."
+   ],
+   [
+    "li",
+    "Time-of-flight sensors."
+   ],
+   [
+    "p",
+    "For example, a mobile robot can use distance measurements to detect obstacles and avoid collisions."
+   ],
+   [
+    "h3",
+    "Touch and Force Sensors"
+   ],
+   [
+    "p",
+    "Touch sensors detect physical contact."
+   ],
+   [
+    "p",
+    "Force and torque sensors measure the strength or direction of applied forces."
+   ],
+   [
+    "p",
+    "These sensors are useful when a robot needs to hold objects without applying excessive pressure."
+   ],
+   [
+    "p",
+    "A robotic gripper handling a delicate object needs appropriate force feedback to avoid damaging it."
+   ],
+   [
+    "h3",
+    "Motion Sensors"
+   ],
+   [
+    "p",
+    "Inertial Measurement Units (IMUs) commonly combine accelerometers and gyroscopes."
+   ],
+   [
+    "p",
+    "They provide information about acceleration and rotational movement."
+   ],
+   [
+    "p",
+    "Robots use this information to estimate orientation, stabilize movement and monitor motion."
+   ],
+   [
+    "h3",
+    "Microphones"
+   ],
+   [
+    "p",
+    "Microphones capture sound."
+   ],
+   [
+    "p",
+    "Robots can use audio information to detect sounds, receive spoken commands or communicate with people through speech interfaces."
+   ],
+   [
+    "h2",
+    "Sensor Fusion"
+   ],
+   [
+    "p",
+    "A robot often combines information from multiple sensors. This process is called sensor fusion."
+   ],
+   [
+    "p",
+    "For example, a mobile robot may combine camera images, LiDAR measurements and motion data to build a more reliable understanding of its surroundings."
+   ],
+   [
+    "h2",
+    "Challenges"
+   ],
+   [
+    "p",
+    "Sensors can produce inaccurate measurements because of lighting, noise, environmental conditions or hardware limitations."
+   ],
+   [
+    "p",
+    "Robots must process these measurements carefully."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Robotic sensors provide information about the physical world. Cameras, distance sensors, touch sensors, motion sensors and microphones help robots observe their surroundings and interact with objects and people."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 6,
+  "slug": "what-is-a-robot-controller",
+  "title": "What Is a Robot Controller?",
+  "category": "Sensors and Control",
+  "intro": "A robot controller is a hardware or software system responsible for coordinating a robot's operations.",
+  "summary": "A robot controller connects sensing, computation and physical action. It enables a robot to coordinate its components and respond to changing conditions through control algorithms and feedback.",
+  "blocks": [
+   [
+    "lead",
+    "A robot controller is a hardware or software system responsible for coordinating a robot's operations."
+   ],
+   [
+    "p",
+    "It receives information from sensors, processes commands and controls actuators to produce movement or other actions."
+   ],
+   [
+    "p",
+    "Without a controller, a robot's mechanical components would not be able to work together in a coordinated way."
+   ],
+   [
+    "h2",
+    "How Does a Robot Controller Work?"
+   ],
+   [
+    "p",
+    "A typical robotic control process follows a feedback loop."
+   ],
+   [
+    "li",
+    "Sense: Sensors collect information about the robot and its environment."
+   ],
+   [
+    "li",
+    "Process: The controller evaluates the information and compares the current state with the desired state."
+   ],
+   [
+    "li",
+    "Decide: Control algorithms determine what action is needed."
+   ],
+   [
+    "li",
+    "Act: Commands are sent to motors or other actuators."
+   ],
+   [
+    "li",
+    "Feedback: New sensor measurements help determine whether the action produced the intended result."
+   ],
+   [
+    "p",
+    "This cycle can repeat many times per second."
+   ],
+   [
+    "h2",
+    "Types of Robot Controllers"
+   ],
+   [
+    "h2",
+    "Microcontroller-Based Controllers"
+   ],
+   [
+    "p",
+    "Microcontrollers are compact computers designed for embedded applications."
+   ],
+   [
+    "p",
+    "They are frequently used in small robots and electronic control systems."
+   ],
+   [
+    "p",
+    "Examples include Arduino-compatible boards and other microcontroller platforms."
+   ],
+   [
+    "h2",
+    "Single-Board Computers"
+   ],
+   [
+    "p",
+    "Single-board computers can run more complex software and operating systems."
+   ],
+   [
+    "p",
+    "They are useful for applications involving image processing, networking and higher-level robot behaviour."
+   ],
+   [
+    "h2",
+    "Industrial Controllers"
+   ],
+   [
+    "p",
+    "Industrial robots often use specialized controllers designed for accurate motion control, reliability and safety."
+   ],
+   [
+    "h2",
+    "Open-Loop and Closed-Loop Control"
+   ],
+   [
+    "p",
+    "Open-loop control performs an action without using feedback to correct the result."
+   ],
+   [
+    "p",
+    "Closed-loop control uses sensor information to compare actual performance with the desired result."
+   ],
+   [
+    "p",
+    "For example, a motor commanded to rotate for a fixed duration uses a simple open-loop approach. A system that measures motor position and corrects errors uses closed-loop control."
+   ],
+   [
+    "h2",
+    "Why Controllers Matter"
+   ],
+   [
+    "p",
+    "Controllers determine how accurately and reliably a robot responds to commands."
+   ],
+   [
+    "p",
+    "They are important for balancing, navigation, manipulation, speed regulation and coordinated movement."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "A robot controller connects sensing, computation and physical action. It enables a robot to coordinate its components and respond to changing conditions through control algorithms and feedback."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 7,
+  "slug": "how-robots-move",
+  "title": "How Robots Move: Motors, Actuators and Grippers",
+  "category": "Robotics Fundamentals",
+  "intro": "Movement is one of the most important abilities of a robot.",
+  "summary": "Robots move using motors, actuators, joints and mechanical structures. Grippers enable object manipulation, while control systems coordinate movement to achieve specific tasks.",
+  "blocks": [
+   [
+    "lead",
+    "Movement is one of the most important abilities of a robot."
+   ],
+   [
+    "p",
+    "A robot may need to rotate a joint, move across a floor, lift an object or manipulate a tool. These actions depend on mechanical systems and actuators."
+   ],
+   [
+    "p",
+    "An actuator converts energy into physical movement."
+   ],
+   [
+    "h3",
+    "Electric Motors"
+   ],
+   [
+    "p",
+    "Electric motors convert electrical energy into mechanical rotation."
+   ],
+   [
+    "p",
+    "They are widely used in mobile robots, robotic arms and small mechanical systems."
+   ],
+   [
+    "p",
+    "Different motor types serve different purposes."
+   ],
+   [
+    "li",
+    "DC motors provide continuous rotation."
+   ],
+   [
+    "li",
+    "Servo motors allow controlled angular positioning."
+   ],
+   [
+    "li",
+    "Stepper motors move in discrete steps."
+   ],
+   [
+    "p",
+    "The correct choice depends on the required speed, torque, accuracy and control method."
+   ],
+   [
+    "h3",
+    "Actuators"
+   ],
+   [
+    "p",
+    "An actuator is a device that produces movement or mechanical action."
+   ],
+   [
+    "p",
+    "Electric actuators are common in robotics, but hydraulic and pneumatic actuators are also used."
+   ],
+   [
+    "p",
+    "Hydraulic actuators use pressurized liquid to generate force."
+   ],
+   [
+    "p",
+    "Pneumatic actuators use compressed air."
+   ],
+   [
+    "p",
+    "These technologies can be useful when particular force, speed or environmental requirements exist."
+   ],
+   [
+    "h3",
+    "Robotic Joints"
+   ],
+   [
+    "p",
+    "Robotic joints connect mechanical sections and allow controlled movement."
+   ],
+   [
+    "p",
+    "A joint may provide rotation around one or more axes or linear movement."
+   ],
+   [
+    "p",
+    "Multiple joints working together allow a robotic arm to reach different positions."
+   ],
+   [
+    "h3",
+    "Grippers"
+   ],
+   [
+    "p",
+    "A gripper is a robotic mechanism designed to hold or manipulate objects."
+   ],
+   [
+    "p",
+    "Common designs include:"
+   ],
+   [
+    "li",
+    "Two-finger grippers."
+   ],
+   [
+    "li",
+    "Multi-finger grippers."
+   ],
+   [
+    "li",
+    "Vacuum grippers."
+   ],
+   [
+    "li",
+    "Soft robotic grippers."
+   ],
+   [
+    "p",
+    "The gripper design depends on the object's shape, weight, material and fragility."
+   ],
+   [
+    "h3",
+    "Motion Control"
+   ],
+   [
+    "p",
+    "A robot needs control software to coordinate movement."
+   ],
+   [
+    "p",
+    "Motion planning determines how a robot should move from one position to another while considering obstacles and mechanical limitations."
+   ],
+   [
+    "p",
+    "Feedback from encoders and other sensors can help improve movement accuracy."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Robots move using motors, actuators, joints and mechanical structures. Grippers enable object manipulation, while control systems coordinate movement to achieve specific tasks."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 8,
+  "slug": "what-is-computer-vision",
+  "title": "What Is Computer Vision?",
+  "category": "Computer Vision",
+  "intro": "Computer vision is a field of Artificial Intelligence and computer science that enables computers to process and interpret visual information.",
+  "summary": "Computer vision helps computers interpret images and videos. It is a major AI technology that allows robots and other systems to understand visual information and interact more intelligently with their environments.",
+  "blocks": [
+   [
+    "lead",
+    "Computer vision is a field of Artificial Intelligence and computer science that enables computers to process and interpret visual information."
+   ],
+   [
+    "p",
+    "Images and videos contain information about objects, people, shapes, colours and movement."
+   ],
+   [
+    "p",
+    "Computer vision algorithms help machines extract useful information from this visual data."
+   ],
+   [
+    "h2",
+    "How Does Computer Vision Work?"
+   ],
+   [
+    "p",
+    "A typical computer vision system involves several stages."
+   ],
+   [
+    "p",
+    "Image acquisition: A camera or another imaging device captures visual information."
+   ],
+   [
+    "p",
+    "Preprocessing: The image may be resized, filtered or adjusted to improve processing."
+   ],
+   [
+    "p",
+    "Feature extraction: The system identifies useful visual patterns."
+   ],
+   [
+    "p",
+    "Model processing: Algorithms analyze the image and generate predictions."
+   ],
+   [
+    "p",
+    "Output: The system produces information such as object labels, detected positions or segmentation masks."
+   ],
+   [
+    "p",
+    "Modern systems often use deep neural networks to learn visual patterns from large image datasets."
+   ],
+   [
+    "h2",
+    "Major Computer Vision Tasks"
+   ],
+   [
+    "h2",
+    "Image Classification"
+   ],
+   [
+    "p",
+    "Determines the main category of an image."
+   ],
+   [
+    "p",
+    "For example, a system may classify an image as containing a dog or a vehicle."
+   ],
+   [
+    "h2",
+    "Object Detection"
+   ],
+   [
+    "p",
+    "Identifies objects and estimates their positions using bounding boxes."
+   ],
+   [
+    "h2",
+    "Image Segmentation"
+   ],
+   [
+    "p",
+    "Assigns labels to individual pixels or regions."
+   ],
+   [
+    "p",
+    "This can help distinguish roads, pedestrians and other objects."
+   ],
+   [
+    "h2",
+    "Facial Recognition"
+   ],
+   [
+    "p",
+    "Attempts to identify or verify individuals using facial features. This application requires careful attention to privacy, consent and fairness."
+   ],
+   [
+    "h2",
+    "Motion Tracking"
+   ],
+   [
+    "p",
+    "Follows the movement of objects across video frames."
+   ],
+   [
+    "h2",
+    "Applications"
+   ],
+   [
+    "p",
+    "Computer vision is used in medical imaging, manufacturing inspection, agriculture, autonomous systems, security research and robotics."
+   ],
+   [
+    "p",
+    "A mobile robot may use computer vision to identify obstacles and locate objects."
+   ],
+   [
+    "h2",
+    "Challenges"
+   ],
+   [
+    "p",
+    "Lighting conditions, camera quality, occlusion, unusual viewpoints and visually similar objects can affect accuracy."
+   ],
+   [
+    "p",
+    "Computer vision systems may also inherit biases from their training data."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Computer vision helps computers interpret images and videos. It is a major AI technology that allows robots and other systems to understand visual information and interact more intelligently with their environments."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 9,
+  "slug": "what-is-natural-language-processing",
+  "title": "What Is Natural Language Processing?",
+  "category": "Natural Language Processing",
+  "intro": "Natural Language Processing (NLP) is a field of Artificial Intelligence that focuses on enabling computers to process and work with human language.",
+  "summary": "Natural Language Processing allows computers to analyze and generate human language. It is a foundational technology behind modern chatbots, translation tools, voice assistants and many AI applications.",
+  "blocks": [
+   [
+    "lead",
+    "Natural Language Processing (NLP) is a field of Artificial Intelligence that focuses on enabling computers to process and work with human language."
+   ],
+   [
+    "p",
+    "Human language is complex. The same word can have different meanings depending on context, and people frequently use slang, abbreviations, humour and indirect expressions."
+   ],
+   [
+    "p",
+    "NLP techniques help computer systems analyze and generate language."
+   ],
+   [
+    "h2",
+    "How Does NLP Work?"
+   ],
+   [
+    "p",
+    "NLP systems process language using different computational techniques."
+   ],
+   [
+    "h2",
+    "Tokenization"
+   ],
+   [
+    "p",
+    "Tokenization divides text into smaller units, such as words, subwords or characters."
+   ],
+   [
+    "h2",
+    "Language Representation"
+   ],
+   [
+    "p",
+    "Computers convert language into numerical representations that algorithms can process."
+   ],
+   [
+    "p",
+    "Modern systems often use embeddings to represent relationships between words and other language units."
+   ],
+   [
+    "h2",
+    "Language Analysis"
+   ],
+   [
+    "p",
+    "Algorithms analyze grammatical structure, context, meaning and relationships between words."
+   ],
+   [
+    "h2",
+    "Language Generation"
+   ],
+   [
+    "p",
+    "Some models generate text by predicting likely sequences of language units based on their learned patterns and the provided context."
+   ],
+   [
+    "h2",
+    "Important NLP Applications"
+   ],
+   [
+    "p",
+    "Machine Translation: Converts text from one language into another."
+   ],
+   [
+    "p",
+    "Sentiment Analysis: Estimates whether a piece of text expresses positive, negative or neutral sentiment."
+   ],
+   [
+    "p",
+    "Speech Recognition: Converts spoken language into text."
+   ],
+   [
+    "p",
+    "Text Summarization: Produces shorter versions of longer documents."
+   ],
+   [
+    "p",
+    "Question Answering: Generates responses to questions using available information."
+   ],
+   [
+    "p",
+    "Chatbots: Supports conversational interactions between users and computer systems."
+   ],
+   [
+    "h2",
+    "NLP and Large Language Models"
+   ],
+   [
+    "p",
+    "Large Language Models (LLMs) are trained using large collections of text and other data, depending on the model."
+   ],
+   [
+    "p",
+    "They can perform tasks such as summarization, translation, writing assistance and question answering."
+   ],
+   [
+    "p",
+    "However, fluent language does not guarantee factual accuracy. These systems can produce convincing but incorrect information."
+   ],
+   [
+    "h2",
+    "Challenges"
+   ],
+   [
+    "p",
+    "NLP systems may struggle with ambiguity, regional expressions, mixed languages, sarcasm and cultural context."
+   ],
+   [
+    "p",
+    "They also raise concerns about privacy, bias and misinformation."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Natural Language Processing allows computers to analyze and generate human language. It is a foundational technology behind modern chatbots, translation tools, voice assistants and many AI applications."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 10,
+  "slug": "chatbot-vs-robot",
+  "title": "What Is a Chatbot, and How Is It Different from a Robot?",
+  "category": "Artificial Intelligence",
+  "intro": "A chatbot is a software application designed to communicate with users through text or speech.",
+  "summary": "A chatbot is a conversational software system, whereas a robot is a physical machine. They can operate independently or be combined to create systems that communicate with people and perform physical tasks.",
+  "blocks": [
+   [
+    "lead",
+    "A chatbot is a software application designed to communicate with users through text or speech."
+   ],
+   [
+    "p",
+    "A robot is a physical machine that can perform actions in the real world."
+   ],
+   [
+    "p",
+    "Although these technologies can work together, they are not the same thing."
+   ],
+   [
+    "h2",
+    "What Is a Chatbot?"
+   ],
+   [
+    "p",
+    "A chatbot receives a user's message, processes it and generates a response."
+   ],
+   [
+    "p",
+    "Simple chatbots may follow predefined rules. More advanced chatbots use machine learning, natural language processing and large language models."
+   ],
+   [
+    "p",
+    "Examples of chatbot tasks include answering questions, explaining concepts, helping with customer support and assisting with information retrieval."
+   ],
+   [
+    "p",
+    "A chatbot does not need a physical body."
+   ],
+   [
+    "h2",
+    "What Is a Robot?"
+   ],
+   [
+    "p",
+    "A robot is a physical system designed to perform tasks through mechanical components and control systems."
+   ],
+   [
+    "p",
+    "It may contain:"
+   ],
+   [
+    "li",
+    "A mechanical structure."
+   ],
+   [
+    "li",
+    "Sensors."
+   ],
+   [
+    "li",
+    "Motors and actuators."
+   ],
+   [
+    "li",
+    "A controller."
+   ],
+   [
+    "li",
+    "Power systems."
+   ],
+   [
+    "li",
+    "Software."
+   ],
+   [
+    "p",
+    "Robots can move objects, navigate environments, inspect machinery and perform repetitive operations."
+   ],
+   [
+    "h2",
+    "Can a Robot Have a Chatbot?"
+   ],
+   [
+    "p",
+    "Yes."
+   ],
+   [
+    "p",
+    "A robot can include a conversational AI system that allows people to communicate with it."
+   ],
+   [
+    "p",
+    "For example, a service robot might receive a spoken instruction, interpret it through a language system, plan an action and move using its motors."
+   ],
+   [
+    "p",
+    "In this arrangement, the chatbot-like interface handles communication while the robotic system handles physical interaction."
+   ],
+   [
+    "h2",
+    "Key Differences"
+   ],
+   [
+    "table",
+    [
+     [
+      "Chatbot",
+      "Robot"
+     ],
+     [
+      "Primarily software",
+      "Physical machine"
+     ],
+     [
+      "Communicates through text or speech",
+      "Interacts with the physical world"
+     ],
+     [
+      "May have no physical body",
+      "Has physical components"
+     ],
+     [
+      "Uses software and computing systems",
+      "Uses hardware, control systems and software"
+     ]
+    ]
+   ],
+   [
+    "h2",
+    "Why the Difference Matters"
+   ],
+   [
+    "p",
+    "People sometimes describe any intelligent machine as a robot. However, intelligence and physical embodiment are separate concepts."
+   ],
+   [
+    "p",
+    "An AI chatbot can operate entirely in the cloud, while a robot can perform basic programmed movements without advanced AI."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "A chatbot is a conversational software system, whereas a robot is a physical machine. They can operate independently or be combined to create systems that communicate with people and perform physical tasks."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 11,
+  "slug": "learn-python-for-ai",
+  "title": "How to Learn Python for AI",
+  "category": "Programming and Learning",
+  "intro": "Python is one of the most widely used programming languages in Artificial Intelligence and machine learning.",
+  "summary": "Learning Python for AI begins with programming fundamentals, practical projects and mathematics. After building a foundation, beginners can explore machine-learning and deep-learning libraries to develop more advanced applications.",
+  "blocks": [
+   [
+    "lead",
+    "Python is one of the most widely used programming languages in Artificial Intelligence and machine learning."
+   ],
+   [
+    "p",
+    "Its relatively readable syntax, extensive libraries and large developer community make it a useful starting point for beginners."
+   ],
+   [
+    "p",
+    "Python is used in data analysis, machine learning, computer vision, automation and scientific computing."
+   ],
+   [
+    "h2",
+    "Step 1: Learn Programming Fundamentals"
+   ],
+   [
+    "p",
+    "Start by understanding:"
+   ],
+   [
+    "li",
+    "Variables and data types."
+   ],
+   [
+    "li",
+    "Numbers and strings."
+   ],
+   [
+    "li",
+    "Lists and dictionaries."
+   ],
+   [
+    "li",
+    "Conditional statements."
+   ],
+   [
+    "li",
+    "Loops."
+   ],
+   [
+    "li",
+    "Functions."
+   ],
+   [
+    "li",
+    "Basic error handling."
+   ],
+   [
+    "p",
+    "These concepts form the foundation of Python programming."
+   ],
+   [
+    "h2",
+    "Step 2: Practise With Small Projects"
+   ],
+   [
+    "p",
+    "Do not only read tutorials. Write programs yourself."
+   ],
+   [
+    "p",
+    "Beginner project ideas include:"
+   ],
+   [
+    "li",
+    "A calculator."
+   ],
+   [
+    "li",
+    "A number-guessing game."
+   ],
+   [
+    "li",
+    "A basic quiz application."
+   ],
+   [
+    "li",
+    "A simple text analyzer."
+   ],
+   [
+    "li",
+    "A program that organizes data."
+   ],
+   [
+    "p",
+    "Small projects help develop problem-solving skills."
+   ],
+   [
+    "h2",
+    "Step 3: Learn Mathematics"
+   ],
+   [
+    "p",
+    "AI and machine learning involve mathematical concepts."
+   ],
+   [
+    "p",
+    "Useful subjects include:"
+   ],
+   [
+    "li",
+    "Algebra."
+   ],
+   [
+    "li",
+    "Functions and graphs."
+   ],
+   [
+    "li",
+    "Probability."
+   ],
+   [
+    "li",
+    "Statistics."
+   ],
+   [
+    "li",
+    "Vectors and matrices."
+   ],
+   [
+    "li",
+    "Basic calculus."
+   ],
+   [
+    "p",
+    "You do not need to master every advanced mathematical topic before writing your first Python program."
+   ],
+   [
+    "h2",
+    "Step 4: Explore Python Libraries"
+   ],
+   [
+    "p",
+    "Some useful libraries include:"
+   ],
+   [
+    "p",
+    "NumPy: Numerical computation and arrays."
+   ],
+   [
+    "p",
+    "Pandas: Data manipulation and analysis."
+   ],
+   [
+    "p",
+    "Matplotlib: Data visualization."
+   ],
+   [
+    "p",
+    "Scikit-learn: Traditional machine-learning algorithms."
+   ],
+   [
+    "p",
+    "PyTorch and TensorFlow: Deep-learning development."
+   ],
+   [
+    "p",
+    "OpenCV: Image processing and computer vision."
+   ],
+   [
+    "h2",
+    "Step 5: Build AI Projects"
+   ],
+   [
+    "p",
+    "Once you understand the fundamentals, experiment with simple projects such as spam classification, image classification or basic prediction systems."
+   ],
+   [
+    "p",
+    "Learn how datasets, training, evaluation and testing work."
+   ],
+   [
+    "h2",
+    "Learning Resources"
+   ],
+   [
+    "p",
+    "Official Python documentation, beginner programming courses, mathematics tutorials and open-source projects are useful learning resources."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Learning Python for AI begins with programming fundamentals, practical projects and mathematics. After building a foundation, beginners can explore machine-learning and deep-learning libraries to develop more advanced applications."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 12,
+  "slug": "how-to-start-learning-ai-as-a-beginner",
+  "title": "How to Start Learning AI as a Beginner",
+  "category": "Programming and Learning",
+  "intro": "Artificial Intelligence is a broad field involving mathematics, programming, computer science, data and engineering.",
+  "summary": "A beginner can start learning AI by understanding its foundations, learning Python, developing mathematics and building small machine-learning projects. Consistent practice is more valuable than trying to learn every AI technology at once.",
+  "blocks": [
+   [
+    "lead",
+    "Artificial Intelligence is a broad field involving mathematics, programming, computer science, data and engineering."
+   ],
+   [
+    "p",
+    "Starting can feel difficult because there are many technologies and concepts to understand. A structured learning path makes the process more manageable."
+   ],
+   [
+    "p",
+    "You do not need expensive equipment or advanced knowledge to begin learning the fundamentals."
+   ],
+   [
+    "h2",
+    "Stage 1: Understand What AI Is"
+   ],
+   [
+    "p",
+    "Begin with basic concepts:"
+   ],
+   [
+    "li",
+    "Artificial Intelligence."
+   ],
+   [
+    "li",
+    "Machine learning."
+   ],
+   [
+    "li",
+    "Deep learning."
+   ],
+   [
+    "li",
+    "Neural networks."
+   ],
+   [
+    "li",
+    "Data and algorithms."
+   ],
+   [
+    "li",
+    "Generative AI."
+   ],
+   [
+    "p",
+    "Understand how these fields relate to one another."
+   ],
+   [
+    "h2",
+    "Stage 2: Develop Programming Skills"
+   ],
+   [
+    "p",
+    "Python is a practical first language for many AI learners."
+   ],
+   [
+    "p",
+    "Learn variables, conditions, loops, functions, lists and dictionaries."
+   ],
+   [
+    "p",
+    "Write small programs regularly instead of only watching tutorials."
+   ],
+   [
+    "h2",
+    "Stage 3: Build Mathematical Foundations"
+   ],
+   [
+    "p",
+    "Focus on mathematics that appears frequently in AI:"
+   ],
+   [
+    "li",
+    "Algebra."
+   ],
+   [
+    "li",
+    "Statistics."
+   ],
+   [
+    "li",
+    "Probability."
+   ],
+   [
+    "li",
+    "Linear algebra."
+   ],
+   [
+    "li",
+    "Calculus fundamentals."
+   ],
+   [
+    "p",
+    "Mathematics helps explain why machine-learning algorithms work."
+   ],
+   [
+    "h2",
+    "Stage 4: Learn Data Handling"
+   ],
+   [
+    "p",
+    "AI systems depend on data."
+   ],
+   [
+    "p",
+    "Learn how to collect, clean, organize, visualize and analyze datasets."
+   ],
+   [
+    "p",
+    "Understanding data quality is important because inaccurate or biased data can produce unreliable models."
+   ],
+   [
+    "h2",
+    "Stage 5: Study Machine Learning"
+   ],
+   [
+    "p",
+    "Explore supervised learning, unsupervised learning and reinforcement learning."
+   ],
+   [
+    "p",
+    "Use beginner-friendly libraries to experiment with classification, regression and clustering."
+   ],
+   [
+    "h2",
+    "Stage 6: Explore Deep Learning"
+   ],
+   [
+    "p",
+    "After understanding basic machine learning, study neural networks, training, loss functions and optimization."
+   ],
+   [
+    "p",
+    "Then explore computer vision and language models."
+   ],
+   [
+    "h2",
+    "Stage 7: Build Projects"
+   ],
+   [
+    "p",
+    "Projects transform theoretical knowledge into practical skills."
+   ],
+   [
+    "p",
+    "Possible beginner projects include:"
+   ],
+   [
+    "li",
+    "A basic spam detector."
+   ],
+   [
+    "li",
+    "A movie recommendation system."
+   ],
+   [
+    "li",
+    "A handwritten digit classifier."
+   ],
+   [
+    "li",
+    "A simple chatbot."
+   ],
+   [
+    "li",
+    "A basic image classifier."
+   ],
+   [
+    "h2",
+    "Important Advice"
+   ],
+   [
+    "p",
+    "Do not rush into advanced AI tools without understanding the fundamentals."
+   ],
+   [
+    "p",
+    "Keep a record of what you learn, test your ideas and read technical documentation."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "A beginner can start learning AI by understanding its foundations, learning Python, developing mathematics and building small machine-learning projects. Consistent practice is more valuable than trying to learn every AI technology at once."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 13,
+  "slug": "careers-in-robotics",
+  "title": "Careers in Robotics",
+  "category": "AI Careers",
+  "intro": "Robotics combines mechanical engineering, electrical engineering, computer science and intelligent control systems.",
+  "summary": "Robotics offers careers across mechanical design, electronics, software, automation and research. A combination of engineering knowledge, programming skills and practical experience can help learners prepare for this multidisciplinary field.",
+  "blocks": [
+   [
+    "lead",
+    "Robotics combines mechanical engineering, electrical engineering, computer science and intelligent control systems."
+   ],
+   [
+    "p",
+    "As robots become more capable, different industries need professionals who can design, build, program, test and maintain robotic systems."
+   ],
+   [
+    "p",
+    "Robotics careers are not limited to building humanoid robots. They include a wide range of engineering and research roles."
+   ],
+   [
+    "h2",
+    "Major Robotics Careers"
+   ],
+   [
+    "h2",
+    "Robotics Engineer"
+   ],
+   [
+    "p",
+    "Designs and develops robotic systems by combining mechanical, electrical and software engineering."
+   ],
+   [
+    "h2",
+    "Mechanical Engineer"
+   ],
+   [
+    "p",
+    "Works on robot structures, joints, gears, frames and mechanical movement."
+   ],
+   [
+    "h2",
+    "Electrical and Electronics Engineer"
+   ],
+   [
+    "p",
+    "Develops circuits, power systems, sensors and electronic control hardware."
+   ],
+   [
+    "h2",
+    "Robotics Software Engineer"
+   ],
+   [
+    "p",
+    "Programs robotic systems, develops control algorithms and integrates software with hardware."
+   ],
+   [
+    "h2",
+    "Control Systems Engineer"
+   ],
+   [
+    "p",
+    "Develops algorithms that regulate robot movement, balance, speed and accuracy."
+   ],
+   [
+    "h2",
+    "Computer Vision Engineer"
+   ],
+   [
+    "p",
+    "Builds systems that help robots interpret images and video."
+   ],
+   [
+    "h2",
+    "Robotics Research Scientist"
+   ],
+   [
+    "p",
+    "Investigates new technologies, algorithms and methods to improve robotic capabilities."
+   ],
+   [
+    "h2",
+    "Automation Engineer"
+   ],
+   [
+    "p",
+    "Develops automated systems for factories, warehouses and industrial environments."
+   ],
+   [
+    "h2",
+    "Skills Required"
+   ],
+   [
+    "p",
+    "Robotics professionals benefit from knowledge of:"
+   ],
+   [
+    "li",
+    "Programming, especially Python and C++."
+   ],
+   [
+    "li",
+    "Mathematics and physics."
+   ],
+   [
+    "li",
+    "Electronics."
+   ],
+   [
+    "li",
+    "Mechanical design."
+   ],
+   [
+    "li",
+    "Sensors and actuators."
+   ],
+   [
+    "li",
+    "Control theory."
+   ],
+   [
+    "li",
+    "Robotics software frameworks."
+   ],
+   [
+    "li",
+    "Problem-solving and teamwork."
+   ],
+   [
+    "h2",
+    "Education and Learning"
+   ],
+   [
+    "p",
+    "Students can enter robotics through mechanical engineering, electronics, electrical engineering, computer science or mechatronics."
+   ],
+   [
+    "p",
+    "Practical experience is important. Building small robots, programming microcontrollers and participating in engineering projects can help develop useful skills."
+   ],
+   [
+    "h2",
+    "Industries"
+   ],
+   [
+    "p",
+    "Robotics professionals work in manufacturing, healthcare, agriculture, logistics, aerospace, research laboratories and consumer technology."
+   ],
+   [
+    "h2",
+    "Future Opportunities"
+   ],
+   [
+    "p",
+    "Automation, intelligent machines and autonomous systems continue to create research and engineering opportunities."
+   ],
+   [
+    "p",
+    "However, career demand varies by region, industry and specialization."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Robotics offers careers across mechanical design, electronics, software, automation and research. A combination of engineering knowledge, programming skills and practical experience can help learners prepare for this multidisciplinary field."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 14,
+  "slug": "careers-in-ai",
+  "title": "Careers in Artificial Intelligence",
+  "category": "AI Careers",
+  "intro": "Artificial Intelligence is creating career opportunities across software development, scientific research, data analysis and technology engineering.",
+  "summary": "AI offers career paths in machine learning, research, data science, language processing, computer vision and software engineering. Building strong technical foundations and demonstrating practical skills are important steps toward entering the field.",
+  "blocks": [
+   [
+    "lead",
+    "Artificial Intelligence is creating career opportunities across software development, scientific research, data analysis and technology engineering."
+   ],
+   [
+    "p",
+    "AI professionals work on systems that process information, learn patterns, generate content and support decision-making."
+   ],
+   [
+    "p",
+    "The field includes both research-focused and application-focused careers."
+   ],
+   [
+    "h2",
+    "Major AI Careers"
+   ],
+   [
+    "h2",
+    "Machine Learning Engineer"
+   ],
+   [
+    "p",
+    "Develops, trains and deploys machine-learning models in software applications."
+   ],
+   [
+    "h2",
+    "AI Research Scientist"
+   ],
+   [
+    "p",
+    "Investigates new algorithms, architectures and methods for improving AI systems."
+   ],
+   [
+    "h2",
+    "Data Scientist"
+   ],
+   [
+    "p",
+    "Uses statistics, programming and data analysis to discover patterns and answer complex questions."
+   ],
+   [
+    "h2",
+    "Data Engineer"
+   ],
+   [
+    "p",
+    "Builds and maintains systems that collect, process and organize data for applications and AI models."
+   ],
+   [
+    "h2",
+    "NLP Engineer"
+   ],
+   [
+    "p",
+    "Develops systems for language understanding, text processing and conversational applications."
+   ],
+   [
+    "h2",
+    "Computer Vision Engineer"
+   ],
+   [
+    "p",
+    "Builds technologies that analyze images and videos."
+   ],
+   [
+    "h2",
+    "AI Software Engineer"
+   ],
+   [
+    "p",
+    "Integrates AI models and services into practical applications."
+   ],
+   [
+    "h2",
+    "AI Safety and Evaluation Researcher"
+   ],
+   [
+    "p",
+    "Studies model reliability, risks, evaluation methods and techniques for making AI systems safer."
+   ],
+   [
+    "h2",
+    "Important Skills"
+   ],
+   [
+    "p",
+    "AI careers often require:"
+   ],
+   [
+    "li",
+    "Python programming."
+   ],
+   [
+    "li",
+    "Mathematics and statistics."
+   ],
+   [
+    "li",
+    "Machine learning."
+   ],
+   [
+    "li",
+    "Data structures and algorithms."
+   ],
+   [
+    "li",
+    "Deep learning."
+   ],
+   [
+    "li",
+    "Data engineering."
+   ],
+   [
+    "li",
+    "Software development."
+   ],
+   [
+    "li",
+    "Critical thinking."
+   ],
+   [
+    "p",
+    "The specific requirements depend on the role."
+   ],
+   [
+    "h2",
+    "How to Prepare"
+   ],
+   [
+    "p",
+    "Start with programming and mathematics. Then learn data analysis, machine learning and software engineering."
+   ],
+   [
+    "p",
+    "Build projects that demonstrate your understanding."
+   ],
+   [
+    "p",
+    "For example, create a classification model, evaluate its performance and document its limitations."
+   ],
+   [
+    "p",
+    "For research careers, reading scientific papers and understanding mathematical foundations becomes especially important."
+   ],
+   [
+    "h2",
+    "AI Beyond Technology Companies"
+   ],
+   [
+    "p",
+    "AI professionals are also needed in healthcare, agriculture, education, finance, manufacturing and scientific research."
+   ],
+   [
+    "p",
+    "This makes domain knowledge valuable alongside technical skills."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "AI offers career paths in machine learning, research, data science, language processing, computer vision and software engineering. Building strong technical foundations and demonstrating practical skills are important steps toward entering the field."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 15,
+  "slug": "what-is-an-ai-assistant",
+  "title": "What Is an AI Assistant?",
+  "category": "Artificial Intelligence",
+  "intro": "An AI assistant is a software system designed to help people perform tasks through natural-language interaction or other interfaces.",
+  "summary": "An AI assistant is a software system that helps users through language-based interaction and sometimes external tools. It can improve productivity and accessibility, but its outputs must be evaluated carefully.",
+  "blocks": [
+   [
+    "lead",
+    "An AI assistant is a software system designed to help people perform tasks through natural-language interaction or other interfaces."
+   ],
+   [
+    "p",
+    "It can answer questions, explain concepts, summarize information, generate content and assist with different workflows."
+   ],
+   [
+    "p",
+    "Modern AI assistants may use machine learning, natural language processing, large language models and external tools."
+   ],
+   [
+    "h2",
+    "How Does an AI Assistant Work?"
+   ],
+   [
+    "p",
+    "A typical AI assistant follows several stages."
+   ],
+   [
+    "li",
+    "User input: A person provides a question, instruction or request."
+   ],
+   [
+    "li",
+    "Input processing: The system interprets the message and identifies relevant information."
+   ],
+   [
+    "li",
+    "Reasoning or generation: The AI model processes the request and produces a possible response or action plan."
+   ],
+   [
+    "li",
+    "Tool interaction: When available and authorized, the assistant may use tools such as search systems, calculators or connected applications."
+   ],
+   [
+    "li",
+    "Response: The system provides an answer or reports the result of an action."
+   ],
+   [
+    "p",
+    "Not every AI assistant supports every stage."
+   ],
+   [
+    "h2",
+    "Types of AI Assistants"
+   ],
+   [
+    "p",
+    "Conversational assistants: Designed to communicate through text or speech."
+   ],
+   [
+    "p",
+    "Productivity assistants: Help with writing, scheduling, summarization and organization."
+   ],
+   [
+    "p",
+    "Coding assistants: Support programming, debugging and code explanation."
+   ],
+   [
+    "p",
+    "Research assistants: Help explore information and summarize technical material."
+   ],
+   [
+    "p",
+    "Voice assistants: Accept spoken instructions and provide audio responses."
+   ],
+   [
+    "h2",
+    "AI Assistant vs Traditional Software"
+   ],
+   [
+    "p",
+    "Traditional software generally requires users to interact through predefined menus and commands."
+   ],
+   [
+    "p",
+    "AI assistants can accept more flexible natural-language instructions."
+   ],
+   [
+    "p",
+    "However, they can misunderstand requests and produce incorrect outputs."
+   ],
+   [
+    "h2",
+    "Important Limitations"
+   ],
+   [
+    "p",
+    "AI assistants do not automatically know everything. Their knowledge may be incomplete or outdated."
+   ],
+   [
+    "p",
+    "They can make mistakes, misinterpret context and generate inaccurate information."
+   ],
+   [
+    "p",
+    "Sensitive decisions involving health, law, finance or safety require appropriate verification and human judgment."
+   ],
+   [
+    "p",
+    "Privacy is also important. Users should understand how information is collected, processed and stored."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "An AI assistant is a software system that helps users through language-based interaction and sometimes external tools. It can improve productivity and accessibility, but its outputs must be evaluated carefully."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 16,
+  "slug": "ai-in-schools",
+  "title": "How AI Is Used in Schools",
+  "category": "AI in Society",
+  "intro": "Artificial Intelligence is becoming increasingly relevant to education.",
+  "summary": "AI can support education through personalized learning, language assistance, accessibility and teacher productivity. Its greatest educational value comes when it strengthens understanding rather than replacing independent learning.",
+  "blocks": [
+   [
+    "lead",
+    "Artificial Intelligence is becoming increasingly relevant to education."
+   ],
+   [
+    "p",
+    "AI-powered tools can help students understand subjects, support teachers with educational tasks and provide new ways to access learning materials."
+   ],
+   [
+    "p",
+    "However, AI should support education rather than replace the learning process itself."
+   ],
+   [
+    "h3",
+    "Personalized Learning"
+   ],
+   [
+    "p",
+    "Students learn at different speeds and have different educational needs."
+   ],
+   [
+    "p",
+    "AI systems can analyze learning progress and recommend exercises or explanations based on a student's performance."
+   ],
+   [
+    "p",
+    "For example, an educational platform may provide additional mathematics practice when a student struggles with a particular topic."
+   ],
+   [
+    "h3",
+    "Learning Assistance"
+   ],
+   [
+    "p",
+    "AI assistants can explain difficult concepts, answer questions and generate examples."
+   ],
+   [
+    "p",
+    "Students may use them to explore physics, mathematics, programming, history and languages."
+   ],
+   [
+    "p",
+    "However, answers should be checked against reliable educational resources."
+   ],
+   [
+    "h3",
+    "Language Learning"
+   ],
+   [
+    "p",
+    "AI tools can help learners practise vocabulary, grammar, translation and pronunciation."
+   ],
+   [
+    "p",
+    "Conversational systems may provide opportunities to practise communication."
+   ],
+   [
+    "h3",
+    "Teacher Support"
+   ],
+   [
+    "p",
+    "AI can help teachers prepare lesson materials, create practice questions, summarize documents and organize educational resources."
+   ],
+   [
+    "p",
+    "Teachers remain responsible for evaluating content and making educational decisions."
+   ],
+   [
+    "h3",
+    "Accessibility"
+   ],
+   [
+    "p",
+    "AI-powered speech recognition, text-to-speech and translation technologies can improve access to educational content for some learners."
+   ],
+   [
+    "p",
+    "These tools may support students with different language and accessibility needs."
+   ],
+   [
+    "h2",
+    "Risks and Challenges"
+   ],
+   [
+    "p",
+    "AI-generated information may be incorrect or misleading."
+   ],
+   [
+    "p",
+    "Overdependence can reduce independent thinking and problem-solving practice."
+   ],
+   [
+    "p",
+    "There are also concerns involving student privacy, academic honesty, unequal access and algorithmic bias."
+   ],
+   [
+    "p",
+    "Schools should establish clear policies about acceptable AI use."
+   ],
+   [
+    "h2",
+    "Responsible Use"
+   ],
+   [
+    "p",
+    "Students should use AI to understand topics, test ideas and receive explanations rather than simply submitting generated work as their own."
+   ],
+   [
+    "p",
+    "Teachers should encourage critical thinking and verification."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "AI can support education through personalized learning, language assistance, accessibility and teacher productivity. Its greatest educational value comes when it strengthens understanding rather than replacing independent learning."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 17,
+  "slug": "ai-in-healthcare",
+  "title": "How AI Is Used in Healthcare",
+  "category": "AI in Society",
+  "intro": "Healthcare involves complex information, medical decisions and large amounts of data.",
+  "summary": "AI is being explored and used in medical imaging, research, drug discovery and healthcare administration. Its responsible use requires clinical validation, privacy protection and professional oversight.",
+  "blocks": [
+   [
+    "lead",
+    "Healthcare involves complex information, medical decisions and large amounts of data."
+   ],
+   [
+    "p",
+    "Artificial Intelligence can help healthcare professionals analyze information, identify patterns and support certain clinical and administrative tasks."
+   ],
+   [
+    "p",
+    "AI is a supporting technology. It does not replace qualified medical professionals or automatically provide reliable diagnoses."
+   ],
+   [
+    "h3",
+    "Medical Image Analysis"
+   ],
+   [
+    "p",
+    "AI systems can analyze medical images such as X-rays, CT scans and MRI scans."
+   ],
+   [
+    "p",
+    "They may identify patterns that help medical professionals review images more efficiently."
+   ],
+   [
+    "p",
+    "These systems require appropriate clinical validation and professional oversight."
+   ],
+   [
+    "h3",
+    "Early Detection Research"
+   ],
+   [
+    "p",
+    "Researchers investigate AI methods for identifying patterns associated with certain diseases."
+   ],
+   [
+    "p",
+    "For example, machine-learning systems may be developed to help analyze medical measurements and identify patients who could require additional evaluation."
+   ],
+   [
+    "p",
+    "Such predictions should not be treated as confirmed diagnoses."
+   ],
+   [
+    "h3",
+    "Drug Discovery"
+   ],
+   [
+    "p",
+    "AI can help researchers analyze molecular structures, identify potential drug candidates and study biological relationships."
+   ],
+   [
+    "p",
+    "This may support parts of the drug-development process, although laboratory experiments and clinical trials remain essential."
+   ],
+   [
+    "h3",
+    "Personalized Healthcare"
+   ],
+   [
+    "p",
+    "AI research explores how patient information, medical history and other data can support more individualized treatment planning."
+   ],
+   [
+    "p",
+    "These applications require careful consideration of data quality, patient consent and clinical evidence."
+   ],
+   [
+    "h3",
+    "Hospital Administration"
+   ],
+   [
+    "p",
+    "AI can assist with scheduling, documentation, resource planning and information management."
+   ],
+   [
+    "p",
+    "Automation of administrative tasks may help healthcare organizations improve efficiency."
+   ],
+   [
+    "h2",
+    "Risks and Challenges"
+   ],
+   [
+    "p",
+    "Healthcare AI can make errors and may perform differently across populations."
+   ],
+   [
+    "p",
+    "Poor-quality training data, privacy problems and lack of transparency can create serious risks."
+   ],
+   [
+    "p",
+    "Medical professionals must evaluate AI-generated recommendations before using them in patient care."
+   ],
+   [
+    "h2",
+    "The Importance of Human Oversight"
+   ],
+   [
+    "p",
+    "Healthcare decisions involve individual circumstances that may not be fully represented in datasets."
+   ],
+   [
+    "p",
+    "Doctors, nurses and other qualified professionals provide essential clinical judgment and patient communication."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "AI is being explored and used in medical imaging, research, drug discovery and healthcare administration. Its responsible use requires clinical validation, privacy protection and professional oversight."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 18,
+  "slug": "common-myths-about-robots",
+  "title": "Common Myths About Robots",
+  "category": "Robotics Fundamentals",
+  "intro": "Robots are frequently portrayed in films, games and popular media as extremely intelligent machines with human-like emotions and unlimited abilities.",
+  "summary": "Robots are specialized engineered systems, not magical machines. Understanding their actual capabilities, limitations and purposes helps people make informed decisions about robotics and automation.",
+  "blocks": [
+   [
+    "lead",
+    "Robots are frequently portrayed in films, games and popular media as extremely intelligent machines with human-like emotions and unlimited abilities."
+   ],
+   [
+    "p",
+    "These portrayals can create misunderstandings about real robotics."
+   ],
+   [
+    "p",
+    "Understanding the difference between fictional robots and engineered systems helps people develop realistic expectations."
+   ],
+   [
+    "h2",
+    "Myth 1: All Robots Look Like Humans"
+   ],
+   [
+    "p",
+    "Reality: Most robots do not have human-like bodies."
+   ],
+   [
+    "p",
+    "Many are industrial arms, wheeled machines, drones, automated vehicles and specialized equipment."
+   ],
+   [
+    "p",
+    "Their design depends on the task they need to perform."
+   ],
+   [
+    "h2",
+    "Myth 2: Every Robot Uses Artificial Intelligence"
+   ],
+   [
+    "p",
+    "Reality: A robot does not need advanced AI."
+   ],
+   [
+    "p",
+    "Some robots follow simple programmed instructions. Others use sensors and control algorithms without sophisticated learning systems."
+   ],
+   [
+    "h2",
+    "Myth 3: Robots Can Do Anything Humans Can Do"
+   ],
+   [
+    "p",
+    "Reality: Robots have specific capabilities and limitations."
+   ],
+   [
+    "p",
+    "A machine designed for welding may be excellent at repetitive welding tasks but unsuitable for cooking, walking or handling delicate objects."
+   ],
+   [
+    "h2",
+    "Myth 4: Robots Always Work Perfectly"
+   ],
+   [
+    "p",
+    "Reality: Robots can malfunction, make errors and encounter unexpected conditions."
+   ],
+   [
+    "p",
+    "Mechanical wear, sensor problems, software errors and environmental changes can affect performance."
+   ],
+   [
+    "h2",
+    "Myth 5: Robots Understand Everything Around Them"
+   ],
+   [
+    "p",
+    "Reality: Robots interpret information through sensors and software."
+   ],
+   [
+    "p",
+    "Their understanding is limited by the quality of their sensors, algorithms, training and environmental conditions."
+   ],
+   [
+    "h2",
+    "Myth 6: Robots Will Immediately Replace Every Human Job"
+   ],
+   [
+    "p",
+    "Reality: Automation changes how some jobs are performed, but the impact differs across industries."
+   ],
+   [
+    "p",
+    "Some tasks may be automated, while other roles may change or require new technical skills."
+   ],
+   [
+    "h2",
+    "Myth 7: Humanoid Robots Are Always Better"
+   ],
+   [
+    "p",
+    "Reality: A human-like shape is not automatically the most efficient design."
+   ],
+   [
+    "p",
+    "Wheeled robots, robotic arms and specialized machines may perform many tasks more effectively."
+   ],
+   [
+    "h2",
+    "Why Understanding Robotics Matters"
+   ],
+   [
+    "p",
+    "Realistic knowledge helps people evaluate technological claims and distinguish working engineering systems from fictional representations."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Robots are specialized engineered systems, not magical machines. Understanding their actual capabilities, limitations and purposes helps people make informed decisions about robotics and automation."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 19,
+  "slug": "what-is-ai-ethics",
+  "title": "What Is AI Ethics?",
+  "category": "AI in Society",
+  "intro": "AI ethics is the study of moral principles and responsibilities involved in designing, developing, deploying and using Artificial Intelligence.",
+  "summary": "AI ethics focuses on fairness, privacy, transparency, accountability, safety and human control. Responsible AI requires both technical excellence and careful consideration of its effects on society.",
+  "blocks": [
+   [
+    "lead",
+    "AI ethics is the study of moral principles and responsibilities involved in designing, developing, deploying and using Artificial Intelligence."
+   ],
+   [
+    "p",
+    "As AI systems influence decisions in education, employment, healthcare, finance and other areas, responsible development becomes increasingly important."
+   ],
+   [
+    "p",
+    "The goal of AI ethics is to encourage systems that respect human rights, reduce harm and operate responsibly."
+   ],
+   [
+    "h3",
+    "Fairness and Bias"
+   ],
+   [
+    "p",
+    "AI systems learn patterns from data."
+   ],
+   [
+    "p",
+    "If training data contains unfair patterns or does not adequately represent different populations, the resulting system may produce biased outcomes."
+   ],
+   [
+    "p",
+    "Developers should evaluate models across relevant groups and investigate potential sources of unfairness."
+   ],
+   [
+    "h3",
+    "Privacy"
+   ],
+   [
+    "p",
+    "AI systems may process personal information."
+   ],
+   [
+    "p",
+    "Developers and organizations should collect only necessary data, protect it appropriately and follow applicable privacy laws."
+   ],
+   [
+    "p",
+    "People should understand how their information is used."
+   ],
+   [
+    "h3",
+    "Transparency"
+   ],
+   [
+    "p",
+    "Users should be given meaningful information about AI involvement in important decisions."
+   ],
+   [
+    "p",
+    "Where possible, systems should provide understandable explanations of their outputs and limitations."
+   ],
+   [
+    "h3",
+    "Accountability"
+   ],
+   [
+    "p",
+    "Organizations and people responsible for deploying AI systems should establish clear accountability."
+   ],
+   [
+    "p",
+    "AI should not become an excuse for avoiding responsibility when a system causes harm."
+   ],
+   [
+    "h3",
+    "Safety and Reliability"
+   ],
+   [
+    "p",
+    "AI systems should be tested for errors, vulnerabilities and unexpected behaviour."
+   ],
+   [
+    "p",
+    "High-impact applications require stronger evaluation, monitoring and appropriate human oversight."
+   ],
+   [
+    "h3",
+    "Human Control"
+   ],
+   [
+    "p",
+    "People should retain appropriate control over important decisions."
+   ],
+   [
+    "p",
+    "AI systems should not automatically be given authority over sensitive matters without careful consideration of consequences."
+   ],
+   [
+    "h3",
+    "Misuse and Security"
+   ],
+   [
+    "p",
+    "AI technologies can be misused to create misinformation, manipulate people or support cyberattacks."
+   ],
+   [
+    "p",
+    "Responsible development includes evaluating misuse risks and applying suitable safeguards."
+   ],
+   [
+    "h2",
+    "Why AI Ethics Matters"
+   ],
+   [
+    "p",
+    "Technical performance alone does not determine whether an AI system is beneficial."
+   ],
+   [
+    "p",
+    "A system can be accurate in certain tests and still create privacy, fairness or safety problems."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "AI ethics focuses on fairness, privacy, transparency, accountability, safety and human control. Responsible AI requires both technical excellence and careful consideration of its effects on society."
+   ]
+  ],
+  "minutes": 2
+ },
+ {
+  "num": 20,
+  "slug": "robot-safety-rules",
+  "title": "Safety Rules When Working With Robots",
+  "category": "Robotics Safety",
+  "intro": "Robots combine mechanical movement, electricity, software and physical interaction.",
+  "summary": "Robotics safety requires proper training, equipment inspection, controlled testing, electrical precautions and awareness of moving machinery. Safety should be built into every stage of a robotic project, not added as an afterthought.",
+  "blocks": [
+   [
+    "lead",
+    "Robots combine mechanical movement, electricity, software and physical interaction."
+   ],
+   [
+    "p",
+    "Although robotics offers many educational and industrial opportunities, working with robotic systems can involve risks."
+   ],
+   [
+    "p",
+    "Safety must be considered during design, programming, testing and operation."
+   ],
+   [
+    "h3",
+    "Understand the Robot Before Operating It"
+   ],
+   [
+    "p",
+    "Read the manufacturer's instructions and understand the robot's capabilities, limitations and emergency procedures."
+   ],
+   [
+    "p",
+    "Do not operate unfamiliar equipment without suitable training or supervision."
+   ],
+   [
+    "h3",
+    "Keep a Safe Distance From Moving Parts"
+   ],
+   [
+    "p",
+    "Robotic arms, wheels, gears and other moving components can create impact, crushing or entanglement hazards."
+   ],
+   [
+    "p",
+    "Never place hands or other body parts inside an active robot's movement area."
+   ],
+   [
+    "h3",
+    "Use Emergency Stops"
+   ],
+   [
+    "p",
+    "Robotic systems used in workshops and industrial environments may have emergency-stop mechanisms."
+   ],
+   [
+    "p",
+    "Learn their location and operation before starting the equipment."
+   ],
+   [
+    "p",
+    "An emergency stop is not a replacement for proper safety procedures."
+   ],
+   [
+    "h3",
+    "Handle Electrical Systems Carefully"
+   ],
+   [
+    "p",
+    "Disconnect power before performing maintenance when appropriate."
+   ],
+   [
+    "p",
+    "Avoid exposed wires, damaged insulation and unsafe electrical connections."
+   ],
+   [
+    "p",
+    "Use suitable power supplies and follow the equipment's electrical specifications."
+   ],
+   [
+    "h3",
+    "Secure the Robot"
+   ],
+   [
+    "p",
+    "Robots should be positioned on stable surfaces."
+   ],
+   [
+    "p",
+    "Heavy equipment and robotic arms must be mounted according to their manufacturer's requirements."
+   ],
+   [
+    "p",
+    "Unstable equipment can fall or move unexpectedly."
+   ],
+   [
+    "h3",
+    "Protect Yourself"
+   ],
+   [
+    "p",
+    "Depending on the task, appropriate protective equipment may include safety glasses, gloves, protective footwear or hearing protection."
+   ],
+   [
+    "p",
+    "Loose clothing, jewellery and long hair should be kept away from moving machinery."
+   ],
+   [
+    "h3",
+    "Test Software Carefully"
+   ],
+   [
+    "p",
+    "Incorrect control commands can cause unexpected movement."
+   ],
+   [
+    "p",
+    "Test new programs in a controlled environment and begin with safe speeds and limited movement."
+   ],
+   [
+    "p",
+    "Use appropriate movement boundaries and safety checks."
+   ],
+   [
+    "h3",
+    "Supervise Educational Robotics"
+   ],
+   [
+    "p",
+    "Children and beginners should use robotics equipment under appropriate supervision."
+   ],
+   [
+    "p",
+    "Small components, batteries, tools and electrical parts require careful handling."
+   ],
+   [
+    "h3",
+    "Never Ignore Warning Signs"
+   ],
+   [
+    "p",
+    "Unusual sounds, overheating, damaged cables, unexpected movement and unstable behaviour may indicate a problem."
+   ],
+   [
+    "p",
+    "Stop the operation safely and investigate before continuing."
+   ],
+   [
+    "h3",
+    "Follow Established Safety Standards"
+   ],
+   [
+    "p",
+    "Professional robotics environments should follow applicable workplace safety requirements and relevant robotics standards, such as ISO 10218 for industrial robots and ISO 12100 for machinery risk assessment."
+   ],
+   [
+    "p",
+    "Always consult the current applicable standards and qualified safety professionals."
+   ],
+   [
+    "h2",
+    "Summary"
+   ],
+   [
+    "summary",
+    "Robotics safety requires proper training, equipment inspection, controlled testing, electrical precautions and awareness of moving machinery. Safety should be built into every stage of a robotic project, not added as an afterthought."
+   ]
+  ],
+  "minutes": 2
+ }
+]

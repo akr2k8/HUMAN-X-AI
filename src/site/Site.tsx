@@ -4,6 +4,7 @@ import SiteNav, { NAV } from './SiteNav';
 import SiteHome from './SiteHome';
 import SiteFooter from './SiteFooter';
 import SitePage from './SitePage';
+import { findArticle } from './guides/shared';
 import { usePath } from './router';
 import { lazy, Suspense } from 'react';
 import './site.css';
@@ -11,6 +12,8 @@ import './site.css';
 const Oris = lazy(() => import('../oris/OrisApp'));
 const Vectra = lazy(() => import('../vectra/VectraPage'));
 const Research = lazy(() => import('../research/Research'));
+const GuideHub = lazy(() => import('./guides/GuideHub'));
+const GuideArticle = lazy(() => import('./guides/GuideArticle'));
 
 export default function Site() {
   const path = usePath();
@@ -19,6 +22,9 @@ export default function Site() {
   if (path === '/oris/help') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisHelp /></Suspense>;
   if (path === '/oris' || path === '/login') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
   const vectra = path === '/vectra';
+  const guideArticle = path.startsWith('/guides/') && !!findArticle(path);
+  if (path === '/guides') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><GuideHub /></Suspense>;
+  if (guideArticle) return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><GuideArticle path={path} /></Suspense>;
   return (
     <div className="site">
       <SiteNav path={path} />
