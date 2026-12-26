@@ -31,7 +31,9 @@ function GuideBack() {
 }
 
 export default function SitePage({ path, title }: { path: string; title: string }) {
-  const page = PAGES[KEY[path]];
+  // Guides are found by their address: /guides/<name> reads the page 'guide-<name>' in pages.json.
+  const key = KEY[path] ?? (path.startsWith('/guides/') ? 'guide-' + path.slice('/guides/'.length) : '');
+  const page = PAGES[key];
   if (!page) {
     return (
       <section className="sp"><div className="sp-in">

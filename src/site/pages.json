@@ -1023,6 +1023,86 @@
     "Safety and responsibility in robotics and AI.|/guides/safety-and-responsibility"
    ],
    [
+    "link",
+    "What is artificial intelligence?|/guides/what-is-artificial-intelligence"
+   ],
+   [
+    "link",
+    "What is machine learning?|/guides/what-is-machine-learning"
+   ],
+   [
+    "link",
+    "What is a neural network?|/guides/what-is-a-neural-network"
+   ],
+   [
+    "link",
+    "What is a humanoid robot?|/guides/what-is-a-humanoid-robot"
+   ],
+   [
+    "link",
+    "How robots sense the world|/guides/how-robots-sense-the-world"
+   ],
+   [
+    "link",
+    "What is a robot controller?|/guides/what-is-a-robot-controller"
+   ],
+   [
+    "link",
+    "How robots move|/guides/how-robots-move"
+   ],
+   [
+    "link",
+    "What is computer vision?|/guides/what-is-computer-vision"
+   ],
+   [
+    "link",
+    "What is natural language processing?|/guides/what-is-natural-language-processing"
+   ],
+   [
+    "link",
+    "Chatbot vs robot: what is the difference?|/guides/chatbot-vs-robot"
+   ],
+   [
+    "link",
+    "How to learn Python for AI|/guides/learn-python-for-ai"
+   ],
+   [
+    "link",
+    "How to start learning AI as a beginner|/guides/start-learning-ai-as-a-beginner"
+   ],
+   [
+    "link",
+    "Careers in robotics|/guides/careers-in-robotics"
+   ],
+   [
+    "link",
+    "Careers in AI|/guides/careers-in-ai"
+   ],
+   [
+    "link",
+    "What is an AI assistant?|/guides/what-is-an-ai-assistant"
+   ],
+   [
+    "link",
+    "How AI is used in schools|/guides/ai-in-schools"
+   ],
+   [
+    "link",
+    "How AI is used in healthcare|/guides/ai-in-healthcare"
+   ],
+   [
+    "link",
+    "Common myths about robots|/guides/common-myths-about-robots"
+   ],
+   [
+    "link",
+    "What is AI ethics?|/guides/what-is-ai-ethics"
+   ],
+   [
+    "link",
+    "Safety rules when working near robots|/guides/robot-safety-rules"
+   ],
+   [
     "p",
     "These guides are for learning. They are not a substitute for professional engineering, safety or legal advice."
    ]
@@ -1031,7 +1111,10 @@
  "guide-what-is-robotics": {
   "title": "What is robotics?",
   "blocks": [
-   ["img", "/research/art/guide-robotics-workshop.jpg|Engineers testing a humanoid robot in a workshop"],
+   [
+    "img",
+    "/research/art/guide-robotics-workshop.jpg|Engineers testing a humanoid robot in a workshop"
+   ],
    [
     "meta",
     "Guide · Robotics basics"
@@ -1101,7 +1184,10 @@
  "guide-how-ai-helps-robots": {
   "title": "How AI helps robots see and decide",
   "blocks": [
-   ["img", "/research/art/guide-ai-robots.jpg|A city model with glowing AI towers"],
+   [
+    "img",
+    "/research/art/guide-ai-robots.jpg|A city model with glowing AI towers"
+   ],
    [
     "meta",
     "Guide · AI and robotics"
@@ -1159,7 +1245,10 @@
  "guide-how-to-start-learning": {
   "title": "How to start learning robotics and AI",
   "blocks": [
-   ["img", "/research/art/guide-start.jpg|A person learning at a computer with a brain and data streams"],
+   [
+    "img",
+    "/research/art/guide-start.jpg|A person learning at a computer with a brain and data streams"
+   ],
    [
     "meta",
     "Guide · Learning path"
@@ -1233,8 +1322,14 @@
  "guide-safety-and-responsibility": {
   "title": "Safety and responsibility in robotics and AI",
   "blocks": [
-   ["img", "/research/art/extra/safety-poster.jpg|AI and robotics safety guide poster from AKR Genesis"],
-   ["img", "/research/art/guide-safety.jpg|A human head split between fire and ice, with balanced hands"],
+   [
+    "img",
+    "/research/art/extra/safety-poster.jpg|AI and robotics safety guide poster from AKR Genesis"
+   ],
+   [
+    "img",
+    "/research/art/guide-safety.jpg|A human head split between fire and ice, with balanced hands"
+   ],
    [
     "meta",
     "Guide · Safety and ethics"
@@ -1290,6 +1385,1262 @@
    [
     "p",
     "AKR GENESIS builds for learning and useful everyday help. We describe our early products honestly, and we want users to understand the limits of AI before they trust it."
+   ]
+  ]
+ },
+ "guide-what-is-artificial-intelligence": {
+  "title": "What is artificial intelligence?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI basics"
+   ],
+   [
+    "p",
+    "Artificial intelligence, or AI, is the field of building computer systems that can do tasks that usually need human thinking. These tasks include recognising pictures, understanding language, finding patterns in data, and making a choice from many options."
+   ],
+   [
+    "h2",
+    "How AI is different from ordinary software"
+   ],
+   [
+    "p",
+    "Ordinary software follows rules written by a programmer, step by step. AI systems learn patterns from many examples, so they can handle situations the programmer did not write down one by one. The result is less exact in some cases, so good AI systems are tested carefully."
+   ],
+   [
+    "h2",
+    "Some common kinds of AI"
+   ],
+   [
+    "li",
+    "Recognition: finding faces, objects or spoken words in pictures and sound."
+   ],
+   [
+    "li",
+    "Language: reading and writing text, as chatbots and translation tools do."
+   ],
+   [
+    "li",
+    "Prediction: estimating what is likely to happen next, such as a weather forecast or a product recommendation."
+   ],
+   [
+    "li",
+    "Control: helping a machine choose its next action, as in a robot."
+   ],
+   [
+    "h2",
+    "What AI cannot do on its own"
+   ],
+   [
+    "p",
+    "AI does not understand the world the way people do. It can make mistakes, repeat bias from its training data, and sound confident when it is wrong. People still need to check important results, and to decide how AI should be used."
+   ],
+   [
+    "h2",
+    "Where to go next"
+   ],
+   [
+    "link",
+    "Read about machine learning, the method behind most modern AI.|/guides/what-is-machine-learning"
+   ]
+  ]
+ },
+ "guide-what-is-machine-learning": {
+  "title": "What is machine learning?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI basics"
+   ],
+   [
+    "p",
+    "Machine learning is a way of building AI where the computer learns rules from data, instead of having every rule written by hand. You give the system many examples with answers, and it adjusts itself until its guesses match those answers well."
+   ],
+   [
+    "h2",
+    "A simple example"
+   ],
+   [
+    "p",
+    "Imagine you want a program to tell apples from oranges. You show it thousands of photos, each labelled with the right fruit. After training, it can look at a new photo and guess the fruit, even one it has never seen before."
+   ],
+   [
+    "h2",
+    "The three main ingredients"
+   ],
+   [
+    "li",
+    "Data: the examples used for training. Good data is varied and correctly labelled."
+   ],
+   [
+    "li",
+    "A model: the mathematical structure that makes predictions."
+   ],
+   [
+    "li",
+    "Training: the process of adjusting the model to reduce its mistakes."
+   ],
+   [
+    "h2",
+    "Types of learning"
+   ],
+   [
+    "li",
+    "Supervised learning: the examples come with correct answers."
+   ],
+   [
+    "li",
+    "Unsupervised learning: the system finds groups or patterns without labels."
+   ],
+   [
+    "li",
+    "Reinforcement learning: the system learns by trying actions and receiving rewards or penalties."
+   ],
+   [
+    "h2",
+    "Why it matters"
+   ],
+   [
+    "p",
+    "Machine learning is behind spam filters, voice assistants, and many robot vision systems. Its results are only as good as its data, so checking the data is one of the most important steps."
+   ],
+   [
+    "link",
+    "Next: what a neural network is.|/guides/what-is-a-neural-network"
+   ]
+  ]
+ },
+ "guide-what-is-a-neural-network": {
+  "title": "What is a neural network?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI basics"
+   ],
+   [
+    "p",
+    "A neural network is a type of machine learning model built from many simple units, called neurons, arranged in layers. The name comes from a loose comparison with the brain, but the two are very different."
+   ],
+   [
+    "h2",
+    "How it works, in simple terms"
+   ],
+   [
+    "li",
+    "Input layer: receives the data, such as the pixels of a picture."
+   ],
+   [
+    "li",
+    "Hidden layers: each layer combines the signals from the layer before, and passes on a new set of signals."
+   ],
+   [
+    "li",
+    "Output layer: gives the answer, such as the name of the object in the picture."
+   ],
+   [
+    "p",
+    "Each connection between neurons has a weight, which is a number. Training changes these weights, bit by bit, so the output gets closer to the correct answer."
+   ],
+   [
+    "h2",
+    "Where neural networks are used"
+   ],
+   [
+    "li",
+    "Recognising faces and objects in images."
+   ],
+   [
+    "li",
+    "Turning speech into text."
+   ],
+   [
+    "li",
+    "Translating between languages."
+   ],
+   [
+    "li",
+    "Helping robots decide how to move."
+   ],
+   [
+    "h2",
+    "Deep learning"
+   ],
+   [
+    "p",
+    "When a neural network has many hidden layers, the method is called deep learning. Deep networks can learn very complex patterns, but they need large amounts of data and computing power to train."
+   ],
+   [
+    "h2",
+    "A note of caution"
+   ],
+   [
+    "p",
+    "Neural networks can be hard to explain. Engineers test them carefully, on new data, before trusting them with important decisions."
+   ],
+   [
+    "link",
+    "Back to the guides.|/guides"
+   ]
+  ]
+ },
+ "guide-what-is-a-humanoid-robot": {
+  "title": "What is a humanoid robot?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Robotics basics"
+   ],
+   [
+    "p",
+    "A humanoid robot is a robot built with a body shape similar to a human: a head, a torso, two arms and two legs. The human shape is chosen because the world is built for people, with stairs, doors, tools and handles designed for human hands and bodies."
+   ],
+   [
+    "h2",
+    "Main parts of a humanoid robot"
+   ],
+   [
+    "li",
+    "Sensors such as cameras, microphones and touch sensors."
+   ],
+   [
+    "li",
+    "Joints and actuators, which move the arms, hands, legs and head."
+   ],
+   [
+    "li",
+    "A controller, which decides how the body moves."
+   ],
+   [
+    "li",
+    "A power source, usually a battery."
+   ],
+   [
+    "h2",
+    "Why building them is hard"
+   ],
+   [
+    "p",
+    "Walking on two legs needs balance, which is difficult even for engineers. Hands need many small motors and careful touch sensing to pick up objects without breaking them."
+   ],
+   [
+    "h2",
+    "Where humanoid robots are used"
+   ],
+   [
+    "p",
+    "Today, humanoid robots are mostly used in research and testing. Some companies are trying them in factories and warehouses. Results vary, and most robots are still in early stages."
+   ],
+   [
+    "h2",
+    "A concept example on this site"
+   ],
+   [
+    "p",
+    "VECTRA UNIT 1A is AKR Genesis's humanoid robot concept. It is shown as a 3D design you can explore. It is not a built machine yet."
+   ],
+   [
+    "link",
+    "Read about how robots sense the world.|/guides/how-robots-sense-the-world"
+   ]
+  ]
+ },
+ "guide-how-robots-sense-the-world": {
+  "title": "How robots sense the world",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Robotics basics"
+   ],
+   [
+    "p",
+    "A robot cannot act well unless it knows what is around it. Sensors give the robot information about its surroundings, in the same way eyes, ears and skin give information to people."
+   ],
+   [
+    "h2",
+    "Common sensors"
+   ],
+   [
+    "li",
+    "Cameras: show shapes, colours and movement."
+   ],
+   [
+    "li",
+    "Microphones: pick up sound and speech."
+   ],
+   [
+    "li",
+    "Distance sensors: measure how far away an object is, using light or sound pulses."
+   ],
+   [
+    "li",
+    "Touch sensors: detect pressure, so a robot can grip something gently."
+   ],
+   [
+    "li",
+    "Inertial sensors: measure balance and movement, so a robot knows if it is tilting."
+   ],
+   [
+    "h2",
+    "Combining sensors"
+   ],
+   [
+    "p",
+    "No single sensor is perfect. A camera can be confused by darkness, and a distance sensor can miss glass. Robots combine information from several sensors, a method called sensor fusion, so that one weak signal does not mislead the whole system."
+   ],
+   [
+    "h2",
+    "Turning information into action"
+   ],
+   [
+    "p",
+    "Raw sensor data is only numbers. The robot's software turns those numbers into a picture of the world, such as where the walls are or where a person is standing. Then it decides what to do next."
+   ],
+   [
+    "h2",
+    "Limits to keep in mind"
+   ],
+   [
+    "p",
+    "Sensors can fail, get dirty or be fooled. Good robot design includes checks, backup sensors and safe ways to stop."
+   ],
+   [
+    "link",
+    "Next: what a robot controller does.|/guides/what-is-a-robot-controller"
+   ]
+  ]
+ },
+ "guide-what-is-a-robot-controller": {
+  "title": "What is a robot controller?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Robotics basics"
+   ],
+   [
+    "p",
+    "The controller is the part of a robot that makes decisions. It reads the sensors, follows the robot's goals, and sends commands to the motors. Think of it as the robot's brain for movement and action."
+   ],
+   [
+    "h2",
+    "What a controller does"
+   ],
+   [
+    "li",
+    "Reads information from the sensors."
+   ],
+   [
+    "li",
+    "Checks the robot's current position and state."
+   ],
+   [
+    "li",
+    "Plans the next movement or action."
+   ],
+   [
+    "li",
+    "Sends signals to the motors and grippers."
+   ],
+   [
+    "li",
+    "Watches for problems, and stops the robot if something is wrong."
+   ],
+   [
+    "h2",
+    "Feedback loops"
+   ],
+   [
+    "p",
+    "Controllers often work in a loop. They send a command, check the result with sensors, and correct any error. This cycle can run hundreds of times per second, which keeps a robot steady."
+   ],
+   [
+    "h2",
+    "Hardware and software"
+   ],
+   [
+    "p",
+    "A controller is usually a small computer or chip running software. Some tasks need a fast, simple controller close to the motors, and others need a bigger computer for planning."
+   ],
+   [
+    "h2",
+    "Safety"
+   ],
+   [
+    "p",
+    "A good controller has safety limits. It should slow or stop the robot when a person comes too close, or when a sensor reading does not make sense."
+   ],
+   [
+    "link",
+    "Next: how robots move.|/guides/how-robots-move"
+   ]
+  ]
+ },
+ "guide-how-robots-move": {
+  "title": "How robots move",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Robotics basics"
+   ],
+   [
+    "p",
+    "Robots move using actuators. An actuator turns energy, usually electricity, into motion. The most common actuator is the electric motor, but there are others."
+   ],
+   [
+    "h2",
+    "Common ways robots move"
+   ],
+   [
+    "li",
+    "Wheels and tracks: used by mobile robots on flat or rough ground."
+   ],
+   [
+    "li",
+    "Joints with motors: used by robot arms and humanoid legs."
+   ],
+   [
+    "li",
+    "Grippers: hands or claws that open and close to hold objects."
+   ],
+   [
+    "li",
+    "Linear actuators: move in a straight line, such as a piston."
+   ],
+   [
+    "h2",
+    "Why joints are hard"
+   ],
+   [
+    "p",
+    "A robot arm needs several joints working together. Each joint must be strong enough to lift its load, but light enough not to slow the arm down. Engineers choose motors and gears to balance these needs."
+   ],
+   [
+    "h2",
+    "Feedback on movement"
+   ],
+   [
+    "p",
+    "Encoders are sensors that tell the controller how far a joint has turned. The controller uses this to make sure the movement is accurate, and to stop when it reaches the right position."
+   ],
+   [
+    "h2",
+    "Energy and batteries"
+   ],
+   [
+    "p",
+    "Moving takes power. Battery size and motor choice affect how long a robot can work before it needs charging."
+   ],
+   [
+    "link",
+    "Next: what computer vision is.|/guides/what-is-computer-vision"
+   ]
+  ]
+ },
+ "guide-what-is-computer-vision": {
+  "title": "What is computer vision?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI basics"
+   ],
+   [
+    "p",
+    "Computer vision is the part of AI that helps computers understand images and video. It turns pixels into useful information, such as the position of a person, the type of an object, or the text on a sign."
+   ],
+   [
+    "h2",
+    "Common tasks"
+   ],
+   [
+    "li",
+    "Image classification: deciding what is in a picture."
+   ],
+   [
+    "li",
+    "Object detection: finding where objects are, with boxes around them."
+   ],
+   [
+    "li",
+    "Face and pose detection: finding faces, or the position of a person's arms and legs."
+   ],
+   [
+    "li",
+    "Depth estimation: working out how far away objects are."
+   ],
+   [
+    "h2",
+    "Why it matters for robots"
+   ],
+   [
+    "p",
+    "A robot that cannot see well cannot pick up the right object or avoid a person. Computer vision lets a robot find things, check them, and follow instructions like 'pick up the red box'."
+   ],
+   [
+    "h2",
+    "Lighting and noise"
+   ],
+   [
+    "p",
+    "Poor light, reflections and blur make vision harder. Good systems are trained on varied images, and tested in the places where they will work."
+   ],
+   [
+    "h2",
+    "Privacy"
+   ],
+   [
+    "p",
+    "Cameras can record people. Responsible use means telling people when cameras are in use, storing images safely, and keeping only what is needed."
+   ],
+   [
+    "link",
+    "Next: what natural language processing is.|/guides/what-is-natural-language-processing"
+   ]
+  ]
+ },
+ "guide-what-is-natural-language-processing": {
+  "title": "What is natural language processing?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI basics"
+   ],
+   [
+    "p",
+    "Natural language processing, or NLP, is the part of AI that works with human language. It helps computers read text, understand what it means, and write replies. Language is hard for machines because the same words can have different meanings, depending on context."
+   ],
+   [
+    "h2",
+    "Common NLP tasks"
+   ],
+   [
+    "li",
+    "Spam detection: deciding if a message is unwanted."
+   ],
+   [
+    "li",
+    "Translation: changing text from one language to another."
+   ],
+   [
+    "li",
+    "Summarising: shortening a long text while keeping the main points."
+   ],
+   [
+    "li",
+    "Question answering: finding the answer to a question in a text or a database."
+   ],
+   [
+    "li",
+    "Chatting: replying to a person in natural sentences."
+   ],
+   [
+    "h2",
+    "Why it is difficult"
+   ],
+   [
+    "p",
+    "Slang, spelling mistakes, mixed languages, and sarcasm all make understanding harder. A system that works well in one language may need extra training for another."
+   ],
+   [
+    "h2",
+    "Accuracy and checking"
+   ],
+   [
+    "p",
+    "NLP systems can sound fluent while being wrong. For important topics such as health or money, always check the answer with a trusted source."
+   ],
+   [
+    "link",
+    "Next: how a chatbot differs from a robot.|/guides/chatbot-vs-robot"
+   ]
+  ]
+ },
+ "guide-chatbot-vs-robot": {
+  "title": "Chatbot vs robot: what is the difference?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI basics"
+   ],
+   [
+    "p",
+    "A chatbot is software that talks with people, usually through text or voice. A robot is a physical machine that can move and act in the world. Many people mix them up, but they are different things."
+   ],
+   [
+    "h2",
+    "Key differences"
+   ],
+   [
+    "li",
+    "A chatbot lives on a computer, phone or website. A robot has a body with sensors and motors."
+   ],
+   [
+    "li",
+    "A chatbot works with words and information. A robot works with objects, space and movement."
+   ],
+   [
+    "li",
+    "A chatbot can be used from anywhere with internet. A robot must be physically near the task it does."
+   ],
+   [
+    "h2",
+    "They can work together"
+   ],
+   [
+    "p",
+    "A robot can use a chatbot to understand spoken instructions. For example, a person might say 'bring me the cup', and the chatbot part turns the words into a task for the robot."
+   ],
+   [
+    "h2",
+    "Examples on this site"
+   ],
+   [
+    "p",
+    "ORIS is the AI assistant of AKR Genesis. It is a chatbot: it answers questions in text. VECTRA UNIT 1A is the robot concept, shown as a 3D design. The two are separate."
+   ],
+   [
+    "link",
+    "Read about how AI assistants work.|/guides/what-is-an-ai-assistant"
+   ]
+  ]
+ },
+ "guide-learn-python-for-ai": {
+  "title": "How to learn Python for AI",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Learning path"
+   ],
+   [
+    "p",
+    "Python is one of the most common languages for AI and machine learning. It is easy to read, and it has many libraries that do the hard work for you. You do not need to be an expert before you start."
+   ],
+   [
+    "h2",
+    "Step 1: learn the basics"
+   ],
+   [
+    "li",
+    "Variables, numbers and text."
+   ],
+   [
+    "li",
+    "Lists and dictionaries."
+   ],
+   [
+    "li",
+    "If statements and loops."
+   ],
+   [
+    "li",
+    "Functions."
+   ],
+   [
+    "h2",
+    "Step 2: learn the data tools"
+   ],
+   [
+    "p",
+    "Learn to read and clean data in tables, using a library such as pandas. Also learn to draw simple charts with a plotting library. Most AI work starts with this step."
+   ],
+   [
+    "h2",
+    "Step 3: try a small machine learning project"
+   ],
+   [
+    "p",
+    "Start with a small dataset, such as predicting house prices from a public example set. Use a simple model first, then compare results. Write down what you changed, and what happened."
+   ],
+   [
+    "h2",
+    "Tips for beginners"
+   ],
+   [
+    "li",
+    "Practise a little every day, rather than studying for many hours once a week."
+   ],
+   [
+    "li",
+    "Read other people's code, then write your own version."
+   ],
+   [
+    "li",
+    "Ask questions when you get stuck, and explain your problem clearly."
+   ],
+   [
+    "link",
+    "Next: how to start learning AI as a beginner.|/guides/start-learning-ai-as-a-beginner"
+   ]
+  ]
+ },
+ "guide-start-learning-ai-as-a-beginner": {
+  "title": "How to start learning AI as a beginner",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Learning path"
+   ],
+   [
+    "p",
+    "AI can feel big and confusing at first. The best way to start is with small steps, one topic at a time, and a little practice every week."
+   ],
+   [
+    "h2",
+    "A simple path"
+   ],
+   [
+    "li",
+    "Learn what AI is, and the difference between AI, machine learning and deep learning."
+   ],
+   [
+    "li",
+    "Learn basic Python, as explained in the Python guide."
+   ],
+   [
+    "li",
+    "Learn basic maths: fractions, averages, and simple graphs."
+   ],
+   [
+    "li",
+    "Build one small project, such as a simple image classifier or a spam filter."
+   ],
+   [
+    "li",
+    "Share what you built, and ask for feedback."
+   ],
+   [
+    "h2",
+    "Free ways to learn"
+   ],
+   [
+    "p",
+    "Many universities and online platforms offer free introductory courses. Look for courses with exercises, and try each exercise yourself before reading the answer."
+   ],
+   [
+    "h2",
+    "Common mistakes"
+   ],
+   [
+    "li",
+    "Trying to learn everything at once."
+   ],
+   [
+    "li",
+    "Only watching videos without writing code."
+   ],
+   [
+    "li",
+    "Skipping the basics of data."
+   ],
+   [
+    "h2",
+    "Keep a learning log"
+   ],
+   [
+    "p",
+    "Write down what you learned each week, and what confused you. Looking back at your log shows your progress, and helps you plan the next step."
+   ],
+   [
+    "link",
+    "Next: careers in robotics.|/guides/careers-in-robotics"
+   ]
+  ]
+ },
+ "guide-careers-in-robotics": {
+  "title": "Careers in robotics",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Careers"
+   ],
+   [
+    "p",
+    "Robotics combines mechanical engineering, electronics, software and AI. People in the field build, test and maintain robots for factories, hospitals, research labs and homes."
+   ],
+   [
+    "h2",
+    "Common roles"
+   ],
+   [
+    "li",
+    "Mechanical engineer: designs the body, joints and gears."
+   ],
+   [
+    "li",
+    "Electronics engineer: builds the circuits, sensors and power systems."
+   ],
+   [
+    "li",
+    "Software engineer: writes the controller and the planning code."
+   ],
+   [
+    "li",
+    "Test engineer: checks that a robot works safely and reliably."
+   ],
+   [
+    "li",
+    "Technician: assembles, repairs and maintains robots."
+   ],
+   [
+    "h2",
+    "Skills that help"
+   ],
+   [
+    "li",
+    "Maths, especially algebra and geometry."
+   ],
+   [
+    "li",
+    "Programming, usually Python or C++."
+   ],
+   [
+    "li",
+    "Hands-on practice with circuits, motors and tools."
+   ],
+   [
+    "li",
+    "Clear writing and teamwork."
+   ],
+   [
+    "h2",
+    "How to start"
+   ],
+   [
+    "p",
+    "Build small projects, such as a line-following robot or a robot arm kit. Join a club or competition if you can. Keep a portfolio of your projects, with photos and notes."
+   ],
+   [
+    "link",
+    "Next: careers in AI.|/guides/careers-in-ai"
+   ]
+  ]
+ },
+ "guide-careers-in-ai": {
+  "title": "Careers in AI",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Careers"
+   ],
+   [
+    "p",
+    "AI careers range from research and engineering to product work, data analysis and teaching. You do not need to start as an expert. Many people build their skills step by step."
+   ],
+   [
+    "h2",
+    "Common roles"
+   ],
+   [
+    "li",
+    "Data analyst: cleans and explains data, often with charts and reports."
+   ],
+   [
+    "li",
+    "Machine learning engineer: builds and deploys AI models."
+   ],
+   [
+    "li",
+    "Research scientist: studies new methods and tests ideas."
+   ],
+   [
+    "li",
+    "AI product manager: decides what an AI feature should do for users."
+   ],
+   [
+    "li",
+    "AI ethics or policy specialist: checks that AI is fair, safe and lawful."
+   ],
+   [
+    "h2",
+    "Skills employers often look for"
+   ],
+   [
+    "li",
+    "Python and data handling."
+   ],
+   [
+    "li",
+    "Understanding of machine learning basics."
+   ],
+   [
+    "li",
+    "Clear communication with people who are not experts."
+   ],
+   [
+    "li",
+    "Honest testing and checking of results."
+   ],
+   [
+    "h2",
+    "Build a portfolio"
+   ],
+   [
+    "p",
+    "A portfolio of small, well-explained projects often matters more than a long list of courses. Show what problem you solved, how you tested it, and what you would improve."
+   ],
+   [
+    "link",
+    "Next: what an AI assistant is.|/guides/what-is-an-ai-assistant"
+   ]
+  ]
+ },
+ "guide-what-is-an-ai-assistant": {
+  "title": "What is an AI assistant?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI basics"
+   ],
+   [
+    "p",
+    "An AI assistant is a program that helps you with tasks by understanding your words and giving useful replies. It can answer questions, explain ideas, help with writing, or help you learn."
+   ],
+   [
+    "h2",
+    "What a good assistant does"
+   ],
+   [
+    "li",
+    "Explains its reasoning, not only the answer."
+   ],
+   [
+    "li",
+    "Says when it is not sure."
+   ],
+   [
+    "li",
+    "Asks for missing information when a request is unclear."
+   ],
+   [
+    "li",
+    "Keeps your private information safe."
+   ],
+   [
+    "h2",
+    "Using an assistant well"
+   ],
+   [
+    "li",
+    "Ask clear questions, and say what you need."
+   ],
+   [
+    "li",
+    "Give the level you are at, such as beginner or school."
+   ],
+   [
+    "li",
+    "Check important facts, especially on health, money and law."
+   ],
+   [
+    "h2",
+    "An example"
+   ],
+   [
+    "p",
+    "ORIS is the AI assistant of AKR Genesis. It can explain topics, help with maths and science, help with writing and programming, and answer everyday questions. You can read the ORIS user guide on the website for tips on asking good questions."
+   ],
+   [
+    "link",
+    "Read the ORIS user guide.|/oris/help"
+   ],
+   [
+    "link",
+    "Next: AI in schools.|/guides/ai-in-schools"
+   ]
+  ]
+ },
+ "guide-ai-in-schools": {
+  "title": "How AI is used in schools",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI in everyday life"
+   ],
+   [
+    "p",
+    "AI is starting to appear in schools, in tools that help students learn and teachers plan lessons. Used well, it can save time and explain ideas in new ways. Used badly, it can make students depend on answers instead of thinking."
+   ],
+   [
+    "h2",
+    "Helpful uses"
+   ],
+   [
+    "li",
+    "Explaining a hard topic in simpler words, with examples."
+   ],
+   [
+    "li",
+    "Giving practice questions, and checking the steps."
+   ],
+   [
+    "li",
+    "Helping with language learning and spelling."
+   ],
+   [
+    "li",
+    "Helping teachers prepare materials faster."
+   ],
+   [
+    "h2",
+    "Risks to watch for"
+   ],
+   [
+    "li",
+    "Copying answers without understanding them."
+   ],
+   [
+    "li",
+    "Wrong or invented facts."
+   ],
+   [
+    "li",
+    "Sharing personal information with a tool that is not safe."
+   ],
+   [
+    "h2",
+    "A good habit"
+   ],
+   [
+    "p",
+    "Ask the AI to show its steps, then try the problem yourself. If you cannot follow the steps, ask again in a different way, or ask a teacher."
+   ],
+   [
+    "link",
+    "Next: AI in healthcare.|/guides/ai-in-healthcare"
+   ]
+  ]
+ },
+ "guide-ai-in-healthcare": {
+  "title": "How AI is used in healthcare",
+  "blocks": [
+   [
+    "meta",
+    "Guide · AI in everyday life"
+   ],
+   [
+    "p",
+    "AI is used in some areas of healthcare, such as helping to read medical images, organising records, and finding patterns in large studies. It supports doctors and nurses. It does not replace them."
+   ],
+   [
+    "h2",
+    "Where it is used"
+   ],
+   [
+    "li",
+    "Helping to spot possible problems in scans, for a doctor to check."
+   ],
+   [
+    "li",
+    "Managing appointments and paperwork."
+   ],
+   [
+    "li",
+    "Finding patterns in research data."
+   ],
+   [
+    "h2",
+    "Why doctors must stay in charge"
+   ],
+   [
+    "p",
+    "AI can be wrong, and it may not work the same for every group of patients. A trained doctor must check results and make the final decision."
+   ],
+   [
+    "h2",
+    "Your privacy"
+   ],
+   [
+    "p",
+    "Health information is very private. Before you share it with any app or service, check who stores it, and what they do with it."
+   ],
+   [
+    "h2",
+    "If you have a health question"
+   ],
+   [
+    "p",
+    "Do not rely on a chatbot for medical decisions. Talk to a doctor, pharmacist or nurse. In an emergency, contact local emergency services."
+   ],
+   [
+    "link",
+    "Next: common myths about robots.|/guides/common-myths-about-robots"
+   ]
+  ]
+ },
+ "guide-common-myths-about-robots": {
+  "title": "Common myths about robots",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Robotics basics"
+   ],
+   [
+    "p",
+    "Robots appear often in films and the news, and this can create wrong ideas. Here are some common myths, and the facts behind them."
+   ],
+   [
+    "h2",
+    "Myth 1: Robots can do anything people can do"
+   ],
+   [
+    "p",
+    "Most robots do one task well, in one kind of place. Doing many tasks in messy, real places is still very hard."
+   ],
+   [
+    "h2",
+    "Myth 2: Robots think like humans"
+   ],
+   [
+    "p",
+    "Robots follow programs and models. They do not have feelings or understanding in the human sense, even when they seem friendly."
+   ],
+   [
+    "h2",
+    "Myth 3: All AI is a robot"
+   ],
+   [
+    "p",
+    "Most AI is software with no body. A chatbot or a search tool is AI, but it is not a robot."
+   ],
+   [
+    "h2",
+    "Myth 4: Robots will take every job overnight"
+   ],
+   [
+    "p",
+    "Robots change tasks more often than they replace whole jobs. Many jobs change, and new jobs appear."
+   ],
+   [
+    "h2",
+    "Myth 5: Robots are always safe"
+   ],
+   [
+    "p",
+    "Robots can cause injury if they are badly designed or used. Safety depends on design, testing, and people following rules."
+   ],
+   [
+    "link",
+    "Next: what AI ethics is.|/guides/what-is-ai-ethics"
+   ]
+  ]
+ },
+ "guide-what-is-ai-ethics": {
+  "title": "What is AI ethics?",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Responsible AI"
+   ],
+   [
+    "p",
+    "AI ethics is the study and practice of making AI systems fair, safe, honest and respectful of people. It asks not only 'can we build this?' but 'should we, and how?'"
+   ],
+   [
+    "h2",
+    "Main ideas"
+   ],
+   [
+    "li",
+    "Fairness: the system should not treat groups of people unfairly."
+   ],
+   [
+    "li",
+    "Privacy: personal information should be protected and used only for good reason."
+   ],
+   [
+    "li",
+    "Transparency: people should know when they are using AI, and roughly how it works."
+   ],
+   [
+    "li",
+    "Accountability: a person or company must be responsible for what the system does."
+   ],
+   [
+    "li",
+    "Safety: the system should be tested, and stopped when it fails."
+   ],
+   [
+    "h2",
+    "Why it is hard"
+   ],
+   [
+    "p",
+    "Fairness can mean different things to different people. Good ethics needs honest discussion, testing with real users, and rules that can be checked."
+   ],
+   [
+    "h2",
+    "What you can do"
+   ],
+   [
+    "p",
+    "Ask where your data goes. Question results that seem unfair. Check important answers with other sources."
+   ],
+   [
+    "link",
+    "Next: safety rules for robots.|/guides/robot-safety-rules"
+   ]
+  ]
+ },
+ "guide-robot-safety-rules": {
+  "title": "Safety rules when working near robots",
+  "blocks": [
+   [
+    "meta",
+    "Guide · Safety"
+   ],
+   [
+    "p",
+    "Robots can move quickly and with great force. Safe work around them means planning, clear rules, and respect for the machine's limits. These rules are general guidance, and each workplace has its own safety rules that you must follow."
+   ],
+   [
+    "h2",
+    "Basic rules"
+   ],
+   [
+    "li",
+    "Know where the emergency stop is, and how to use it."
+   ],
+   [
+    "li",
+    "Never enter the robot's work area while it is powered on, unless the system is designed for it and you are trained."
+   ],
+   [
+    "li",
+    "Keep clear of the robot's reach and its moving parts."
+   ],
+   [
+    "li",
+    "Lock out power before repairing or cleaning a robot."
+   ],
+   [
+    "li",
+    "Use the protective equipment your workplace requires."
+   ],
+   [
+    "h2",
+    "For learners and hobbyists"
+   ],
+   [
+    "li",
+    "Start with low-power kits, and check every wire before you switch on."
+   ],
+   [
+    "li",
+    "Keep batteries in safe, cool places, and follow the charger's instructions."
+   ],
+   [
+    "li",
+    "Ask an adult or a trained teacher to help with high-power projects."
+   ],
+   [
+    "h2",
+    "Safety is designed in"
+   ],
+   [
+    "p",
+    "Good robots have speed limits, force limits, and sensors that stop motion when a person is close. Testing these features is part of every responsible project."
+   ],
+   [
+    "link",
+    "Back to the guides.|/guides"
    ]
   ]
  }
