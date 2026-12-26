@@ -54,6 +54,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
       <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="oc-modal">
         <div className="oc-mhead"><h2>{title}</h2><button onClick={onClose} aria-label="Close" className="oc-x">✕</button></div>
         {children}
+        <button type="button" className="oc-back" onClick={onClose}>← Back to chat</button>
       </div>
     </div>
   );
