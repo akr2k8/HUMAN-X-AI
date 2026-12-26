@@ -164,6 +164,7 @@ function Chat() {
           </div>
         )}
         <button onClick={() => { setDlg('settings'); setSide(false); }}><Ic n="gear" />Settings</button>
+        <a href="/oris/help"><Ic n="help" />ORIS User Guide</a>
         <a href={SUPPORT}><Ic n="help" />Help &amp; Support</a>
       </nav>
       <div className="oc-foot">
