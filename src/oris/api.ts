@@ -33,6 +33,11 @@ export async function streamChat(history: { role: Role; content: string }[], onT
     if ((e as Error).name === 'AbortError') throw e;
     throw new ChatError('No internet connection, or ORIS is not reachable. Please check and try again.', 'network');
   }
+  // The server counts today's messages and sends used/limit back in headers. Show them as-is.
+  const used = Number(res.headers.get('x-used')), limit = Number(res.headers.get('x-limit'));
+  if (res.ok && Number.isFinite(used) && used > 0 && Number.isFinite(limit) && limit > 0) {
+    window.dispatchEvent(new CustomEvent('oris-usage', { detail: { used, limit } }));
+  }
   if (!res.ok) {
     let m = 'ORIS could not answer right now. Please try again.', c = 'failed';
     try { const j = await res.json(); m = j.message || m; c = j.error || c; } catch { /* not json */ }
