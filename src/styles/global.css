@@ -96,7 +96,9 @@ button:not(:disabled):hover, a.lit:hover, .mo:hover, .mr:hover, .rs-btn:hover, .
 @media (prefers-reduced-motion: reduce) { .oa-light i, .oa-mark img, .oa-ring { animation: none !important; } .oa-card, .oa-btn { transition: none; } }
 /* ORIS User Guide */
 .oh { min-height: 100dvh; background: #fbf8f1; color: #1d2230; padding: 24px max(18px, calc((100% - 760px) / 2)) 64px; font-family: Inter, sans-serif; line-height: 1.65; }
-.oh-back { color: #8a4a00; text-decoration: none; font-weight: 600; }
+.oh-backs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.oh-btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 999px; border: 1px solid #d9b25f; background: #fffaf0; color: #8a4a00; text-decoration: none; font-weight: 600; font-size: 15px; }
+.oh .oh-btn-main { background: linear-gradient(120deg,#1d2230,#2a3142); color: #f5e6c0; border-color: #1d2230; }
 .oh-kicker { margin: 28px 0 6px; font-size: 11px; letter-spacing: .24em; color: #b57a1e; }
 .oh h1 { margin: 0 0 10px; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; }
 .oh-lead { margin: 0 0 18px; color: #4b5263; }
@@ -104,8 +106,9 @@ button:not(:disabled):hover, a.lit:hover, .mo:hover, .mr:hover, .rs-btn:hover, .
 .oh-nav a { padding: 8px 14px; border-radius: 999px; border: 1px solid #e3d6bf; color: #5a3a00; text-decoration: none; font-size: 14px; background: #fffaf0; }
 .oh a { color: #8a4a00; }
 .oh-foot { color: #6b7280; }
-.oh-sec { padding: 22px 0; border-top: 1px solid #ece6da; scroll-margin-top: 16px; }
-.oh-sec h2 { margin: 0 0 8px; font-size: 20px; }
+.oh-sec { margin: 0 0 18px; padding: 22px 22px 20px; border: 1px solid #e6dcc8; border-left: 4px solid #d9b25f; border-radius: 18px; background: #fffdf8; box-shadow: 0 6px 18px rgba(60,40,10,.06); scroll-margin-top: 16px; }
+.oh-sec.on { border-left-color: #b57a1e; }
+.oh-sec h2 { margin: 0 0 10px; font-size: 21px; color: #1d2230; }
 .oh-sec p { margin: 0 0 10px; }
 .oh-prompts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
 .oh-prompts code { display: block; padding: 10px 12px; border-radius: 12px; background: #f6f1e6; font-family: inherit; font-size: 14px; }
