@@ -124,9 +124,10 @@ export default function Intro({ onFinish, leaving = false }: { onFinish: () => v
         <button
           onClick={onFinish}
           data-skip
-          className="absolute right-4 top-4 rounded-full border border-white/50 bg-black/60 px-5 py-2 text-xs tracking-[0.3em] text-white backdrop-blur hover:border-gold hover:text-gold"
+          className="intro-skip absolute right-4 top-4 rounded-full border border-gold/70 bg-void/70 px-5 py-2 font-display text-xs tracking-[0.3em] text-gold backdrop-blur transition hover:bg-gold hover:text-void"
         >
-          SKIP
+          <span className="intro-skip-glow" aria-hidden="true" />
+          <span className="relative">SKIP ›</span>
         </button>
       )}
     </div>
