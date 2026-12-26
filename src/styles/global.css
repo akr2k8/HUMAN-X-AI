@@ -14,3 +14,40 @@ body {
     transition: none !important;
   }
 }
+
+/* ---- Light borders and sparks on every button (all pages) ---- */
+@property --lit-a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+button:not(:disabled), a.lit, .mo, .mr, .rs-btn, .lg-google, .sh-cta a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease, filter .35s ease;
+}
+button:not(:disabled)::after, a.lit::after, .mo::after, .mr::after, .rs-btn::after, .lg-google::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--lit-a), transparent 0deg, rgba(255,214,140,.95) 40deg, transparent 90deg, transparent 220deg, rgba(120,230,240,.9) 260deg, transparent 300deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .0;
+  transition: opacity .5s ease;
+  animation: lit-spin 5s linear infinite;
+}
+button:not(:disabled):hover::after, a.lit:hover::after, .mo:hover::after, .mr:hover::after, .rs-btn:hover::after, .lg-google:hover::after,
+button:not(:disabled):focus-visible::after, a.lit:focus-visible::after { opacity: 1; }
+button:not(:disabled):active, a.lit:active, .mo:active, .mr:active, .rs-btn:active, .lg-google:active { transform: scale(.975); }
+button:not(:disabled):hover, a.lit:hover, .mo:hover, .mr:hover, .rs-btn:hover, .lg-google:hover { box-shadow: 0 0 0 1px rgba(255,214,140,.25), 0 10px 30px rgba(255,190,90,.18); }
+.lit-spark { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; pointer-events: none; z-index: 5; animation: lit-burst .75s cubic-bezier(.15,.7,.2,1) forwards; overflow: visible; }
+.lit-spark line { stroke: #ffe2a6; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 26; stroke-dashoffset: 26; filter: drop-shadow(0 0 4px rgba(255,200,120,.9)); animation: lit-line .6s ease-out forwards; }
+@keyframes lit-spin { to { --lit-a: 360deg; } }
+@keyframes lit-line { 0% { stroke-dashoffset: 26; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes lit-burst { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  button::after, a.lit::after, .mo::after, .mr::after, .rs-btn::after, .lg-google::after { animation: none; }
+  .lit-spark { display: none; }
+}

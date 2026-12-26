@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { AuthProvider } from './hooks/useAuth';
 import './styles/global.css';
+import { initLightFx } from './lib/lightfx';
+
+initLightFx();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
