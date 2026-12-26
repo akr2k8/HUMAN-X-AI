@@ -1,3 +1,4 @@
+import OrisAbout from '../oris/OrisAbout';
 import SiteNav, { NAV } from './SiteNav';
 import SiteHome from './SiteHome';
 import SiteFooter from './SiteFooter';
@@ -13,6 +14,7 @@ const Research = lazy(() => import('../research/Research'));
 export default function Site() {
   const path = usePath();
   const page = NAV.find(([, to]) => to === path);
+  if (path === '/oris/about') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisAbout /></Suspense>;
   if (path === '/oris' || path === '/login') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
   const vectra = path === '/vectra';
   return (
