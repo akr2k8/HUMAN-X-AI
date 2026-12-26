@@ -150,6 +150,7 @@ function Chat() {
       </Link>
       <nav className="oc-nav">
         <button onClick={newChat} disabled={drawing} className="oc-new"><span className="ico"><Ic n="spark" s={20} /></span>New Conversation<Ic n="plus" s={20} /></button>
+        <button onClick={() => setSide(false)} className="oc-back-chat">← Back to chat</button>
         <button onClick={() => { setDlg('features'); setSide(false); }}><Ic n="grid" />Explore Features</button>
         <button onClick={() => setHist(!hist)} aria-expanded={hist}><Ic n="clock" />My History<i className="car">{hist ? '⌃' : '⌄'}</i></button>
         {hist && (
