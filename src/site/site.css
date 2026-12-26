@@ -303,9 +303,3 @@
 @keyframes mr-pulse { 0%,100% { transform: scale(.7); opacity: .45; } 50% { transform: scale(1.35); opacity: 1; } }
 @keyframes mr-glow { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mr::before, .mr::after, .mr-ico i { animation: none !important; } }
-
-/* Polish: calm hover lift on the "Who we are" cards and a smooth picture layer */
-.sh-vis img { will-change: transform; transition: transform .2s linear; }
-.ab-field.rv { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; }
-.ab-field.rv.in:hover { box-shadow: 0 20px 44px rgba(30,36,52,.14); transform: translateY(-3px); }
-@media (prefers-reduced-motion: reduce) { .sh-vis img { transform: none !important; transition: none; } .ab-field.rv.in:hover { transform: none; } }

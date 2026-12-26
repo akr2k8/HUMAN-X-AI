@@ -95,13 +95,15 @@ button:not(:disabled):hover, a.lit:hover, .mo:hover, .mr:hover, .rs-btn:hover, .
 .oa-foot { padding: 40px 20px 56px; text-align: center; font-size: 13px; color: #6b7388; }
 @media (prefers-reduced-motion: reduce) { .oa-light i, .oa-mark img, .oa-ring { animation: none !important; } .oa-card, .oa-btn { transition: none; } }
 /* ORIS User Guide */
-.oh { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; color: #1d2230; font-family: Inter, sans-serif; line-height: 1.65; }
+.oh { min-height: 100dvh; background: #fbf8f1; color: #1d2230; padding: 24px max(18px, calc((100% - 760px) / 2)) 64px; font-family: Inter, sans-serif; line-height: 1.65; }
 .oh-back { color: #8a4a00; text-decoration: none; font-weight: 600; }
 .oh-kicker { margin: 28px 0 6px; font-size: 11px; letter-spacing: .24em; color: #b57a1e; }
 .oh h1 { margin: 0 0 10px; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; }
 .oh-lead { margin: 0 0 18px; color: #4b5263; }
 .oh-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .oh-nav a { padding: 8px 14px; border-radius: 999px; border: 1px solid #e3d6bf; color: #5a3a00; text-decoration: none; font-size: 14px; background: #fffaf0; }
+.oh a { color: #8a4a00; }
+.oh-foot { color: #6b7280; }
 .oh-sec { padding: 22px 0; border-top: 1px solid #ece6da; scroll-margin-top: 16px; }
 .oh-sec h2 { margin: 0 0 8px; font-size: 20px; }
 .oh-sec p { margin: 0 0 10px; }
