@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from '../site/router';
 
 // ORIS User Guide. Only what ORIS does today. Future plans are marked as not available yet.
 const SECTIONS: { id: string; title: string; body: string[]; prompts?: string[] }[] = [
@@ -64,7 +65,10 @@ export default function OrisHelp() {
   return (
     <main className="oh">
       <header className="oh-head">
-        <a href="/oris" className="oh-back">← Back to ORIS</a>
+        <div className="oh-backs">
+          <a href="/oris" className="oh-btn oh-btn-main">← Back to ORIS</a>
+          <Link to="/" className="oh-btn">← Back to home</Link>
+        </div>
         <p className="oh-kicker">ORIS USER GUIDE</p>
         <h1>How to use ORIS</h1>
         <p className="oh-lead">Ask in your own words. ORIS explains its reasoning, and says when it is not sure.</p>
