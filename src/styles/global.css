@@ -94,6 +94,20 @@ button:not(:disabled):hover, a.lit:hover, .mo:hover, .mr:hover, .rs-btn:hover, .
 .oa-chips li { padding: 9px 16px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.22); color: #aeb6c7; font-size: 14px; }
 .oa-foot { padding: 40px 20px 56px; text-align: center; font-size: 13px; color: #6b7388; }
 @media (prefers-reduced-motion: reduce) { .oa-light i, .oa-mark img, .oa-ring { animation: none !important; } .oa-card, .oa-btn { transition: none; } }
+/* ORIS User Guide */
+.oh { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; color: #1d2230; font-family: Inter, sans-serif; line-height: 1.65; }
+.oh-back { color: #8a4a00; text-decoration: none; font-weight: 600; }
+.oh-kicker { margin: 28px 0 6px; font-size: 11px; letter-spacing: .24em; color: #b57a1e; }
+.oh h1 { margin: 0 0 10px; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; }
+.oh-lead { margin: 0 0 18px; color: #4b5263; }
+.oh-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.oh-nav a { padding: 8px 14px; border-radius: 999px; border: 1px solid #e3d6bf; color: #5a3a00; text-decoration: none; font-size: 14px; background: #fffaf0; }
+.oh-sec { padding: 22px 0; border-top: 1px solid #ece6da; scroll-margin-top: 16px; }
+.oh-sec h2 { margin: 0 0 8px; font-size: 20px; }
+.oh-sec p { margin: 0 0 10px; }
+.oh-prompts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.oh-prompts code { display: block; padding: 10px 12px; border-radius: 12px; background: #f6f1e6; font-family: inherit; font-size: 14px; }
+.oh-foot { margin-top: 36px; font-size: 13px; color: #6b7280; text-align: center; }
 /* Phones have no hover, so the light also shows while the button is pressed */
 button:not(:disabled):active::after, a.lit:active::after, .mo:active::after, .mr:active::after, .rs-btn:active::after, .lg-google:active::after { opacity: 1; }
 .lit-spark { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
