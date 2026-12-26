@@ -1031,7 +1031,7 @@
  "guide-what-is-robotics": {
   "title": "What is robotics?",
   "blocks": [
-   ["img", "/research/art/guide-robotics.jpg|Robot hands reaching toward a glowing AI network"],
+   ["img", "/research/art/guide-robotics-workshop.jpg|Engineers testing a humanoid robot in a workshop"],
    [
     "meta",
     "Guide · Robotics basics"

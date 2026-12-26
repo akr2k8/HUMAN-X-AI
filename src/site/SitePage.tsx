@@ -20,6 +20,16 @@ function Text({ s }: { s: string }) {
   return <>{parts.map((p, i) => (i % 2 ? <a key={i} href={`mailto:${p}`}>{p}</a> : p))}</>;
 }
 
+// Back buttons on every guide page, at the top and the bottom.
+function GuideBack() {
+  return (
+    <nav className="sp-backs" aria-label="Guide navigation">
+      <Link to="/guides" className="sp-btn sp-btn-main">← Back to guides</Link>
+      <Link to="/" className="sp-btn">← Back to home</Link>
+    </nav>
+  );
+}
+
 export default function SitePage({ path, title }: { path: string; title: string }) {
   const page = PAGES[KEY[path]];
   if (!page) {
@@ -46,8 +56,10 @@ export default function SitePage({ path, title }: { path: string; title: string 
   flush(9999);
   return (
     <section className="sp"><div className="sp-in">
+      {path.startsWith('/guides/') && <GuideBack />}
       <h1>{page.title}</h1>
       {out}
+      {path.startsWith('/guides/') && <GuideBack />}
     </div></section>
   );
 }
