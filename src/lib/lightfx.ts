@@ -15,7 +15,7 @@ function burst(target: HTMLElement, x: number, y: number) {
   svg.style.top = `${y}px`;
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2 + Math.random() * 0.4;
-    const len = 9 + Math.random() * 12;
+    const len = 14 + Math.random() * 18;
     const l = document.createElementNS(NS, 'line');
     l.setAttribute('x1', '0');
     l.setAttribute('y1', '0');
