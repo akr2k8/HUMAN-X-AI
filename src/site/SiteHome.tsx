@@ -90,14 +90,15 @@ export default function SiteHome() {
                 <span className="ab-open">Open 3D model <span aria-hidden="true">→</span></span>
               </div>
             </Link>
-            <article className="ab-field ai rv">
+            <Link to="/oris/about" className="ab-field ai ab-link rv" aria-label="Open the ORIS page: what it does and how to use it">
               <div className="ab-orb"><img src="/site/oris-mark.webp" alt="ORIS logo" width="640" height="640" loading="lazy" decoding="async" /></div>
               <div>
                 <p className="ab-eyebrow">Artificial Intelligence</p>
                 <h3>ORIS</h3>
                 <p>Our first AI assistant. It is an early version that we keep testing and improving.</p>
+                <span className="ab-open">Explore ORIS <span aria-hidden="true">→</span></span>
               </div>
-            </article>
+            </Link>
           </div>
 
           <div className="ab-cols">
