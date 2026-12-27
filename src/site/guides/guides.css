@@ -162,3 +162,7 @@
 .gh-art3d { position: absolute; top: 4px; right: 4px; width: 46%; aspect-ratio: 1 / 1; pointer-events: none; z-index: 0; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
 .gh-art3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
 @media (max-width: 560px) { .gh-art3d { width: 40%; top: 6px; } }
+
+/* Guide pages: full-page 3D backdrop (glowing dots and DNA helices) */
+.guide-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.guide-backdrop canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
