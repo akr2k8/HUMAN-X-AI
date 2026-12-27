@@ -127,7 +127,7 @@ button:not(:disabled):active::after, a.lit:active::after, .mo:active::after, .mr
 @media (prefers-reduced-motion: reduce) { .intro-skip, .intro-skip-glow { animation: none; } }
 
 /* Full-page 3D backdrop (site pages only; ORIS and login are excluded) */
-.site-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .85; }
+.site-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .85; transition: opacity .3s linear; }
 .site > header, .site > main, .site > footer { position: relative; z-index: 1; }
 /* Home motion: scroll bar, letter reveal, keyword strip, 3D tilt cards */
 .scrollbar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, #d9b25f, #82ff78, #d9b25f); transform-origin: 0 50%; pointer-events: none; }
@@ -171,3 +171,5 @@ html { background: #dfe3ea; }
 .ss-body { font-size: clamp(16px,1.4vw,20px); color: #3d4352; margin: 0; }
 @media (max-width: 760px) { .ss-stick { grid-template-columns: 1fr; } .ss-stages { grid-column: 1; } .ss-canvas { opacity: .6; } }
 @media (prefers-reduced-motion: reduce) { .ss { height: auto; } .ss-stick { position: relative; height: auto; display: block; padding: 60px 0; } .ss-canvas { display: none; } .ss-stages { min-height: 0; } .ss-stage { position: relative; opacity: 1; transform: none; top: auto; margin-bottom: 40px; } }
+/* Let the blurred hero backdrop bleed past its panel edge (no hard rectangle) */
+@media (min-aspect-ratio: 1/1) { .sh-vis { overflow: visible; } }

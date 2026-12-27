@@ -91,7 +91,13 @@ export default function SiteBackdrop() {
     let raf = 0;
     const loop = (now: number) => { draw(now); raf = requestAnimationFrame(loop); };
     const start = () => { cancelAnimationFrame(raf); if (!reduce && !document.hidden) raf = requestAnimationFrame(loop); };
-    const onScroll = () => { if (reduce) draw(performance.now()); };
+    // Fade the backdrop back while the hero is in view, so the hero copy stays clear.
+    const fade = () => {
+      const f = Math.min(1, window.scrollY / (window.innerHeight * 0.7));
+      canvas.style.opacity = String(0.25 + 0.6 * f);
+    };
+    const onScroll = () => { fade(); if (reduce) draw(performance.now()); };
+    fade();
 
     size();
     window.addEventListener('resize', size);
