@@ -3,7 +3,7 @@ import { Link } from '../router';
 import { ARTS, CATS, pad, setPageMeta, useReveal } from './shared';
 import DotField from '../fx/DotField';
 import './guides.css';
-import SiteBackdrop from '../fx/SiteBackdrop';
+import GuideBackdrop from '../fx/GuideBackdrop';
 import CardArt from './CardArt';
 
 const OLDER = [
@@ -29,7 +29,7 @@ export default function GuideHub() {
 
   return (
     <div className="gh">
-      <SiteBackdrop />
+      <GuideBackdrop />
       <section className="gh-hero">
         <div className="gh-grid" aria-hidden="true" />
         <div className="gh-beam" aria-hidden="true" />
