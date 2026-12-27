@@ -309,10 +309,10 @@
 @keyframes mr-glow { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mr::before, .mr::after, .mr-ico i { animation: none !important; } }
 
-/* About page 3D scene: full width, no frame, nothing clipped */
-.about-scene { position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(340px, 62vh, 620px); overflow: visible; pointer-events: none; }
-.about-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
-
-/* Contact page 3D scene: full width, no frame, nothing clipped */
-.contact-scene { position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(340px, 62vh, 620px); overflow: visible; pointer-events: none; }
-.contact-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+/* About page: picture hero and heading icons (from the mockup); soft edges, no box */
+.sp-hero-art { margin: 0 0 8px; text-align: center; }
+.sp-hero-art img { display: block; width: min(560px, 100%); height: auto; margin: 0 auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
+.sp-h2-icon { display: flex; align-items: center; gap: 12px; }
+.sp-h2-icon img { width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; }
+/* About hero picture: oval fade so no rectangle edge shows */
+.sp-hero-art img { -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 55%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
