@@ -1,6 +1,7 @@
 import data from './pages.json';
 import { Link } from './router';
 import AboutScene from './fx/AboutScene';
+import ContactScene from './fx/ContactScene';
 
 type Block = [string, string];
 const PAGES = data as unknown as Record<string, { title: string; blocks: Block[] }>;
@@ -60,6 +61,7 @@ export default function SitePage({ path, title }: { path: string; title: string 
   return (
     <section className="sp"><div className="sp-in">
       {key === 'about' && <AboutScene />}
+      {key === 'contact' && <ContactScene />}
       {path.startsWith('/guides/') && <GuideBack />}
       <h1>{page.title}</h1>
       {out}
