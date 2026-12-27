@@ -312,3 +312,7 @@
 /* About page 3D scene: full width, no frame, nothing clipped */
 .about-scene { position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(340px, 62vh, 620px); overflow: visible; pointer-events: none; }
 .about-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+
+/* Contact page 3D scene: full width, no frame, nothing clipped */
+.contact-scene { position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(340px, 62vh, 620px); overflow: visible; pointer-events: none; }
+.contact-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
