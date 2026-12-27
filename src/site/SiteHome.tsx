@@ -1,3 +1,4 @@
+import ScrollStory from './fx/ScrollStory';
 import { useEffect, useRef } from 'react';
 import { Link } from './router';
 
@@ -52,6 +53,8 @@ export default function SiteHome() {
           <i className="sh-sweep" />
         </div>
       </section>
+
+      <ScrollStory />
 
       <section className="ab" id="about" ref={about} aria-labelledby="ab-title">
         <div className="ab-in">
