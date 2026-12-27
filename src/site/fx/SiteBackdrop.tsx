@@ -6,6 +6,22 @@ import * as THREE from 'three';
 // and is a still frame for reduced-motion users. If WebGL is missing, it renders nothing.
 const COUNT = 2600;
 
+// Soft round glow sprite, so each point is a light, not a square.
+function glowTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  if (g) {
+    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.25, 'rgba(255,255,255,0.7)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+  }
+  return new THREE.CanvasTexture(c);
+}
+
 function shapes(): Float32Array[] {
   const sphere = new Float32Array(COUNT * 3);
   const ring = new Float32Array(COUNT * 3);
@@ -46,9 +62,10 @@ export default function SiteBackdrop() {
     const shapeSets = shapes();
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(shapeSets[0]), 3));
+    const sprite = glowTexture();
     const material = new THREE.PointsMaterial({
-      size: 0.07, color: 0x1f9e4a, transparent: true, opacity: 0.85,
-      blending: THREE.NormalBlending, depthWrite: false,
+      size: 0.16, map: sprite, color: 0x1f9e4a, transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true,
     });
     const points = new THREE.Points(geometry, material);
     scene.add(points);
@@ -111,7 +128,7 @@ export default function SiteBackdrop() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('resize', size);
-      geometry.dispose(); material.dispose(); renderer.dispose();
+      geometry.dispose(); material.dispose(); sprite.dispose(); renderer.dispose();
     };
   }, []);
 
