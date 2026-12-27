@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../router';
 import { ARTS, CATS, pad, setPageMeta, useReveal } from './shared';
+import DotField from '../fx/DotField';
 import './guides.css';
 import SiteBackdrop from '../fx/SiteBackdrop';
 
@@ -31,6 +32,7 @@ export default function GuideHub() {
       <section className="gh-hero">
         <div className="gh-grid" aria-hidden="true" />
         <div className="gh-beam" aria-hidden="true" />
+        <DotField />
         <i className="gh-orb a" aria-hidden="true" /><i className="gh-orb b" aria-hidden="true" />
         <div className="gh-hero-in">
           <p className="gh-kicker rv-g">AKR GENESIS KNOWLEDGE HUB</p>

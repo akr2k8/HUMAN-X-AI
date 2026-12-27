@@ -1,5 +1,6 @@
 import CinemaStage from './fx/CinemaStage';
 import ScrollStory from './fx/ScrollStory';
+import DotField from './fx/DotField';
 import { useEffect, useRef } from 'react';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
@@ -30,7 +31,8 @@ export default function SiteHome() {
 
   return (
     <>
-      <section className="sh" id="top" aria-label="AKR Genesis">
+      <section className="sh" id="top" aria-label="AKR Genesis" style={{ position: 'relative', overflow: 'hidden' }}>
+        <DotField color="130,255,120" density={18000} />
         <div className="sh-copy">
           <h1 className="sh-title" aria-label="AKR.GENESIS">{'AKR.GENESIS'.split('').map((c, i) => <span key={i} className="ch" aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.05}s` }}>{c === '.' ? <span>.</span> : c}</span>)}</h1>
           <p className="sh-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
