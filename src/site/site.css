@@ -368,3 +368,6 @@
 .sf-logo:hover { transform: scale(1.04); }
 .sf-copy { opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .sf-links a::after, .sf-logo { transition: none; } .sf-logo:hover { transform: none; } }
+
+/* Phones: hero buttons sit lower */
+@media (max-aspect-ratio: 1/1) { .sh-cta { margin-top: 28px; } }
