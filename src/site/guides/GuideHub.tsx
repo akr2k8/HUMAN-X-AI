@@ -4,6 +4,7 @@ import { ARTS, CATS, pad, setPageMeta, useReveal } from './shared';
 import DotField from '../fx/DotField';
 import './guides.css';
 import SiteBackdrop from '../fx/SiteBackdrop';
+import CardArt from './CardArt';
 
 const OLDER = [
   ['What is robotics? A simple introduction.', '/guides/what-is-robotics'],
@@ -58,8 +59,9 @@ export default function GuideHub() {
       <section className="gh-wrap">
         <div className="gh-grid-cards">
           {shown.map((a, i) => (
-            <Link key={a.slug} to={`/guides/${a.slug}`} className={`gh-card lit rv-g ${a.num <= 12 ? 'has-art' : ''}`} style={{ transitionDelay: `${Math.min(i, 8) * 40}ms` }}>
+            <Link key={a.slug} to={`/guides/${a.slug}`} className="gh-card lit rv-g has-art" style={{ transitionDelay: `${Math.min(i, 8) * 40}ms` }}>
               {a.num <= 12 && <img className="gh-art" src={`/site/guides/card-${pad(a.num)}.png`} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+              {a.num > 12 && <CardArt num={a.num} />}
               <span className="gh-n" aria-hidden="true">{pad(a.num)}</span>
               <span className="gh-cat">{a.category}</span>
               <h2>{a.title}</h2>
