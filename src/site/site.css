@@ -308,3 +308,7 @@
 @keyframes mr-pulse { 0%,100% { transform: scale(.7); opacity: .45; } 50% { transform: scale(1.35); opacity: 1; } }
 @keyframes mr-glow { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mr::before, .mr::after, .mr-ico i { animation: none !important; } }
+
+/* About page 3D scene: full width, no frame, nothing clipped */
+.about-scene { position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(340px, 62vh, 620px); overflow: visible; pointer-events: none; }
+.about-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
