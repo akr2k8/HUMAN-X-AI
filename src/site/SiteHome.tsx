@@ -1,3 +1,4 @@
+import CinemaStage from './fx/CinemaStage';
 import { useEffect, useRef } from 'react';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
@@ -47,10 +48,7 @@ export default function SiteHome() {
           </div>
         </div>
         <div className="sh-vis" aria-hidden="true">
-          <picture>
-            <source media="(max-aspect-ratio: 1/1)" srcSet="/site/hero-tall.webp" />
-            <img src="/site/hero-wide.webp" alt="" fetchPriority="high" decoding="async" />
-          </picture>
+          <CinemaStage />
           <i className="sh-sweep" />
         </div>
       </section>
