@@ -202,3 +202,17 @@ main .fx-item:hover { transform: translateY(-5px); box-shadow: 0 18px 40px -20px
 @media (min-aspect-ratio: 1/1) {
   .sh-vis img { transform: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%), linear-gradient(180deg, transparent 0, #000 12%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 38%), linear-gradient(180deg, transparent 0, #000 12%); mask-composite: intersect; }
 }
+
+/* ---- Motion tokens (shared by the redesign; transform and opacity only) ---- */
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-enter: 900ms;
+  --dur-press: 150ms;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-edge: rgba(15, 17, 21, 0.08);
+  --glass-shine: inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+}
+/* Lenis smooth scrolling needs native scroll-behavior off */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
