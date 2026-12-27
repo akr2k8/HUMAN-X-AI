@@ -323,3 +323,10 @@
 .ss-hands-pic { position: relative; will-change: transform; }
 .ss-hands-pic img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 62%, transparent 100%); }
 .ss-spark { position: absolute; left: 45%; top: 32%; width: 26%; aspect-ratio: 1 / 1; pointer-events: none; background: radial-gradient(closest-side, rgba(255,236,170,.95), rgba(224,162,31,.4) 42%, rgba(224,162,31,0) 72%); mix-blend-mode: screen; will-change: transform, opacity; }
+/* About page: picture hero and heading icons (from the mockup); soft edges, no box */
+.sp-hero-art { margin: 0 0 8px; text-align: center; }
+.sp-hero-art img { display: block; width: min(560px, 100%); height: auto; margin: 0 auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
+.sp-h2-icon { display: flex; align-items: center; gap: 12px; }
+.sp-h2-icon img { width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; }
+/* About hero picture: oval fade so no rectangle edge shows */
+.sp-hero-art img { -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, #000 55%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
