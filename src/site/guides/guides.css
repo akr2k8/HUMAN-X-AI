@@ -105,3 +105,20 @@
   .rv-g, .gh-card, .gh-chip, .ga-btn, .ga-pn-card { transition: none; transform: none; }
   .rv-g { opacity: 1; }
 }
+
+/* v2: cinematic direction (dark, thin serif headline, italic gold accent, glass cards, slow reveals) */
+.gh-title, .ga-hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.01em; }
+.gh-title em, .ga-hero h1 em { font-style: italic; color: var(--gd-gold); }
+.gh-title span { background: none; -webkit-text-fill-color: currentColor; animation: none; }
+.gh-beam { position: absolute; left: 50%; top: -20%; width: 60%; height: 140%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(226,182,90,.18), transparent 70%); animation: gh-breathe 9s ease-in-out infinite; pointer-events: none; }
+@keyframes gh-breathe { 50% { opacity: .5; transform: translateX(-50%) scale(1.08); } }
+.gh-stats div { background: rgba(255,255,255,.05); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); animation: gh-float 7s ease-in-out infinite; }
+.gh-stats div:nth-child(2) { animation-delay: -2s; }
+.gh-stats div:nth-child(3) { animation-delay: -4s; }
+.gh-search { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(255,255,255,.05); }
+.gh-card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); }
+.gh-card h2, .gh-card h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 22px; }
+.gh-n { font-family: Georgia, serif; font-style: italic; }
+.gh-chip.on { box-shadow: 0 0 24px rgba(226,182,90,.35); }
+.ga-hero h1 { font-size: clamp(36px, 7vw, 64px); }
+@media (prefers-reduced-motion: reduce) { .gh-beam, .gh-stats div { animation: none; } }

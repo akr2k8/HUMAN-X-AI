@@ -28,10 +28,11 @@ export default function GuideHub() {
     <div className="gh">
       <section className="gh-hero">
         <div className="gh-grid" aria-hidden="true" />
+        <div className="gh-beam" aria-hidden="true" />
         <i className="gh-orb a" aria-hidden="true" /><i className="gh-orb b" aria-hidden="true" />
         <div className="gh-hero-in">
           <p className="gh-kicker rv-g">AKR GENESIS KNOWLEDGE HUB</p>
-          <h1 className="gh-title rv-g">Learn <span>robotics</span> and <span>AI</span>, in plain English</h1>
+          <h1 className="gh-title rv-g">Learn <em>robotics</em> and <em>AI</em>,<br />in plain English</h1>
           <p className="gh-lead rv-g">Short, clear guides that explain the ideas behind the technology. Start with any guide, and go at your own pace.</p>
           <div className="gh-stats rv-g">
             <div><b>{ARTS.length}</b><small>guides</small></div>
