@@ -34,6 +34,7 @@ export default function GuideHub() {
         <div className="gh-beam" aria-hidden="true" />
         <DotField />
         <i className="gh-orb a" aria-hidden="true" /><i className="gh-orb b" aria-hidden="true" />
+        <img className="gh-hero-art" src="/site/guides/hub-hero.png" alt="" aria-hidden="true" decoding="async" />
         <div className="gh-hero-in">
           <p className="gh-kicker rv-g">AKR GENESIS KNOWLEDGE HUB</p>
           <h1 className="gh-title rv-g">Learn <em>robotics</em> and <em>AI</em>,<br />in plain English</h1>
@@ -57,7 +58,8 @@ export default function GuideHub() {
       <section className="gh-wrap">
         <div className="gh-grid-cards">
           {shown.map((a, i) => (
-            <Link key={a.slug} to={`/guides/${a.slug}`} className="gh-card lit rv-g" style={{ transitionDelay: `${Math.min(i, 8) * 40}ms` }}>
+            <Link key={a.slug} to={`/guides/${a.slug}`} className={`gh-card lit rv-g ${a.num <= 12 ? 'has-art' : ''}`} style={{ transitionDelay: `${Math.min(i, 8) * 40}ms` }}>
+              {a.num <= 12 && <img className="gh-art" src={`/site/guides/card-${pad(a.num)}.png`} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
               <span className="gh-n" aria-hidden="true">{pad(a.num)}</span>
               <span className="gh-cat">{a.category}</span>
               <h2>{a.title}</h2>
