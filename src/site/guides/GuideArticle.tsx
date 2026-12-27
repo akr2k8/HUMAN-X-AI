@@ -86,6 +86,7 @@ export default function GuideArticle({ path }: { path: string }) {
 
       <header className="ga-hero">
         <div className="gh-grid" aria-hidden="true" />
+        {a.num === 1 && <img className="ga-hero-art" src="/site/guides/article-01-hero.png" alt="" aria-hidden="true" decoding="async" />}
         <div className="ga-hero-in">
           <span className="ga-num">Guide {pad(a.num)}</span>
           <span className="ga-cat">{a.category}</span>
@@ -102,6 +103,7 @@ export default function GuideArticle({ path }: { path: string }) {
 
         <div className="ga-body">
           {a.intro && <p className="ga-lead rv-g">{a.intro}</p>}
+          {a.num === 1 && <figure className="ga-fig rv-g"><img src="/site/guides/article-01-brain.png" alt="" aria-hidden="true" loading="lazy" decoding="async" /></figure>}
           <Blocks blocks={a.blocks.filter((b) => b[1] !== a.intro)} />
         </div>
 
