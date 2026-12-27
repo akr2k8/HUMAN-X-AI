@@ -22,11 +22,11 @@
 
 /* ---------- hero: text and picture each have their own box, so they can never overlap ---------- */
 .site { --nav-h: calc(clamp(14px,2.4vw,34px) * 2 + clamp(46px,4.4vw,68px)); --hero:#dce0e8; }
-.sh { position: relative; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); min-height: 100svh; overflow: hidden; background: var(--hero); }
+.sh { position: relative; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); min-height: 100svh; overflow: hidden; background: transparent; }
 .sh-copy { position: relative; z-index: 2; align-self: center; min-width: 0; padding: var(--nav-h) clamp(8px,2vw,32px) clamp(28px,6vh,80px) clamp(20px,5.1vw,86px); }
 .sh-title { margin: 0; font-family: Michroma, Inter, sans-serif; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; font-size: clamp(28px, min(4.9vw, 13vh), 82px);
   color: var(--ink); white-space: nowrap; -webkit-text-stroke: .028em var(--ink); }
-.sh-title span { background: linear-gradient(90deg,#f0b43a,#b9770f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 0; }
+.sh-title .ch span { background: linear-gradient(90deg,#f0b43a,#b9770f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 0; }
 .sh-tag { margin: clamp(14px,3vh,30px) 0 0; font-size: clamp(10px,1.08vw,17px); font-weight: 600; letter-spacing: .32em; color: #8a5f08; }
 .sh-tag b { font-weight: 700; margin: 0 .25em; }
 .sh-sub { margin: clamp(12px,2.4vh,24px) 0 0; font-size: clamp(17px,2vw,32px); line-height: 1.35; font-weight: 300; color: #2a2e3a; }
@@ -72,7 +72,7 @@
 @media (prefers-reduced-motion: reduce){ .mo::before, .mo::after, .mo-orb i { animation:none !important; } }
 
 /* ---------- pages not written yet ---------- */
-.sp { min-height: 100svh; padding: clamp(110px,13vw,170px) 24px 70px; background: linear-gradient(180deg,#e6e9f1,#cfd4df); }
+.sp { min-height: 100svh; padding: clamp(110px,13vw,170px) 24px 70px; background: linear-gradient(180deg,rgba(230,233,241,.78),rgba(207,212,223,.78)); }
 .sp-in { max-width: 760px; margin: 0 auto; }
 .sp-backs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
 .sp .sp-btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 999px; border: 1px solid #d9b25f; background: #fffaf0; color: #8a5f08; text-decoration: none; font-weight: 600; font-size: 15px; }
@@ -241,7 +241,7 @@
 }
 
 /* ---------- about ---------- */
-.ab { background: linear-gradient(180deg,#f7f7f5,#eceef2); padding: clamp(64px,9vw,130px) 20px; scroll-margin-top: 20px; }
+.ab { background: linear-gradient(180deg,rgba(247,247,245,.78),rgba(236,238,242,.78)); padding: clamp(64px,9vw,130px) 20px; scroll-margin-top: 20px; }
 .ab-in { max-width: 1120px; margin: 0 auto; display: grid; gap: clamp(32px,5vw,56px); }
 .ab-head { max-width: 760px; }
 .ab-eyebrow { margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: #8a5f08; }

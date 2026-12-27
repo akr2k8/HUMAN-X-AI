@@ -47,14 +47,14 @@ export default function SiteBackdrop() {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(shapeSets[0]), 3));
     const material = new THREE.PointsMaterial({
-      size: 0.06, color: 0x82ff78, transparent: true, opacity: 0.9,
-      blending: THREE.AdditiveBlending, depthWrite: false,
+      size: 0.07, color: 0x1f9e4a, transparent: true, opacity: 0.85,
+      blending: THREE.NormalBlending, depthWrite: false,
     });
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
     const gold = new THREE.Color(0xe2b65a);
-    const green = new THREE.Color(0x82ff78);
+    const green = new THREE.Color(0x1f9e4a);
     const pointer = { x: 0, y: 0 };
     const onMove = (e: PointerEvent) => { pointer.x = e.clientX / window.innerWidth - 0.5; pointer.y = e.clientY / window.innerHeight - 0.5; };
     window.addEventListener('pointermove', onMove, { passive: true });
