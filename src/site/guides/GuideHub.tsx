@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from '../router';
 import { ARTS, CATS, pad, setPageMeta, useReveal } from './shared';
 import './guides.css';
+import SiteBackdrop from '../fx/SiteBackdrop';
 
 const OLDER = [
   ['What is robotics? A simple introduction.', '/guides/what-is-robotics'],
@@ -26,6 +27,7 @@ export default function GuideHub() {
 
   return (
     <div className="gh">
+      <SiteBackdrop />
       <section className="gh-hero">
         <div className="gh-grid" aria-hidden="true" />
         <div className="gh-beam" aria-hidden="true" />
