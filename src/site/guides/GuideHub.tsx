@@ -4,6 +4,7 @@ import { ARTS, CATS, pad, setPageMeta, useReveal } from './shared';
 import DotField from '../fx/DotField';
 import './guides.css';
 import SiteBackdrop from '../fx/SiteBackdrop';
+import GuidesScene from '../fx/GuidesScene';
 
 const OLDER = [
   ['What is robotics? A simple introduction.', '/guides/what-is-robotics'],
@@ -34,6 +35,7 @@ export default function GuideHub() {
         <div className="gh-beam" aria-hidden="true" />
         <DotField />
         <i className="gh-orb a" aria-hidden="true" /><i className="gh-orb b" aria-hidden="true" />
+        <GuidesScene />
         <div className="gh-hero-in">
           <p className="gh-kicker rv-g">AKR GENESIS KNOWLEDGE HUB</p>
           <h1 className="gh-title rv-g">Learn <em>robotics</em> and <em>AI</em>,<br />in plain English</h1>
