@@ -6,6 +6,8 @@ import SiteFooter from './SiteFooter';
 import SitePage from './SitePage';
 import { findArticle } from './guides/shared';
 import { useScrollFx } from './fx/useScrollFx';
+import SiteBackdrop from './fx/SiteBackdrop';
+import ScrollBar from './fx/ScrollBar';
 import { usePath } from './router';
 import { lazy, Suspense } from 'react';
 import './site.css';
@@ -29,6 +31,8 @@ export default function Site() {
   if (guideArticle) return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><GuideArticle path={path} /></Suspense>;
   return (
     <div className="site">
+      <SiteBackdrop />
+      <ScrollBar />
       <SiteNav path={path} />
       <main>
         {path === '/' ? <SiteHome /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}

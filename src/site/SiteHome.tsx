@@ -1,6 +1,9 @@
+import CinemaStage from './fx/CinemaStage';
+import ScrollStory from './fx/ScrollStory';
 import DotField from './fx/DotField';
 import { useEffect, useRef } from 'react';
 import { Link } from './router';
+import { useTilt } from './fx/useTilt';
 
 // Homepage: 1) identity, 2) who we are, 3) closing line (the footer follows).
 // Every company statement below is the founder's own About text. Do not add claims here.
@@ -15,6 +18,7 @@ const MISSION = [
 
 export default function SiteHome() {
   const about = useRef<HTMLElement>(null);
+  useTilt([]);
 
   // Cards rise gently when they come into view.
   useEffect(() => {
@@ -30,7 +34,7 @@ export default function SiteHome() {
       <section className="sh" id="top" aria-label="AKR Genesis" style={{ position: 'relative', overflow: 'hidden' }}>
         <DotField color="130,255,120" density={18000} />
         <div className="sh-copy">
-          <h1 className="sh-title">AKR<span>.</span>GENESIS</h1>
+          <h1 className="sh-title" aria-label="AKR.GENESIS">{'AKR.GENESIS'.split('').map((c, i) => <span key={i} className="ch" aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.05}s` }}>{c === '.' ? <span>.</span> : c}</span>)}</h1>
           <p className="sh-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
           <p className="sh-sub">Built by Humans. <span>Accelerated by AI.</span></p>
           <div className="sh-cta">
@@ -47,13 +51,19 @@ export default function SiteHome() {
           </div>
         </div>
         <div className="sh-vis" aria-hidden="true">
-          <picture>
-            <source media="(max-aspect-ratio: 1/1)" srcSet="/site/hero-tall.webp" />
-            <img src="/site/hero-wide.webp" alt="" fetchPriority="high" decoding="async" />
-          </picture>
+          <CinemaStage />
           <i className="sh-sweep" />
         </div>
       </section>
+
+      <div className="kw" aria-hidden="true">
+        <div className="kw-track">
+          {[0, 1].map((k) => (
+            <span key={k}>INNOVATION<span>INTELLIGENCE</span>INFINITY<span>ROBOTICS</span>ARTIFICIAL INTELLIGENCE<span>HUMAN × AI</span></span>
+          ))}
+        </div>
+      </div>
+      <ScrollStory />
 
       <section className="ab" id="about" ref={about} aria-labelledby="ab-title">
         <div className="ab-in">
@@ -64,7 +74,7 @@ export default function SiteHome() {
           </header>
 
           <div className="ab-focus">
-            <Link to="/vectra" className="ab-field ab-link rv" aria-label="Open VECTRA UNIT 1A: 3D model and details">
+            <Link to="/vectra" data-tilt className="ab-field ab-link rv" aria-label="Open VECTRA UNIT 1A: 3D model and details">
               <img src="/vectra/face.webp" alt="3D design of the VECTRA UNIT 1A robot head" width="900" height="700" loading="lazy" decoding="async" />
               <div>
                 <p className="ab-eyebrow">Robotics</p>
@@ -73,7 +83,7 @@ export default function SiteHome() {
                 <span className="ab-open">Open 3D model <span aria-hidden="true">→</span></span>
               </div>
             </Link>
-            <Link to="/oris/about" className="ab-field ai ab-link rv" aria-label="Open the ORIS page: what it does and how to use it">
+            <Link to="/oris/about" data-tilt className="ab-field ai ab-link rv" aria-label="Open the ORIS page: what it does and how to use it">
               <div className="ab-orb"><img src="/site/oris-mark.webp" alt="ORIS logo" width="640" height="640" loading="lazy" decoding="async" /></div>
               <div>
                 <p className="ab-eyebrow">Artificial Intelligence</p>
@@ -85,16 +95,16 @@ export default function SiteHome() {
           </div>
 
           <div className="ab-cols">
-            <article className="rv">
+            <article className="rv" data-tilt>
               <h3>Our Vision</h3>
               <p>To become a global technology company that contributes to the future of intelligence, innovation and human progress.</p>
               <p>We aim to explore possibilities beyond conventional limits and transform ambitious ideas into meaningful technological developments.</p>
             </article>
-            <article className="rv">
+            <article className="rv" data-tilt>
               <h3>Our Mission</h3>
               <ul>{MISSION.map((m) => <li key={m}>{m}</li>)}</ul>
             </article>
-            <article className="rv">
+            <article className="rv" data-tilt>
               <h3>Our Approach</h3>
               <p>We believe meaningful innovation requires more than imagination. It requires research, experimentation, engineering, creativity and continuous improvement.</p>
               <p>We are committed to exploring possibilities while maintaining a focus on usefulness, responsibility and the people who interact with our technologies.</p>

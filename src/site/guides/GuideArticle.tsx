@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from '../router';
 import { ARTS, findArticle, pad, setPageMeta, useReveal, type Block } from './shared';
 import './guides.css';
+import SiteBackdrop from '../fx/SiteBackdrop';
 
 function Blocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -77,6 +78,7 @@ export default function GuideArticle({ path }: { path: string }) {
 
   return (
     <article className="ga">
+      <SiteBackdrop />
       <div className="ga-progress" style={{ transform: `scaleX(${progress / 100})` }} aria-hidden="true" />
       <nav className="ga-crumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link><span>/</span><Link to="/guides">Guides</Link><span>/</span><span aria-current="page">{a.title}</span>

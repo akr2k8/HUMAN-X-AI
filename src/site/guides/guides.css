@@ -1,7 +1,5 @@
 /* AKR Genesis Knowledge Hub. Pure CSS motion; everything is visible if motion is reduced. */
 .gh, .ga { --gd-bg: #07080c; --gd-ink: #f3efe6; --gd-mute: #a9b0c0; --gd-gold: #e2b65a; --gd-line: rgba(255,255,255,.1); --gd-card: rgba(255,255,255,.04); color: var(--gd-ink); background: var(--gd-bg); min-height: 100vh; font-family: inherit; overflow-x: hidden; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .gh, :root:not([data-theme="dark"]) .ga { --gd-bg: #f7f5ef; --gd-ink: #14161d; --gd-mute: #545b6b; --gd-line: rgba(0,0,0,.1); --gd-card: rgba(0,0,0,.03); } }
-:root[data-theme="light"] .gh, :root[data-theme="light"] .ga { --gd-bg: #f7f5ef; --gd-ink: #14161d; --gd-mute: #545b6b; --gd-line: rgba(0,0,0,.1); --gd-card: rgba(0,0,0,.03); }
 
 /* Hero */
 .gh-hero, .ga-hero { position: relative; overflow: hidden; padding: 72px 16px 56px; text-align: center; background: radial-gradient(120% 80% at 50% 0%, #1b2236 0%, #07080c 70%); }
@@ -69,7 +67,7 @@
 .ga-btn:hover { transform: translateY(-2px); border-color: var(--gd-gold); }
 .ga-btn-main { background: var(--gd-gold); color: #14161d; border-color: var(--gd-gold); }
 .ga-lead { font-size: 19px; line-height: 1.65; color: var(--gd-ink); margin: 0 0 24px; }
-.ga-h2 { font-size: 26px; margin: 40px 0 12px; letter-spacing: -.01em; }
+.ga-h2, .ga-related h2 { font-size: 26px; margin: 40px 0 12px; letter-spacing: -.01em; }
 .ga-h3 { font-size: 20px; margin: 28px 0 8px; }
 .ga-p { font-size: 17px; line-height: 1.75; color: var(--gd-ink); margin: 0 0 16px; }
 .ga-list { padding-left: 22px; margin: 0 0 12px; font-size: 17px; line-height: 1.7; }
@@ -117,8 +115,11 @@
 .gh-stats div:nth-child(3) { animation-delay: -4s; }
 .gh-search { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(255,255,255,.05); }
 .gh-card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); }
-.gh-card h2, .gh-card h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 22px; }
+.gh-card h2, .gh-card h3 { color: #f3efe6; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 22px; }
 .gh-n { font-family: Georgia, serif; font-style: italic; }
 .gh-chip.on { box-shadow: 0 0 24px rgba(226,182,90,.35); }
 .ga-hero h1 { font-size: clamp(36px, 7vw, 64px); }
 @media (prefers-reduced-motion: reduce) { .gh-beam, .gh-stats div { animation: none; } }
+
+/* Guide pages sit above the 3D backdrop */
+.gh, .ga { position: relative; z-index: 1; background: transparent; }
