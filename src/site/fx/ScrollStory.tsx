@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-// Scroll story: a pinned 3D object that morphs through four shapes as you scroll.
-// Scroll position is eased (damped), so motion glides instead of jumping.
-// All text comes from the site's existing copy.
-const COUNT = 2600;
+// Scroll story: a pinned, cinematic 3D object that morphs through four shapes as you scroll.
+// Dots are lit, metallic spheres (studio reflections, soft glow, metal rings), not flat squares.
+// Scroll position is eased (damped), so motion glides instead of jumping. All text is the site's existing copy.
+const COUNT = 900;
 const STAGES = [
   { eyebrow: 'Innovation & Intelligence', title: 'Built by Humans.', body: 'Accelerated by AI.' },
   { eyebrow: 'Artificial Intelligence', title: 'Develop innovative artificial intelligence technologies.', body: 'Built on curiosity. Driven by innovation.' },
@@ -22,13 +23,23 @@ function shapes(): Float32Array[] {
     ring[i3] = (2.8 + 0.7 * Math.cos(b)) * Math.cos(a); ring[i3 + 1] = 0.7 * Math.sin(b); ring[i3 + 2] = (2.8 + 0.7 * Math.cos(b)) * Math.sin(a);
     const gx = (Math.random() - 0.5) * 8, gz = (Math.random() - 0.5) * 8;
     wave[i3] = gx; wave[i3 + 1] = Math.sin(gx * 1.1) * Math.cos(gz * 1.1) * 0.9; wave[i3 + 2] = gz;
-    // double helix
     const h = (i / COUNT) * 4 * Math.PI * 2 - Math.PI * 4, strand = i % 2 === 0 ? 0 : Math.PI;
     helix[i3] = 1.6 * Math.cos(h + strand) + (Math.random() - 0.5) * 0.12;
     helix[i3 + 1] = (i / COUNT) * 5.6 - 2.8;
     helix[i3 + 2] = 1.6 * Math.sin(h + strand) + (Math.random() - 0.5) * 0.12;
   }
   return [sphere, ring, wave, helix];
+}
+
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const cx = c.getContext('2d');
+  if (cx) {
+    const g = cx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.fillStyle = g; cx.fillRect(0, 0, 128, 128);
+  }
+  return new THREE.CanvasTexture(c);
 }
 
 export default function ScrollStory() {
@@ -41,37 +52,50 @@ export default function ScrollStory() {
     const el = wrap.current, cv = canvas.current;
     if (!el || !cv || reduce) return;
     let renderer: THREE.WebGLRenderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'low-power' }); }
+    try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); }
     catch { return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
     const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = env;
+    const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(4, 6, 6); scene.add(key);
+    const warm = new THREE.PointLight(0xe2b65a, 14, 30); warm.position.set(-4, 1, 4); scene.add(warm);
+    const cool = new THREE.PointLight(0x3fbf7a, 9, 30); cool.position.set(4, -2, 3); scene.add(cool);
+
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-    camera.position.z = 11;
+    camera.position.z = 14;
 
     const sets = shapes();
-    const geo = new THREE.BufferGeometry();
-    const pos = new THREE.BufferAttribute(new Float32Array(sets[0]), 3);
-    geo.setAttribute('position', pos);
+    const P = new Float32Array(sets[0]);
+    const pos = new THREE.BufferAttribute(P, 3);
 
-    // Colour: gold at the bottom, green at the top.
-    const colours = new Float32Array(COUNT * 3);
+    // Lit metallic spheres, one per dot. Colour: gold at the bottom, green at the top.
+    const sphereGeo = new THREE.SphereGeometry(0.06, 14, 10);
+    const sphereMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.95, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.3 });
+    const inst = new THREE.InstancedMesh(sphereGeo, sphereMat, COUNT);
     const gold = new THREE.Color(0xe2b65a), green = new THREE.Color(0x3fbf7a), tmp = new THREE.Color();
     for (let i = 0; i < COUNT; i++) {
       const y = (sets[0][i * 3 + 1] + 2.4) / 4.8;
       tmp.copy(gold).lerp(green, Math.min(1, Math.max(0, y)));
-      colours[i * 3] = tmp.r; colours[i * 3 + 1] = tmp.g; colours[i * 3 + 2] = tmp.b;
+      inst.setColorAt(i, tmp);
     }
-    geo.setAttribute('color', new THREE.BufferAttribute(colours, 3));
-    const mat = new THREE.PointsMaterial({ size: 0.075, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false });
-    const pts = new THREE.Points(geo, mat);
+    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
     const group = new THREE.Group();
-    group.add(pts);
+    group.add(inst);
     scene.add(group);
+    const dummy = new THREE.Object3D();
+    const sizes = new Float32Array(COUNT);
+    for (let i = 0; i < COUNT; i++) sizes[i] = 0.75 + 0.5 * ((i * 37) % 100) / 100;
 
-    // Lines between nearby dots (share the morphing position buffer).
+    // Fine lines between nearby dots (share the morphing position buffer).
     const edges: number[] = [];
     const base = sets[0];
-    for (let i = 0; i < COUNT && edges.length < 2800; i += 3) {
+    for (let i = 0; i < COUNT && edges.length < 2000; i += 2) {
       for (let t = 0; t < 2; t++) {
         const j = Math.floor(Math.random() * COUNT);
         const dx = base[i * 3] - base[j * 3], dy = base[i * 3 + 1] - base[j * 3 + 1], dz = base[i * 3 + 2] - base[j * 3 + 2];
@@ -81,26 +105,22 @@ export default function ScrollStory() {
     const lineGeo = new THREE.BufferGeometry();
     lineGeo.setAttribute('position', pos);
     lineGeo.setIndex(edges);
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x9a6a12, transparent: true, opacity: 0.26, depthWrite: false });
-    const lines = new THREE.LineSegments(lineGeo, lineMat);
-    group.add(lines);
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xc8962a, transparent: true, opacity: 0.32, depthWrite: false });
+    group.add(new THREE.LineSegments(lineGeo, lineMat));
 
-    // Glow core
-    const c = document.createElement('canvas'); c.width = c.height = 128;
-    const cx = c.getContext('2d');
-    if (cx) {
-      const g = cx.createRadialGradient(64, 64, 0, 64, 64, 64);
-      g.addColorStop(0, 'rgba(185,119,15,0.75)'); g.addColorStop(0.35, 'rgba(63,191,122,0.28)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      cx.fillStyle = g; cx.fillRect(0, 0, 128, 128);
-    }
-    const glowTex = new THREE.CanvasTexture(c);
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, opacity: 0.6 }));
-    glow.scale.set(3.6, 3.6, 1);
-    scene.add(glow);
+    // Soft glow behind the object (two layers for depth)
+    const glowTex = glowTexture();
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xe2b65a, transparent: true, depthWrite: false, opacity: 0.35, blending: THREE.AdditiveBlending }));
+    glow.scale.set(5.5, 5.5, 1);
+    const glow2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x3fbf7a, transparent: true, depthWrite: false, opacity: 0.18, blending: THREE.AdditiveBlending }));
+    glow2.scale.set(9, 9, 1);
+    scene.add(glow, glow2);
 
-    // Two orbit rings
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.012, 6, 200), new THREE.MeshBasicMaterial({ color: 0xe2b65a, transparent: true, opacity: 0.6 }));
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.006, 6, 200), new THREE.MeshBasicMaterial({ color: 0x3fbf7a, transparent: true, opacity: 0.35 }));
+    // Metal orbit rings
+    const ringMat1 = new THREE.MeshStandardMaterial({ color: 0xe2b65a, metalness: 1, roughness: 0.22, envMapIntensity: 1.6 });
+    const ringMat2 = new THREE.MeshStandardMaterial({ color: 0x3fbf7a, metalness: 1, roughness: 0.25, envMapIntensity: 1.4 });
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.03, 16, 220), ringMat1);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.014, 16, 220), ringMat2);
     ring1.rotation.x = Math.PI / 2.6; ring2.rotation.x = Math.PI / 2.2;
     scene.add(ring1, ring2);
 
@@ -120,8 +140,8 @@ export default function ScrollStory() {
     };
     el.addEventListener('pointermove', onMove);
 
-    const targetP = { v: 0 }; // raw scroll progress
-    const smooth = { v: 0, scale: 0.6, rot: 0 }; // eased values
+    const targetP = { v: 0 };
+    const smooth = { v: 0, scale: 0.6 };
     const scrollProgress = () => {
       const r = el.getBoundingClientRect();
       const total = el.offsetHeight - window.innerHeight;
@@ -135,7 +155,6 @@ export default function ScrollStory() {
     let raf = 0, last = performance.now();
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      // damped follow: the object glides toward the scroll position
       const k = 1 - Math.exp(-dt * 6);
       smooth.v += (targetP.v - smooth.v) * k;
       smooth.scale += ((1) - smooth.scale) * (1 - Math.exp(-dt * 3));
@@ -147,17 +166,26 @@ export default function ScrollStory() {
       const seg = p * (sets.length - 1);
       const i = Math.min(sets.length - 2, Math.floor(seg));
       const f = seg - i, ease = f * f * f * (f * (f * 6 - 15) + 10);
-      const A = sets[i], B = sets[i + 1], P = pos.array as Float32Array;
+      const A = sets[i], B = sets[i + 1];
       for (let j = 0; j < P.length; j++) P[j] = A[j] + (B[j] - A[j]) * ease;
       pos.needsUpdate = true;
+      for (let n = 0; n < COUNT; n++) {
+        const n3 = n * 3;
+        dummy.position.set(P[n3], P[n3 + 1], P[n3 + 2]);
+        dummy.scale.setScalar(sizes[n]);
+        dummy.updateMatrix();
+        inst.setMatrixAt(n, dummy.matrix);
+      }
+      inst.instanceMatrix.needsUpdate = true;
 
       group.rotation.y = p * Math.PI * 1.6 + pointer.x * 0.5 + now * 0.00004;
       group.rotation.x = 0.3 + p * 0.5 + pointer.y * 0.3;
       group.scale.setScalar(0.6 + 0.4 * smooth.scale + 0.05 * Math.sin(now * 0.0015));
       ring1.rotation.z = p * Math.PI * 2 + now * 0.0002;
       ring2.rotation.z = -p * Math.PI * 1.4;
-      mat.opacity = 0.75 + 0.2 * Math.sin(now * 0.002);
-      glow.material.opacity = 0.5 + 0.2 * Math.sin(now * 0.0025);
+      glow.material.opacity = 0.3 + 0.1 * Math.sin(now * 0.0025);
+      glow2.material.opacity = 0.14 + 0.06 * Math.sin(now * 0.0019 + 1);
+      warm.position.x = -4 + Math.sin(now * 0.0006) * 1.2;
 
       // stage text eases in and out with its distance from the scroll position
       stageEls.current.forEach((s, n) => {
@@ -191,8 +219,11 @@ export default function ScrollStory() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', size);
       el.removeEventListener('pointermove', onMove);
-      geo.dispose(); mat.dispose(); lineGeo.dispose(); lineMat.dispose(); glowTex.dispose();
-      ring1.geometry.dispose(); ring2.geometry.dispose();
+      sphereGeo.dispose(); sphereMat.dispose(); inst.dispose();
+      lineGeo.dispose(); lineMat.dispose(); glowTex.dispose();
+      (glow.material as THREE.Material).dispose(); (glow2.material as THREE.Material).dispose();
+      ring1.geometry.dispose(); ring2.geometry.dispose(); ringMat1.dispose(); ringMat2.dispose();
+      env.dispose(); pmrem.dispose();
       renderer.dispose();
     };
   }, []);
