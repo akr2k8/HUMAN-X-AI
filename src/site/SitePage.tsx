@@ -1,11 +1,12 @@
 import data from './pages.json';
 import { Link } from './router';
-import AboutScene from './fx/AboutScene';
 import ContactScene from './fx/ContactScene';
 
 type Block = [string, string];
 const PAGES = data as unknown as Record<string, { title: string; blocks: Block[] }>;
 const KEY: Record<string, string> = { '/about': 'about', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms', '/guides': 'guides', '/guides/what-is-robotics': 'guide-what-is-robotics', '/guides/how-ai-helps-robots': 'guide-how-ai-helps-robots', '/guides/how-to-start-learning': 'guide-how-to-start-learning', '/guides/safety-and-responsibility': 'guide-safety-and-responsibility' };
+
+const ABOUT_ICONS: Record<string, string> = { 'Our Vision': '/site/about/icon-vision.png', 'Our Mission': '/site/about/icon-mission.png' };
 
 const SOCIAL: Record<string, string> = {
   'Instagram: @akr.genesis': 'https://www.instagram.com/akr.genesis',
@@ -50,7 +51,10 @@ export default function SitePage({ path, title }: { path: string; title: string 
   page.blocks.forEach(([t, s], i) => {
     if (t === 'li') { list.push(s); return; }
     flush(i);
-    if (t === 'h2') out.push(<h2 key={i}>{s}</h2>);
+    if (t === 'h2') {
+      const icon = key === 'about' ? ABOUT_ICONS[s] : undefined;
+      out.push(<h2 key={i} className={icon ? 'sp-h2-icon' : undefined}>{icon && <img src={icon} alt="" aria-hidden="true" loading="lazy" decoding="async" />}{s}</h2>);
+    }
     else if (t === 'h3') out.push(<h3 key={i}>{s}</h3>);
     else if (t === 'meta') out.push(<p key={i} className="sp-meta">{s}</p>);
     else if (t === 'img') { const [src, alt] = s.split('|'); out.push(<figure key={i} className="sp-art"><img src={src} alt={alt} loading="lazy" decoding="async" /></figure>); }
@@ -60,7 +64,7 @@ export default function SitePage({ path, title }: { path: string; title: string 
   flush(9999);
   return (
     <section className="sp"><div className="sp-in">
-      {key === 'about' && <AboutScene />}
+      {key === 'about' && <figure className="sp-hero-art"><img src="/site/about/hero-rings.png" alt="" aria-hidden="true" decoding="async" /></figure>}
       {key === 'contact' && <ContactScene />}
       {path.startsWith('/guides/') && <GuideBack />}
       <h1>{page.title}</h1>
