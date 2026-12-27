@@ -1,4 +1,5 @@
 import CinemaStage from './fx/CinemaStage';
+import ScrollStory from './fx/ScrollStory';
 import { useEffect, useRef } from 'react';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
@@ -60,6 +61,7 @@ export default function SiteHome() {
           ))}
         </div>
       </div>
+      <ScrollStory />
 
       <section className="ab" id="about" ref={about} aria-labelledby="ab-title">
         <div className="ab-in">
