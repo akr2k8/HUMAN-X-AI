@@ -316,3 +316,10 @@
 /* Contact page 3D scene: full width, no frame, nothing clipped */
 .contact-scene { position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(340px, 62vh, 620px); overflow: visible; pointer-events: none; }
 .contact-scene canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+
+/* Homepage scroll section: human and AI robot hands with a spark (no text) */
+.ss-hands .ss-stick { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ss-hands-wrap { position: relative; width: min(94vw, 960px); }
+.ss-hands-pic { position: relative; will-change: transform; }
+.ss-hands-pic img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 62%, transparent 100%); }
+.ss-spark { position: absolute; left: 45%; top: 32%; width: 26%; aspect-ratio: 1 / 1; pointer-events: none; background: radial-gradient(closest-side, rgba(255,236,170,.95), rgba(224,162,31,.4) 42%, rgba(224,162,31,0) 72%); mix-blend-mode: screen; will-change: transform, opacity; }
