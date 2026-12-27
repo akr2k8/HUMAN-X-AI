@@ -333,3 +333,13 @@
 .sn-links a:hover::after, .sn-links a:focus-visible::after { transform: scaleX(1); }
 .sn-links a.on::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .sn-links a::after { transition: none; } }
+
+/* ---- About cards as an asymmetric bento grid (desktop). Mobile stays one column. ---- */
+.ab-cols article { position: relative; overflow: hidden; transition: transform .45s var(--ease-soft); }
+@media (min-width: 861px) {
+  .ab-cols { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; }
+  .ab-cols article:nth-child(1) { grid-column: span 7; }
+  .ab-cols article:nth-child(2) { grid-column: span 5; grid-row: span 2; }
+  .ab-cols article:nth-child(3) { grid-column: span 7; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-cols article { transition: none; } }
