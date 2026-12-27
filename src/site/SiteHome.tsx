@@ -1,4 +1,5 @@
 import DotField from './fx/DotField';
+import LogoScene from './fx/LogoScene';
 import { useEffect, useRef } from 'react';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
@@ -64,6 +65,8 @@ export default function SiteHome() {
           ))}
         </div>
       </div>
+
+      <LogoScene />
 
       <section className="ab" id="about" ref={about} aria-labelledby="ab-title">
         <div className="ab-in">
