@@ -1,6 +1,6 @@
 @import '@fontsource/michroma/latin-400.css';
 
-.site { --ink:#0d0f15; --mute:#5d6272; --gold:#e0a21f; --pill:#14161c;
+.site { --ink:#0d0f15; --mute:#5d6272; --gold:#C24D33; --pill:#14161c; --terracotta:#7A2E1E; --coral:#FF7A59; --peach-soft:#FFA98A; --peach-light:#FFD6C2; --ivory:#FFF4EF; --metal:#0b0c10;
   position: relative; min-height: 100svh; background:#cfd4df; color: var(--ink);
   font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; animation: site-in 1.6s ease both; }
 @keyframes site-in { from { opacity: 0; } to { opacity: 1; } }
@@ -21,7 +21,7 @@
 .sn-burger { display: none; }
 
 /* ---------- hero: text and picture each have their own box, so they can never overlap ---------- */
-.site { --nav-h: calc(clamp(14px,2.4vw,34px) * 2 + clamp(46px,4.4vw,68px)); --hero:#dce0e8; }
+.site { --nav-h: calc(clamp(14px,2.4vw,34px) * 2 + clamp(46px,4.4vw,68px)); --hero:#FFD6C2; }
 .sh { position: relative; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); min-height: 100svh; overflow: hidden; background: var(--hero); }
 .sh-copy { position: relative; z-index: 2; align-self: center; min-width: 0; padding: var(--nav-h) clamp(8px,2vw,32px) clamp(28px,6vh,80px) clamp(20px,5.1vw,86px); }
 .sh-title { margin: 0; font-family: Michroma, Inter, sans-serif; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; font-size: clamp(28px, min(4.9vw, 13vh), 82px);
@@ -118,7 +118,7 @@
 }
 
 /* ---------- VECTRA page (light studio) ---------- */
-.vp { --bg:#e9ebef; color:var(--ink); background:var(--bg); font-family: Inter, system-ui, sans-serif; }
+.vp { --bg:#FFF4EF; color:var(--ink); background:var(--bg); font-family: Inter, system-ui, sans-serif; }
 .vp-stage { position:relative; height:100svh; min-height:640px; overflow:hidden; background:var(--bg); }
 .vp-canvas { position:absolute; inset:0; }
 .vp-canvas canvas { position:absolute; inset:0; }
@@ -383,3 +383,10 @@
 .ls-word span { display: inline-block; opacity: 0; will-change: transform, opacity; }
 .ls-word span.ls-sp { width: .45em; }
 @media (prefers-reduced-motion: reduce) { .ls-word span { opacity: 1; } }
+
+/* ---- Peach Sorbet + metallic black: brand tokens and accents ---- */
+.site ::selection { background: var(--peach-soft); color: var(--metal); }
+.sf { background: linear-gradient(160deg, #1b1d24 0%, #0b0c10 55%, #14161c 100%) !important; border-top: 1px solid rgba(255,169,138,.35) !important; }
+.sf-links a::after { background: var(--coral) !important; }
+.sn-links a::after { background: var(--coral) !important; }
+.sn-join { background: linear-gradient(160deg, #22252e 0%, #0b0c10 100%) !important; }
