@@ -393,3 +393,15 @@
 
 /* ---- Film grain: 3.5% static noise over the site, stops flat banding. Static, no animation. ---- */
 .site::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: .035; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+
+/* ---- Ambient light: two slow peach glows drift behind the site (transform only; still for reduced motion) ---- */
+.site { isolation: isolate; }
+.site::before { content: ''; position: fixed; inset: -20% -10%; z-index: 0; pointer-events: none; opacity: .55;
+  background:
+    radial-gradient(closest-side at 22% 30%, rgba(255,169,138,.45), rgba(255,169,138,0) 70%),
+    radial-gradient(closest-side at 78% 70%, rgba(255,122,89,.28), rgba(255,122,89,0) 70%);
+  will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .site::before { animation: amb-drift 26s ease-in-out infinite alternate; }
+}
+@keyframes amb-drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.06); } }
