@@ -70,7 +70,7 @@ export default function SiteBackdrop() {
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    const gold = new THREE.Color(0xe2b65a);
+    const gold = new THREE.Color(0xff7a59);
     const green = new THREE.Color(0x1f9e4a);
     const pointer = { x: 0, y: 0 };
     const onMove = (e: PointerEvent) => { pointer.x = e.clientX / window.innerWidth - 0.5; pointer.y = e.clientY / window.innerHeight - 0.5; };

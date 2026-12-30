@@ -1,5 +1,5 @@
 /* AKR Genesis Knowledge Hub. Pure CSS motion; everything is visible if motion is reduced. */
-.gh, .ga { --gd-bg: #07080c; --gd-ink: #f3efe6; --gd-mute: #a9b0c0; --gd-gold: #e2b65a; --gd-line: rgba(255,255,255,.1); --gd-card: rgba(255,255,255,.04); color: var(--gd-ink); background: var(--gd-bg); min-height: 100vh; font-family: inherit; overflow-x: hidden; }
+.gh, .ga { --gd-bg: #07080c; --gd-ink: #f3efe6; --gd-mute: #a9b0c0; --gd-gold: #FFA98A; --gd-line: rgba(255,255,255,.1); --gd-card: rgba(255,255,255,.04); color: var(--gd-ink); background: var(--gd-bg); min-height: 100vh; font-family: inherit; overflow-x: hidden; }
 
 /* Hero */
 .gh-hero, .ga-hero { position: relative; overflow: hidden; padding: 72px 16px 56px; text-align: center; background: radial-gradient(120% 80% at 50% 0%, #1b2236 0%, #07080c 70%); }
