@@ -1,6 +1,6 @@
 @import '@fontsource/michroma/latin-400.css';
 
-.site { --ink:#0d0f15; --mute:#5d6272; --gold:#C24D33; --pill:#14161c; --terracotta:#7A2E1E; --coral:#FF7A59; --peach-soft:#FFA98A; --peach-light:#FFD6C2; --ivory:#FFF4EF; --metal:#0b0c10;
+.site { --ink:#FFF4EF; --mute:#BFB3AC; --gold:#C24D33; --pill:#14161c; --terracotta:#7A2E1E; --coral:#FF7A59; --peach-soft:#FFA98A; --peach-light:#FFD6C2; --ivory:#FFF4EF; --metal:#0b0c10;
   position: relative; min-height: 100svh; background:#cfd4df; color: var(--ink);
   font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; animation: site-in 1.6s ease both; }
 @keyframes site-in { from { opacity: 0; } to { opacity: 1; } }
@@ -21,7 +21,7 @@
 .sn-burger { display: none; }
 
 /* ---------- hero: text and picture each have their own box, so they can never overlap ---------- */
-.site { --nav-h: calc(clamp(14px,2.4vw,34px) * 2 + clamp(46px,4.4vw,68px)); --hero:#FFD6C2; }
+.site { --nav-h: calc(clamp(14px,2.4vw,34px) * 2 + clamp(46px,4.4vw,68px)); --hero:#101012; }
 .sh { position: relative; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); min-height: 100svh; overflow: hidden; background: var(--hero); }
 .sh-copy { position: relative; z-index: 2; align-self: center; min-width: 0; padding: var(--nav-h) clamp(8px,2vw,32px) clamp(28px,6vh,80px) clamp(20px,5.1vw,86px); }
 .sh-title { margin: 0; font-family: Michroma, Inter, sans-serif; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; font-size: clamp(28px, min(4.9vw, 13vh), 82px);
@@ -118,7 +118,7 @@
 }
 
 /* ---------- VECTRA page (light studio) ---------- */
-.vp { --bg:#FFF4EF; color:var(--ink); background:var(--bg); font-family: Inter, system-ui, sans-serif; }
+.vp { --bg:#101012; color:var(--ink); background:var(--bg); font-family: Inter, system-ui, sans-serif; }
 .vp-stage { position:relative; height:100svh; min-height:640px; overflow:hidden; background:var(--bg); }
 .vp-canvas { position:absolute; inset:0; }
 .vp-canvas canvas { position:absolute; inset:0; }
@@ -405,3 +405,19 @@
   .site::before { animation: amb-drift 26s ease-in-out infinite alternate; }
 }
 @keyframes amb-drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.06); } }
+
+/* ---- Metallic black foundation: dark pages, cream text, peach highlights ---- */
+.site { background: #101012; color: var(--ink); }
+.vp { color: #FFF4EF; }
+.site ::selection { background: #FFA98A; color: #101012; }
+
+/* ---- Dark surfaces for the metallic black theme (overrides earlier light surfaces) ---- */
+.sp, .ab { background: linear-gradient(180deg, #121215 0%, #0c0c0e 100%) !important; color: #FFF4EF; }
+.ab-cols article { background: linear-gradient(165deg, rgba(38,38,44,.9), rgba(18,18,21,.95)) !important; border: 1px solid rgba(255,169,138,.16) !important; box-shadow: inset 0 1px 0 rgba(255,244,239,.08), 0 18px 40px rgba(0,0,0,.35); color: #FFF4EF; }
+.ab-field > img, .ab-orb { background: #17171b !important; }
+.vc-chip, .vp-cmd { background: rgba(24,24,28,.8) !important; border-color: rgba(255,169,138,.22) !important; color: #FFF4EF; }
+.vp-btn { background: linear-gradient(160deg, #2a2a30, #0f0f12) !important; color: #FFF4EF !important; border: 1px solid rgba(255,169,138,.28); }
+.vp-cards, .vp-sides { color: #FFF4EF; }
+.sn-sheet { background: rgba(16,16,18,.96) !important; color: #FFF4EF; border: 1px solid rgba(255,169,138,.2); }
+.sn-burger { background: rgba(28,28,32,.8) !important; border-color: rgba(255,169,138,.35) !important; }
+.sp .sp-btn { background: linear-gradient(160deg, #2a2a30, #0f0f12); color: #FFF4EF; border-color: rgba(255,169,138,.3) !important; }
