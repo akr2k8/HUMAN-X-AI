@@ -13,6 +13,8 @@ export const NAV: [string, string][] = [
   ['Home', '/'],
   ['About', '/about'],
   ['Guides', '/guides'],
+  ['Research', '/research'],
+  ['ORIS', '/oris'],
   ['Contact', '/contact'],
 ];
 
@@ -29,6 +31,12 @@ export default function SiteNav({ path }: { path: string }) {
       <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
         <img src="/site/akr-coin-sm.webp" alt="AKR Genesis" width="192" height="192" decoding="async" />
       </Link>
+      {path === '/' && (
+        <span className="sn-wordmark" aria-hidden="true">
+          <b>AKR <span>GENESIS</span></b>
+          <small>INNOVATION <i>•</i> INTELLIGENCE <i>•</i> INFINITY</small>
+        </span>
+      )}
       <nav className="sn-links" aria-label="Main">
         {NAV.map(([label, to]) => (
           <Link key={to} to={to} className={path === to ? 'on' : ''} aria-current={path === to ? 'page' : undefined}>

@@ -8,6 +8,7 @@ import { findArticle } from './guides/shared';
 import { useScrollFx } from './fx/useScrollFx';
 import { useGlint } from './fx/useGlint';
 import SiteBackdrop from './fx/SiteBackdrop';
+const HomeScene = lazy(() => import('./scene/HomeScene'));
 import ScrollBar from './fx/ScrollBar';
 import { usePath } from './router';
 import { lazy, Suspense } from 'react';
@@ -33,7 +34,7 @@ export default function Site() {
   if (guideArticle) return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><GuideArticle path={path} /></Suspense>;
   return (
     <div className="site">
-      <SiteBackdrop />
+      {path === '/' ? <Suspense fallback={null}><HomeScene /></Suspense> : <SiteBackdrop />}
       <ScrollBar />
       <SiteNav path={path} />
       <main>

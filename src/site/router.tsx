@@ -1,6 +1,5 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react';
 import { glassNavigate } from './transition/glassNav';
-import { shatterNavigate } from './transition/shatter';
 
 // A very small router: it only needs the address bar path. Cloudflare serves index.html for every path.
 export function usePath(): string {
@@ -23,14 +22,13 @@ export function go(to: string) {
   window.scrollTo({ top: 0 });
 }
 
-export function Link({ to, onClick, shatter, ...rest }: { to: string; shatter?: boolean } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+export function Link({ to, onClick, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   const click = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     // Only a real nav click plays the glass change; scrolling and back/forward never do.
-    if (shatter) shatterNavigate(() => go(to), { x: e.clientX, y: e.clientY });
-    else glassNavigate(() => go(to), { x: e.clientX, y: e.clientY });
+    glassNavigate(() => go(to), { x: e.clientX, y: e.clientY });
   };
   return <a href={to} onClick={click} {...rest} />;
 }

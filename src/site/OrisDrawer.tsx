@@ -58,7 +58,7 @@ export default function OrisDrawer({ open, onClose }: { open: boolean; onClose: 
   return (
     <div className={`od${open ? ' open' : ''}`} aria-hidden={!open}>
       <div className="od-scrim" onClick={onClose} />
-      <section className="od-panel" role="dialog" aria-modal="true" aria-label="Ask ORIS">
+      <div className="od-panel" role="dialog" aria-modal="true" aria-label="Ask ORIS">
         <header className="od-head">
           <div><p className="od-kicker">ORIS AI</p><h2>Quick ask</h2></div>
           <button type="button" className="od-x" onClick={onClose} aria-label="Close">×</button>
@@ -95,7 +95,7 @@ export default function OrisDrawer({ open, onClose }: { open: boolean; onClose: 
             : <button type="button" className="od-send" onClick={() => void send(text)} disabled={!text.trim()}>Send</button>}
         </footer>
         <p className="od-note">Signed-in users only. <Link to="/oris" onClick={onClose}>Open the full ORIS page</Link></p>
-      </section>
+      </div>
     </div>
   );
 }
