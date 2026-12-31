@@ -1,6 +1,7 @@
 import DotField from './fx/DotField';
 import LogoScene from './fx/LogoScene';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import OrisDrawer from './OrisDrawer';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
 import { useHeroParallax } from './fx/useHeroParallax';
@@ -19,6 +20,8 @@ const MISSION = [
 export default function SiteHome() {
   const about = useRef<HTMLElement>(null);
   const hero = useRef<HTMLElement>(null);
+  const [askOpen, setAskOpen] = useState(false);
+  const closeAsk = useCallback(() => setAskOpen(false), []);
   useTilt([]);
   useHeroParallax(hero);
 
@@ -32,6 +35,7 @@ export default function SiteHome() {
   }, []);
 
   return (
+    <>
     <>
       <section className="sh" id="top" ref={hero} aria-label="AKR Genesis" style={{ position: 'relative', overflow: 'hidden' }}>
         <DotField color="255,140,36" density={18000} />
@@ -50,10 +54,9 @@ export default function SiteHome() {
               <span className="mr-txt"><small>Papers &amp; Guides</small>Explore Research</span>
               <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
-            <Link to="/guides" className="mr mr-guides" shatter data-glint>
-              <span className="mr-txt"><small>Guides</small>Browse Guides</span>
-              <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
+            <button type="button" className="mr mr-ask" data-glint onClick={() => setAskOpen(true)} aria-haspopup="dialog">
+              <span className="mr-txt"><small>ORIS</small>Quick ask</span>
+            </button>
           </div>
         </div>
         <div className="sh-vis" aria-hidden="true">
@@ -129,6 +132,8 @@ export default function SiteHome() {
         <span aria-hidden="true" />
         <h2>Building the Future with <b>Robotics &amp; AI.</b></h2>
       </section>
+    </>
+      <OrisDrawer open={askOpen} onClose={closeAsk} />
     </>
   );
 }

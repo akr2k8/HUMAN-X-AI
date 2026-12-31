@@ -467,3 +467,35 @@
 .sp h3 { font-size: clamp(15px, 1.2vw, 18px); }
 .sp p, .sp ul { font-size: clamp(15px, 1.1vw, 17px); }
 .mo { box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 8px 22px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.10); }
+
+/* ---- ORIS quick-ask drawer (homepage) ---- */
+.od-kbd { font: 600 10px/1 Inter, sans-serif; letter-spacing: .08em; padding: 3px 6px; margin-left: 8px; border-radius: 6px; border: 1px solid rgba(255,140,36,.4); color: #FFB36B; vertical-align: middle; }
+.mr-ask { cursor: pointer; font: inherit; }
+.od { position: fixed; inset: 0; z-index: 10050; pointer-events: none; }
+.od.open { pointer-events: auto; }
+.od-scrim { position: absolute; inset: 0; background: rgba(5,5,7,.6); opacity: 0; transition: opacity .25s ease; }
+.od.open .od-scrim { opacity: 1; }
+.od-panel { position: absolute; right: 0; top: var(--nav-h, 0px); bottom: 0; width: min(440px, 100%); display: flex; flex-direction: column; gap: 16px; padding: 24px; background: linear-gradient(160deg, rgba(40,40,46,.9), rgba(10,11,14,.95)); border-left: 1px solid rgba(255,140,36,.24); box-shadow: inset 1px 0 0 rgba(255,255,255,.06), -30px 0 60px -30px rgba(0,0,0,.8); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: #FFF4EF; transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.od.open .od-panel { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) { .od-panel, .od-scrim { transition: none; } }
+@media (max-width: 640px) { .od-panel { width: 100%; } }
+.od-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.od-kicker { margin: 0 0 4px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #FF8C24; }
+.od-head h2 { margin: 0; font: 400 22px/1.2 Michroma, Inter, sans-serif; letter-spacing: -.02em; }
+.od-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,140,36,.4); background: transparent; color: #FFF4EF; font-size: 22px; line-height: 1; cursor: pointer; }
+.od-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-right: 4px; }
+.od-starters { display: flex; flex-direction: column; gap: 8px; }
+.od-chip { text-align: left; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(255,140,36,.3); background: rgba(255,255,255,.03); color: #FFF4EF; font: inherit; font-size: 15px; cursor: pointer; }
+.od-chip:hover { border-color: rgba(255,107,0,.7); }
+.od-msg { display: grid; gap: 4px; }
+.od-who { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #BFB3AC; }
+.od-msg.assistant .od-who { color: #FF8C24; }
+.od-msg p { margin: 0; white-space: pre-wrap; line-height: 1.6; font-size: 15px; min-height: 1.6em; }
+.od-msg.err p { color: #FFB36B; }
+.od-foot { display: flex; gap: 8px; align-items: flex-end; }
+.od-input { flex: 1; resize: none; min-height: 48px; max-height: 140px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(255,140,36,.3); background: rgba(5,5,7,.6); color: #FFF4EF; font: inherit; font-size: 16px; outline: none; }
+.od-input:focus { border-color: #FF6B00; box-shadow: 0 0 0 3px rgba(255,107,0,.2); }
+.od-send { min-height: 48px; padding: 0 18px; border-radius: 14px; border: 0; background: #FF6B00; color: #050507; font: 700 15px Inter, sans-serif; cursor: pointer; }
+.od-send:disabled { opacity: .45; cursor: default; }
+.od-note { margin: 0; font-size: 12px; color: #BFB3AC; }
+.od-note a { color: #FFB36B; }
