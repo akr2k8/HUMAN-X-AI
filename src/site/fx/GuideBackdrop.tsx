@@ -5,8 +5,8 @@ import * as THREE from 'three';
 // (after the reference art), and a drifting particle field. Dots are round and glowing, not squares.
 // The helices sink slightly as you scroll. Pauses in hidden tabs, still for reduced motion,
 // hidden if WebGL is missing.
-const GOLD = new THREE.Color(0xe0a21f);
-const CYAN = new THREE.Color(0x4fd1ff);
+const GOLD = new THREE.Color(0xff6b00);
+const CYAN = new THREE.Color(0xffb36b);
 
 function glowTexture() {
   const c = document.createElement('canvas');
