@@ -32,7 +32,7 @@ const PATH = new THREE.CatmullRomCurve3([
 
 // Shared state, written by scroll and read every frame. Refs, not React state,
 // so scrolling never re-renders React.
-type Shared = { progress: MutableRefObject<number>; section: MutableRefObject<number>; reduce: boolean };
+type Shared = { progress: MutableRefObject<number>; section: MutableRefObject<number>; reduce: boolean; count: number };
 
 const backdropVert = /* glsl */ `
   varying vec2 vUv;
@@ -99,7 +99,8 @@ function Backdrop({ reduce }: { reduce: boolean }) {
 
 function Particles({ shared }: { shared: Shared }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
-  const shapes = useMemo(() => buildShapes(COUNT), []);
+  const COUNT = shared.count;
+  const shapes = useMemo(() => buildShapes(COUNT), [COUNT]);
   const morph = useRef({ value: 0 });
   const lastSection = useRef(-1);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -246,7 +247,16 @@ export default function HomeScene() {
   const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [ok] = useState(webglSupported);
   const [dpr, setDpr] = useState<[number, number]>([1, 2]);
-  const shared = useMemo<Shared>(() => ({ progress: { current: 0 }, section: { current: 0 }, reduce }), [reduce]);
+  const [count] = useState(() => (window.innerWidth < 768 ? 600 : COUNT));
+  const [paused, setPaused] = useState(false);
+  const shared = useMemo<Shared>(() => ({ progress: { current: 0 }, section: { current: 0 }, reduce, count }), [reduce, count]);
+
+  // Stop rendering while the tab is hidden.
+  useEffect(() => {
+    const onVis = () => setPaused(document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
   // Scroll progress across the whole page drives the camera and the morph.
   useEffect(() => {
@@ -269,7 +279,7 @@ export default function HomeScene() {
     <div className="home-scene" aria-hidden="true">
       <Canvas
         dpr={dpr}
-        frameloop={reduce ? 'demand' : 'always'}
+        frameloop={reduce || paused ? 'demand' : 'always'}
         camera={{ position: [0, 0.6, 9], fov: 55, near: 0.1, far: 100 }}
         gl={{ alpha: false, antialias: false, powerPreference: 'low-power' }}
         style={{ pointerEvents: 'none' }}

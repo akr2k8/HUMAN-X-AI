@@ -37,6 +37,20 @@ export default function SiteHome() {
   useTilt([]);
   useHeroParallax(hero);
   useHomeMicro();
+  useEffect(() => {
+    const el = hero.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, el.offsetHeight * 0.8)));
+      el.style.setProperty('--hm-p', p.toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
 
   // Cards rise gently when they come into view.
   useEffect(() => {
@@ -49,6 +63,7 @@ export default function SiteHome() {
 
   return (
     <>
+    <div className="home-glows" aria-hidden="true"><i className="hg hg-gold" /><i className="hg hg-cyan" /></div>
     <>
       <section className="hm hm-bg" id="top" ref={hero} aria-label="AKR Genesis">
         <svg className="hm-ribbons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
