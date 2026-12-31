@@ -4,6 +4,7 @@ import OrisDrawer from './OrisDrawer';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
 import { useHeroParallax } from './fx/useHeroParallax';
+import { useHomeMicro } from './fx/useHomeMicro';
 
 // Homepage: 1) identity, 2) who we are, 3) closing line (the footer follows).
 // Every company statement below is the founder's own About text. Do not add claims here.
@@ -35,6 +36,7 @@ export default function SiteHome() {
   const closeAsk = useCallback(() => setAskOpen(false), []);
   useTilt([]);
   useHeroParallax(hero);
+  useHomeMicro();
 
   // Cards rise gently when they come into view.
   useEffect(() => {
@@ -68,12 +70,12 @@ export default function SiteHome() {
           <p className="hm-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
           <p className="hm-lead"><strong>Building Tomorrow, Starting Today.</strong> An independent technology initiative exploring artificial intelligence, robotics, research and intelligent digital experiences.</p>
           <div className="hm-btns">
-            <button type="button" className="hm-pill" onClick={() => setAskOpen(true)} aria-haspopup="dialog" data-glint>
+            <button type="button" className="hm-pill" onClick={() => setAskOpen(true)} aria-haspopup="dialog" data-glint data-magnetic>
               <span className="hm-pill-ico" aria-hidden="true"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
               <span className="hm-pill-txt">ORIS AI</span>
               <Arr />
             </button>
-            <Link to="/guides" className="hm-pill hm-guides" data-glint>
+            <Link to="/guides" className="hm-pill hm-guides" data-glint data-magnetic>
               <span className="hm-pill-txt">Guides</span>
               <Arr />
             </Link>
@@ -85,16 +87,16 @@ export default function SiteHome() {
         </div>
 
         <div className="hm-strip">
-          <Link to="/oris" className="hm-card" data-glint>
+          <Link to="/oris" className="hm-card" data-glint data-spot>
             <Ic d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M7 7h10v10H7z" />
             <span><h3>ORIS AI</h3><p>Your Intelligent Companion</p></span>
             <Arr />
           </Link>
-          <div className="hm-card">
+          <div className="hm-card" data-spot>
             <Ic d="M4 20h4l2-8 4-3 3 2M14 6l3-3 3 3-3 3M9 12l-3-4" />
             <span><h3>Robotics Development</h3><p>Building the Next Era</p></span>
           </div>
-          <Link to="/research" className="hm-card" data-glint>
+          <Link to="/research" className="hm-card" data-glint data-spot>
             <Ic d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9" />
             <span><h3>Research &amp; Innovation</h3><p>Exploring the Unknown</p></span>
             <Arr />
