@@ -602,3 +602,32 @@ main .hm-card p { opacity: 1 !important; }
   .site section.hm.hm-bg::before { background: linear-gradient(180deg, rgba(5,5,7,.92) 0, rgba(5,5,7,.6) 45%, rgba(5,5,7,.9) 100%); }
   .site section.hm.hm-bg { background-size: cover !important; background-position: 78% 20% !important; }
 }
+
+/* ---------- Homepage animations (all off for reduced motion) ---------- */
+@keyframes hm-drift { from { transform: translate3d(-1.2%, 0, 0) scale(1.03); } to { transform: translate3d(1.2%, -1.2%, 0) scale(1.03); } }
+@keyframes hm-clip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hm-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hm-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,140,36,0); } 50% { box-shadow: 0 0 0 6px rgba(255,140,36,.14), 0 14px 40px -12px rgba(255,107,0,.55); } }
+@keyframes hm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes hm-pulse { 0%, 100% { transform: scaleX(.35); opacity: .6; } 50% { transform: scaleX(1); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-ribbons { animation: hm-drift 16s ease-in-out infinite alternate; }
+  .hm-title { animation: hm-clip 1.2s cubic-bezier(.2,.7,.2,1) .15s both; }
+  .hm-kicker::after { transform-origin: left; animation: hm-line 1s cubic-bezier(.2,.7,.2,1) .1s both; }
+  .hm-vectra::after { transform-origin: right; animation: hm-line 1s cubic-bezier(.2,.7,.2,1) 1s both; }
+  .hm-btns .hm-pill:first-child { animation: hm-glow 3.2s ease-in-out 1.2s infinite; }
+  .hm-card:nth-child(1) { animation: hm-rise .8s cubic-bezier(.2,.7,.2,1) .5s both; }
+  .hm-card:nth-child(2) { animation: hm-rise .8s cubic-bezier(.2,.7,.2,1) .62s both; }
+  .hm-card:nth-child(3) { animation: hm-rise .8s cubic-bezier(.2,.7,.2,1) .74s both; }
+  .hm-ic { animation: hm-float 5s ease-in-out infinite; }
+  .hm-card:nth-child(2) .hm-ic { animation-delay: .8s; }
+  .hm-card:nth-child(3) .hm-ic { animation-delay: 1.6s; }
+  .hm-scroll::after { transform-origin: right; animation: hm-pulse 2.6s ease-in-out infinite; }
+  .hm-card .hm-arrow { transition: transform .25s ease; }
+  a.hm-card:hover .hm-arrow { transform: translateX(5px); }
+  .hm-pill .hm-arrow { transition: transform .25s ease; }
+  .hm-pill:hover .hm-arrow { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-ribbons, .hm-title, .hm-kicker::after, .hm-vectra::after, .hm-ic, .hm-scroll::after { animation: none !important; }
+}
