@@ -1,6 +1,6 @@
-import DotField from './fx/DotField';
 import LogoScene from './fx/LogoScene';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import OrisDrawer from './OrisDrawer';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
 import { useHeroParallax } from './fx/useHeroParallax';
@@ -16,9 +16,23 @@ const MISSION = [
   'Continuously learn, experiment, research and innovate.',
 ];
 
+const Arr = () => (
+  <svg className="hm-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+const Ic = ({ d }: { d: string }) => (
+  <svg className="hm-ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
 export default function SiteHome() {
   const about = useRef<HTMLElement>(null);
   const hero = useRef<HTMLElement>(null);
+  const [askOpen, setAskOpen] = useState(false);
+  const closeAsk = useCallback(() => setAskOpen(false), []);
   useTilt([]);
   useHeroParallax(hero);
 
@@ -33,36 +47,61 @@ export default function SiteHome() {
 
   return (
     <>
-      <section className="sh" id="top" ref={hero} aria-label="AKR Genesis" style={{ position: 'relative', overflow: 'hidden' }}>
-        <DotField color="255,140,36" density={18000} />
-        <div className="sh-copy">
-          <h1 className="sh-title" aria-label="AKR.GENESIS">{'AKR.GENESIS'.split('').map((c, i) => <span key={i} className="ch" aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.05}s` }}>{c === '.' ? <span>.</span> : c}</span>)}</h1>
-          <p className="sh-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
-          <p className="sh-sub">Built by Humans. <span>Accelerated by AI.</span></p>
-          <div className="sh-cta">
-            <Link to="/oris" className="mo" shatter data-glint>
-              <span className="mo-orb" aria-hidden="true"><i /><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
-              <span className="mo-txt"><small>Your AI Companion</small>Meet ORIS</span>
-              <svg className="mo-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
-            <Link to="/research" className="mr" shatter data-glint>
-              <span className="mr-ico" aria-hidden="true"><i /><i /><i /><i /></span>
-              <span className="mr-txt"><small>Papers &amp; Guides</small>Explore Research</span>
-              <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
-            <Link to="/guides" className="mr mr-guides" shatter data-glint>
-              <span className="mr-txt"><small>Guides</small>Browse Guides</span>
-              <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    <>
+      <section className="hm hm-bg" id="top" ref={hero} aria-label="AKR Genesis">
+        <svg className="hm-ribbons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="hm-rib" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#FF6B00" stopOpacity="0" />
+              <stop offset=".5" stopColor="#FF8C24" stopOpacity=".95" />
+              <stop offset="1" stopColor="#FFB36B" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M-100 700 C 300 380, 700 820, 1000 420 S 1500 120, 1700 260" fill="none" stroke="url(#hm-rib)" strokeWidth="58" opacity=".5" />
+          <path d="M-100 830 C 400 520, 800 900, 1100 540 S 1550 260, 1750 420" fill="none" stroke="url(#hm-rib)" strokeWidth="16" opacity=".75" />
+          <path d="M980 -40 C 1150 180, 1400 90, 1720 -20" fill="none" stroke="url(#hm-rib)" strokeWidth="9" opacity=".45" />
+        </svg>
+
+        <div className="hm-copy">
+          <p className="hm-kicker">Built by Humans. Accelerated by AI.</p>
+          <h1 className="hm-title"><span>AKR </span><span className="hm-o">GENESIS</span></h1>
+          <p className="hm-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
+          <p className="hm-lead"><strong>Building Tomorrow, Starting Today.</strong> An independent technology initiative exploring artificial intelligence, robotics, research and intelligent digital experiences.</p>
+          <div className="hm-btns">
+            <button type="button" className="hm-pill" onClick={() => setAskOpen(true)} aria-haspopup="dialog" data-glint>
+              <span className="hm-pill-ico" aria-hidden="true"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
+              <span className="hm-pill-txt">ORIS AI</span>
+              <Arr />
+            </button>
+            <Link to="/guides" className="hm-pill hm-guides" data-glint>
+              <span className="hm-pill-txt">Guides</span>
+              <Arr />
             </Link>
           </div>
         </div>
-        <div className="sh-vis" aria-hidden="true">
-          <picture>
-            <source media="(max-aspect-ratio: 1/1)" srcSet="/site/hero-tall.webp" />
-            <img src="/site/hero-wide.webp" alt="" fetchPriority="high" decoding="async" />
-          </picture>
-          <i className="sh-sweep" />
+
+        <div className="hm-visual">
+          <Link to="/vectra" className="hm-vectra">VECTRA<small>UNIT A1</small></Link>
         </div>
+
+        <div className="hm-strip">
+          <Link to="/oris" className="hm-card" data-glint>
+            <Ic d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M7 7h10v10H7z" />
+            <span><h3>ORIS AI</h3><p>Your Intelligent Companion</p></span>
+            <Arr />
+          </Link>
+          <div className="hm-card">
+            <Ic d="M4 20h4l2-8 4-3 3 2M14 6l3-3 3 3-3 3M9 12l-3-4" />
+            <span><h3>Robotics Development</h3><p>Building the Next Era</p></span>
+          </div>
+          <Link to="/research" className="hm-card" data-glint>
+            <Ic d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9" />
+            <span><h3>Research &amp; Innovation</h3><p>Exploring the Unknown</p></span>
+            <Arr />
+          </Link>
+        </div>
+
+        <a className="hm-scroll" href="#about">Scroll to Explore</a>
       </section>
 
       <div className="kw" aria-hidden="true">
@@ -129,6 +168,8 @@ export default function SiteHome() {
         <span aria-hidden="true" />
         <h2>Building the Future with <b>Robotics &amp; AI.</b></h2>
       </section>
+    </>
+      <OrisDrawer open={askOpen} onClose={closeAsk} />
     </>
   );
 }
