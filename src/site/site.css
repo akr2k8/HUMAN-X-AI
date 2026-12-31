@@ -421,3 +421,8 @@
 .sn-sheet { background: rgba(16,16,18,.96) !important; color: #FFF4EF; border: 1px solid rgba(255,169,138,.2); }
 .sn-burger { background: rgba(28,28,32,.8) !important; border-color: rgba(255,169,138,.35) !important; }
 .sp .sp-btn { background: linear-gradient(160deg, #2a2a30, #0f0f12); color: #FFF4EF; border-color: rgba(255,169,138,.3) !important; }
+
+/* ---- Guide cards on the Articles hub: dark metallic cards with cream text (fixes white cards) ---- */
+.gh-card { background: linear-gradient(165deg, rgba(40,40,46,.92), rgba(18,18,21,.96)) !important; border: 1px solid rgba(255,169,138,.2) !important; color: #FFF4EF !important; }
+.gh-card h2, .gh-card h3, .gh-card .gh-n, .gh-card .gh-cat { color: #FFF4EF !important; }
+.gh-card p, .gh-card .gh-foot { color: #BFB3AC !important; }
