@@ -37,14 +37,18 @@ export default function SiteHome() {
           <p className="sh-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
           <p className="sh-sub">Built by Humans. <span>Accelerated by AI.</span></p>
           <div className="sh-cta">
-            <Link to="/oris" className="mo">
+            <Link to="/oris" className="mo" shatter>
               <span className="mo-orb" aria-hidden="true"><i /><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
               <span className="mo-txt"><small>Your AI Companion</small>Meet ORIS</span>
               <svg className="mo-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
-            <Link to="/research" className="mr">
+            <Link to="/research" className="mr" shatter>
               <span className="mr-ico" aria-hidden="true"><i /><i /><i /><i /></span>
               <span className="mr-txt"><small>Papers &amp; Guides</small>Explore Research</span>
+              <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </Link>
+            <Link to="/guides" className="mr mr-guides" shatter>
+              <span className="mr-txt"><small>Guides</small>Browse Guides</span>
               <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
           </div>
