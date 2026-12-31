@@ -34,7 +34,7 @@ export default function SiteHome() {
   return (
     <>
       <section className="sh" id="top" ref={hero} aria-label="AKR Genesis" style={{ position: 'relative', overflow: 'hidden' }}>
-        <DotField color="130,255,120" density={18000} />
+        <DotField color="255,140,36" density={18000} />
         <div className="sh-copy">
           <h1 className="sh-title" aria-label="AKR.GENESIS">{'AKR.GENESIS'.split('').map((c, i) => <span key={i} className="ch" aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.05}s` }}>{c === '.' ? <span>.</span> : c}</span>)}</h1>
           <p className="sh-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
