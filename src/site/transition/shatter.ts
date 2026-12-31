@@ -91,10 +91,49 @@ function crackLines(cx: number, cy: number, W: number, H: number): SVGSVGElement
   return svg;
 }
 
+// One trimmed copy of the visible viewport, built once. Each shard clones this small snapshot instead of
+// the whole page, which is what made the click handler slow on phones.
+function buildSnapshot(site: HTMLElement, H: number): HTMLElement {
+  // Walk down through single-child wrappers so we trim the real content level.
+  let depth = 0, level: HTMLElement = site;
+  while (level.children.length === 1 && level.children[0] instanceof HTMLElement) { level = level.children[0] as HTMLElement; depth++; }
+  const offscreen = Array.from(level.children).map((k) => {
+    const r = (k as HTMLElement).getBoundingClientRect();
+    return r.bottom < -40 || r.top > H + 40;
+  });
+  const snap = site.cloneNode(true) as HTMLElement;
+  let cur: HTMLElement = snap;
+  for (let i = 0; i < depth; i++) cur = cur.children[0] as HTMLElement;
+  Array.from(cur.children).forEach((k, i) => { if (offscreen[i]) k.remove(); });
+
+  snap.classList.add('sh-shot');
+  snap.removeAttribute('id');
+  snap.querySelectorAll('canvas').forEach((c) => ((c as HTMLElement).style.visibility = 'hidden'));
+  snap.querySelectorAll<HTMLElement>('.fx, .rv, .rv-g').forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; });
+  snap.querySelectorAll<HTMLElement>('.sh-copy > *, .sh-cta a').forEach((el) => { el.style.animation = 'none'; el.style.opacity = '1'; });
+  snap.querySelectorAll<HTMLElement>('*').forEach((el) => { el.style.backdropFilter = 'none'; el.style.setProperty('-webkit-backdrop-filter', 'none'); el.style.filter = 'none'; el.style.animation = 'none'; el.style.transition = 'none'; });
+  snap.style.height = `${H}px`;
+  snap.style.overflow = 'hidden';
+  snap.style.animation = 'none';
+  snap.style.opacity = '1';
+  snap.style.visibility = 'visible';
+  snap.style.background = getComputedStyle(site).backgroundColor || '#101012';
+  return snap;
+}
+
 export function shatterNavigate(commit: () => void, origin?: { x: number; y: number }): void {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canAnimate = typeof Element.prototype.animate === 'function';
   if (!SHATTER_ON || busy || !canAnimate) { commit(); return; }
+
+  // Phones and weak devices get a quick fade instead of the shard animation: the page swap while shards are
+  // on screen is too heavy for them and makes the screen hang.
+  const weak = window.innerWidth < 800 || (navigator.hardwareConcurrency ?? 8) <= 4 || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
+  if (weak) {
+    commit();
+    document.querySelector('.site')?.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+    return;
+  }
 
   if (reduce) {
     commit();
@@ -130,6 +169,7 @@ export function shatterNavigate(commit: () => void, origin?: { x: number; y: num
     const maxDist = Math.hypot(W, H);
     const NS = 'http://www.w3.org/2000/svg';
     const pieces: { el: HTMLDivElement; cx: number; cy: number }[] = [];
+    const snap = buildSnapshot(site, H);
     for (const poly of polys) {
       const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
       const bx = Math.min(...xs), by = Math.min(...ys);
@@ -148,21 +188,7 @@ export function shatterNavigate(commit: () => void, origin?: { x: number; y: num
       clipLayer.style.clipPath = `polygon(${clipPts})`;
       (clipLayer.style as CSSStyleDeclaration & { webkitClipPath?: string }).webkitClipPath = `polygon(${clipPts})`;
 
-      const copy = site.cloneNode(true) as HTMLElement;
-      copy.classList.add('sh-shot');
-      copy.removeAttribute('id');
-      copy.querySelectorAll('canvas').forEach((c) => ((c as HTMLElement).style.visibility = 'hidden'));
-      // The copy must show finished content: clear the hidden-until-revealed and entrance-animation states.
-      copy.querySelectorAll<HTMLElement>('.fx, .rv, .rv-g').forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; });
-      copy.querySelectorAll<HTMLElement>('.sh-copy > *, .sh-cta a').forEach((el) => { el.style.animation = 'none'; el.style.opacity = '1'; });
-      // Only the visible viewport is needed; heavy effects are stripped from the copies to keep the frame rate up.
-      copy.style.height = `${H}px`;
-      copy.style.animation = 'none';
-      copy.style.opacity = '1';
-      copy.style.visibility = 'visible';
-      copy.style.background = getComputedStyle(site).backgroundColor || '#101012';
-      copy.style.overflow = 'hidden';
-      copy.querySelectorAll<HTMLElement>('*').forEach((el) => { el.style.backdropFilter = 'none'; el.style.setProperty('-webkit-backdrop-filter', 'none'); el.style.filter = 'none'; el.style.animation = 'none'; el.style.transition = 'none'; });
+      const copy = snap.cloneNode(true) as HTMLElement;
       copy.style.top = `${-scrollY - by}px`;
       copy.style.left = `${-bx}px`;
       copy.style.width = `${W}px`;
