@@ -198,3 +198,7 @@
 .gh-chip.on { background: #FF6B00; border-color: #FF6B00; color: #050507; }
 .gh-search:focus { border-color: #FF6B00; box-shadow: 0 0 0 4px rgba(255,107,0,.2); }
 .gh-card .gh-art { filter: hue-rotate(165deg) saturate(1.15); }
+.ga-fig img { filter: hue-rotate(165deg) saturate(1.15); }
+@media (max-width: 640px) { .ga-hero-art { opacity: .28; } }
+/* Article body: dim the backdrop so the reading text stays clear */
+.ga .guide-backdrop { opacity: .35; }
