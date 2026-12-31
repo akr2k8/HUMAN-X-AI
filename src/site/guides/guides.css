@@ -181,3 +181,20 @@
   .gh-card .gh-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 100%); mask-composite: intersect; }
   .gh-card .gh-art3d { -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 45%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 60% at 50% 45%, #000 55%, transparent 100%); }
 }
+
+/* ---- Apex theme for Guides and Research (style only; copy and layout unchanged) ---- */
+.gh, .ga { --gd-bg: #050507; --gd-gold: #FF6B00; --gd-soft: #FF8C24; --gd-line: rgba(255,140,36,.22); --gd-card: rgba(16,17,22,.62); --gd-ink: #FFF4EF; --gd-mute: #BFB3AC; background: #050507; }
+.gh-hero, .ga-hero { background: radial-gradient(120% 80% at 50% 0%, #2a1206 0%, #0A0B0E 55%, #050507 82%); }
+.gh-orb.b { background: #FF6B00; }
+.gh-beam { background: radial-gradient(closest-side, rgba(255,107,0,.22), transparent 70%); }
+.gh-title, .ga-hero h1 { font-family: Michroma, Inter, sans-serif; font-weight: 400; letter-spacing: -.03em; }
+.gh-title em { font-style: italic; background: linear-gradient(100deg,#FFB36B,#FF6B00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.gh-card { border: 1px solid rgba(255,140,36,.24) !important; background: linear-gradient(160deg, rgba(40,40,46,.7), rgba(16,17,22,.6)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 40px -22px rgba(0,0,0,.8); }
+.gh-card:hover, .gh-card:focus-visible { border-color: rgba(255,107,0,.7) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 24px 60px -20px rgba(255,107,0,.45); }
+.gh-card h2, .gh-card h3 { font-family: Inter, sans-serif; font-weight: 700; }
+.gh-n { font-family: Michroma, Inter, sans-serif; font-style: normal; color: #FF8C24; font-variant-numeric: tabular-nums; }
+.gh-cat { border: 1px solid rgba(255,140,36,.5); color: #FF8C24; border-radius: 999px; padding: 4px 12px; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.gh-go { border: 1px solid rgba(255,140,36,.6); border-radius: 999px; padding: 8px 16px; color: #FFF4EF; }
+.gh-chip.on { background: #FF6B00; border-color: #FF6B00; color: #050507; }
+.gh-search:focus { border-color: #FF6B00; box-shadow: 0 0 0 4px rgba(255,107,0,.2); }
+.gh-card .gh-art { filter: hue-rotate(165deg) saturate(1.15); }
