@@ -8,11 +8,11 @@
 
 export const SHATTER_ON = true;
 
-const SHARDS_MIN = 30, SHARDS_MAX = 45;
+export const SHARDS_MIN = 30, SHARDS_MAX = 45;
 const CRACK_MS = 300, FALL_MS = 1200;
 let busy = false;
 
-type P = [number, number];
+export type P = [number, number];
 
 function area(poly: P[]): number {
   let a = 0;
@@ -45,8 +45,8 @@ function clip(poly: P[], nx: number, ny: number, c: number): P[] {
   return out;
 }
 
-function makeShards(W: number, H: number): P[][] {
-  const target = SHARDS_MIN + Math.floor(Math.random() * (SHARDS_MAX - SHARDS_MIN + 1));
+export function makeShards(W: number, H: number, count?: number): P[][] {
+  const target = count ?? SHARDS_MIN + Math.floor(Math.random() * (SHARDS_MAX - SHARDS_MIN + 1));
   let polys: P[][] = [[[0, 0], [W, 0], [W, H], [0, H]]];
   let guard = 0;
   while (polys.length < target && guard++ < 400) {

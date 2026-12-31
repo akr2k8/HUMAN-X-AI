@@ -3,6 +3,7 @@ import LogoScene from './fx/LogoScene';
 import { useEffect, useRef } from 'react';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
+import { useHeroParallax } from './fx/useHeroParallax';
 
 // Homepage: 1) identity, 2) who we are, 3) closing line (the footer follows).
 // Every company statement below is the founder's own About text. Do not add claims here.
@@ -17,7 +18,9 @@ const MISSION = [
 
 export default function SiteHome() {
   const about = useRef<HTMLElement>(null);
+  const hero = useRef<HTMLElement>(null);
   useTilt([]);
+  useHeroParallax(hero);
 
   // Cards rise gently when they come into view.
   useEffect(() => {
@@ -30,24 +33,24 @@ export default function SiteHome() {
 
   return (
     <>
-      <section className="sh" id="top" aria-label="AKR Genesis" style={{ position: 'relative', overflow: 'hidden' }}>
-        <DotField color="130,255,120" density={18000} />
+      <section className="sh" id="top" ref={hero} aria-label="AKR Genesis" style={{ position: 'relative', overflow: 'hidden' }}>
+        <DotField color="255,140,36" density={18000} />
         <div className="sh-copy">
           <h1 className="sh-title" aria-label="AKR.GENESIS">{'AKR.GENESIS'.split('').map((c, i) => <span key={i} className="ch" aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.05}s` }}>{c === '.' ? <span>.</span> : c}</span>)}</h1>
           <p className="sh-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
           <p className="sh-sub">Built by Humans. <span>Accelerated by AI.</span></p>
           <div className="sh-cta">
-            <Link to="/oris" className="mo" shatter>
+            <Link to="/oris" className="mo" shatter data-glint>
               <span className="mo-orb" aria-hidden="true"><i /><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
               <span className="mo-txt"><small>Your AI Companion</small>Meet ORIS</span>
               <svg className="mo-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
-            <Link to="/research" className="mr" shatter>
+            <Link to="/research" className="mr" shatter data-glint>
               <span className="mr-ico" aria-hidden="true"><i /><i /><i /><i /></span>
               <span className="mr-txt"><small>Papers &amp; Guides</small>Explore Research</span>
               <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
-            <Link to="/guides" className="mr mr-guides" shatter>
+            <Link to="/guides" className="mr mr-guides" shatter data-glint>
               <span className="mr-txt"><small>Guides</small>Browse Guides</span>
               <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
