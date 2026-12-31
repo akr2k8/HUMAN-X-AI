@@ -47,10 +47,6 @@ export default function SiteHome() {
               <span className="mr-txt"><small>Papers &amp; Guides</small>Explore Research</span>
               <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
-            <Link to="/guides" className="mr mr-guides" shatter>
-              <span className="mr-txt"><small>Guides</small>Browse Guides</span>
-              <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
           </div>
         </div>
         <div className="sh-vis" aria-hidden="true">
