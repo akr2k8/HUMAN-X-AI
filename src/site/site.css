@@ -21,7 +21,8 @@
 .sn-burger { display: none; }
 
 /* ---------- hero: text and picture each have their own box, so they can never overlap ---------- */
-.site { --nav-h: calc(clamp(14px,2.4vw,34px) * 2 + clamp(46px,4.4vw,68px)); --hero:#101012; }
+.site { --orange:#FF6B00; --orange-soft:#FF9E44; --amber:#FFB36B; --hairline-orange: rgba(255,140,36,.24);
+  --nav-h: calc(clamp(14px,2.4vw,34px) * 2 + clamp(46px,4.4vw,68px)); --hero:#101012; }
 .sh { position: relative; display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); min-height: 100svh; overflow: hidden; background: var(--hero); }
 .sh-copy { position: relative; z-index: 2; align-self: center; min-width: 0; padding: var(--nav-h) clamp(8px,2vw,32px) clamp(28px,6vh,80px) clamp(20px,5.1vw,86px); }
 .sh-title { margin: 0; font-family: Michroma, Inter, sans-serif; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; font-size: clamp(28px, min(4.9vw, 13vh), 82px);
@@ -444,3 +445,15 @@
 /* Hero: the robot picture must not block the CTA buttons */
 .sh-vis { pointer-events: none; }
 .sh-cta { position: relative; z-index: 3; }
+
+/* ---------- cursor glint (useGlint) and hero parallax (useHeroParallax) ---------- */
+[data-glint] { position: relative; }
+[data-glint] > .glint { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(255,140,36,.28), rgba(255,107,0,.08) 40%, transparent 70%); }
+[data-glint]:hover > .glint { opacity: 1; }
+.sn[data-glint] > .glint { border-radius: 0; }
+.sh { perspective: 1400px; }
+.sh-vis picture { transform: perspective(1400px) translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0) rotateY(calc(var(--px, 0) * 3.5deg)) rotateX(calc(var(--py, 0) * -2.5deg)) scale(1.03);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .sh-vis picture { transform: none; transition: none; } [data-glint] > .glint { display: none; } }
+@media (hover: none), (pointer: coarse) { .sh-vis picture { transform: none; } }

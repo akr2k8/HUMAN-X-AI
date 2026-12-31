@@ -25,7 +25,7 @@ const Arrow = () => (
 export default function SiteNav({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sn">
+    <header className="sn" data-glint>
       <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
         <img src="/site/akr-coin-sm.webp" alt="AKR Genesis" width="192" height="192" decoding="async" />
       </Link>
@@ -38,7 +38,7 @@ export default function SiteNav({ path }: { path: string }) {
       </nav>
       {/* The homepage has its own single ORIS button in the first section; other pages keep this one. */}
       {path !== '/' && <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>}
-      <a className="sn-join" href={JOIN_HREF}>
+      <a className="sn-join" href={JOIN_HREF} data-glint>
         Join Our Team <Arrow />
       </a>
       <button className="sn-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>

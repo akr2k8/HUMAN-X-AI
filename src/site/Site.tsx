@@ -6,6 +6,7 @@ import SiteFooter from './SiteFooter';
 import SitePage from './SitePage';
 import { findArticle } from './guides/shared';
 import { useScrollFx } from './fx/useScrollFx';
+import { useGlint } from './fx/useGlint';
 import SiteBackdrop from './fx/SiteBackdrop';
 import ScrollBar from './fx/ScrollBar';
 import { usePath } from './router';
@@ -21,6 +22,7 @@ const GuideArticle = lazy(() => import('./guides/GuideArticle'));
 export default function Site() {
   const path = usePath();
   useScrollFx([path]);
+  useGlint();
   const page = NAV.find(([, to]) => to === path);
   if (path === '/oris/about') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisAbout /></Suspense>;
   if (path === '/oris/help') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisHelp /></Suspense>;
