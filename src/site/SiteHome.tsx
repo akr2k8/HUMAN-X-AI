@@ -25,18 +25,6 @@ export default function SiteHome() {
   useTilt([]);
   useHeroParallax(hero);
 
-  // Quick ask shortcuts: Ctrl/Cmd+K toggles, / opens (not while typing in a field).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      const typing = !!t?.closest?.('input, textarea, [contenteditable="true"]');
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setAskOpen((v) => !v); }
-      else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); setAskOpen(true); }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
   // Cards rise gently when they come into view.
   useEffect(() => {
     const items = about.current?.querySelectorAll('.rv') ?? [];
@@ -66,12 +54,8 @@ export default function SiteHome() {
               <span className="mr-txt"><small>Papers &amp; Guides</small>Explore Research</span>
               <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </Link>
-            <Link to="/guides" className="mr mr-guides" shatter data-glint>
-              <span className="mr-txt"><small>Guides</small>Browse Guides</span>
-              <svg className="mr-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
             <button type="button" className="mr mr-ask" data-glint onClick={() => setAskOpen(true)} aria-haspopup="dialog">
-              <span className="mr-txt"><small>ORIS</small>Quick ask <kbd className="od-kbd">Ctrl K</kbd></span>
+              <span className="mr-txt"><small>ORIS</small>Quick ask</span>
             </button>
           </div>
         </div>
