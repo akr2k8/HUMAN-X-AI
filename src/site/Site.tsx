@@ -5,6 +5,7 @@ import SiteHome from './SiteHome';
 import SiteFooter from './SiteFooter';
 import SiteUtilityBar from './SiteUtilityBar';
 import DemoPage from './DemoPage';
+import { SolutionsPage, PricingPage } from './SolutionsPage';
 import SitePage from './SitePage';
 import { findArticle } from './guides/shared';
 import { useScrollFx } from './fx/useScrollFx';
@@ -41,7 +42,7 @@ export default function Site() {
       <SiteUtilityBar />
       <SiteNav path={path} />
       <main>
-        {path === '/' ? <SiteHome /> : path === '/demo' ? <DemoPage /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
+        {path === '/' ? <SiteHome /> : path === '/demo' ? <DemoPage /> : path === '/solutions' ? <SolutionsPage /> : path === '/pricing' ? <PricingPage /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
       </main>
       <SiteFooter />
     </div>

@@ -9,14 +9,22 @@ const JOIN_HREF =
     'Hello AKR Genesis team,\n\nI would like to join your team.\n\nName:\nRole I am interested in:\nMy skills:\nLinks (portfolio / GitHub / LinkedIn):\nWhy I want to join:\n',
   );
 
+// Required header items. Pages such as About, Guides and Contact stay reachable from the footer,
+// the utility bar and the homepage.
 export const NAV: [string, string][] = [
   ['Home', '/'],
-  ['About', '/about'],
-  ['Guides', '/guides'],
+  ['Solutions', '/solutions'],
+  ['HUMAN X AI', '/solutions#human-x-ai'],
+  ['ORIS AI', '/oris'],
+  ['VECTRA', '/vectra'],
   ['Research & Labs', '/research'],
-  ['ORIS', '/oris'],
-  ['Contact', '/contact'],
+  ['Pricing', '/pricing'],
 ];
+
+const navItem = (label: string, to: string, className: string, onClick?: () => void) =>
+  to.includes('#')
+    ? <a key={to} href={to} className={className} onClick={onClick}>{label}</a>
+    : <Link key={to} to={to} className={className} aria-current={className === 'on' ? 'page' : undefined} onClick={onClick}>{label}</Link>;
 
 const Arrow = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -38,11 +46,7 @@ export default function SiteNav({ path }: { path: string }) {
         </span>
       )}
       <nav className="sn-links" aria-label="Main">
-        {NAV.map(([label, to]) => (
-          <Link key={to} to={to} className={path === to ? 'on' : ''} aria-current={path === to ? 'page' : undefined}>
-            {label}
-          </Link>
-        ))}
+        {NAV.map(([label, to]) => navItem(label, to, path === to ? 'on' : ''))}
       </nav>
       {/* The homepage has its own single ORIS button in the first section; other pages keep this one. */}
       {path !== '/' && <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>}
@@ -54,11 +58,7 @@ export default function SiteNav({ path }: { path: string }) {
       </button>
       {open && (
         <div className="sn-sheet">
-          {NAV.map(([label, to]) => (
-            <Link key={to} to={to} className={path === to ? 'on' : ''} onClick={() => setOpen(false)}>
-              {label}
-            </Link>
-          ))}
+          {NAV.map(([label, to]) => navItem(label, to, path === to ? 'on' : '', () => setOpen(false)))}
           {path !== '/' && <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>}
           <a className="sn-join" href={JOIN_HREF}>
             Join Our Team <Arrow />
