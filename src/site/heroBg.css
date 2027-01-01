@@ -80,15 +80,13 @@
 .hxb-pill:hover .hxb-arrow { transform: translate(2px, -2px); }
 
 /* Handshake: centre, behind the cards, moves slightly with the mouse */
-.hxb-stage { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); z-index: 1; width: min(60vw, 880px); pointer-events: none; }
+.hxb-stage { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 1; width: 100vw; pointer-events: none; }
 .hxb-handshake {
   display: block; width: 100%; height: auto;
   transform: translate3d(calc(var(--hxb-px, 0) * -12px), calc(var(--hxb-py, 0) * -8px), 0);
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   filter: drop-shadow(0 30px 60px rgba(255, 106, 31, 0.25));
   /* Fade the artwork's left and right edges so the arms don't stop at a hard line */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 
 /* Five module cards along the bottom edge */
@@ -147,6 +145,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hxb-handshake { transform: none; transition: none; }
+}
+
+/* Wordmark above the badge: live text in chrome style, not the official logo. */
+.hxb-wordmark {
+  margin: 0 0 6px; font-family: 'Michroma', 'Inter', sans-serif; font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 60px); letter-spacing: 0.06em; line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #c9cdd3 45%, #7d828a 60%, #e8eaee 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
 }
 
 /* Planet horizon artwork (supplied). Dim and blended so the handshake stays the focus. */

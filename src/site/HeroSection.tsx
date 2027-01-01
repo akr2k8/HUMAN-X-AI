@@ -74,6 +74,7 @@ export default function HeroSection({ onAsk }: { onAsk: () => void }) {
 
       <div className="hxb-top">
         <p className="hxb-tagline">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
+        <p className="hxb-wordmark" aria-hidden="true">AKR GENESIS</p>
         {/* Placeholder until the premium metallic HUMAN X AI badge is supplied. */}
         <div className="hxb-hud" aria-hidden="true">
           <span className="hxb-w">HUMAN</span>
