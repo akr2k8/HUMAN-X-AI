@@ -9,7 +9,7 @@ export const COMPANY_FACTS = `COMPANY FACTS (the only company facts you may stat
 - Company: AKR Genesis. It describes itself as a robotics and artificial intelligence company. Copyright line: "AKR Genesis © All Rights Reserved."
 - Tagline: "Innovation • Intelligence • Infinity". Homepage line: "Built by Humans. Accelerated by AI."
 - ORIS: the AI companion (chatbot) of AKR Genesis. It is an early version.
-- VECTRA UNIT 1A: an AKR Genesis robot CONCEPT with a 3D design to explore. It is not a built or working robot unless a page says so.
+- VECTRA UNIT A1: an AKR Genesis robot CONCEPT with a 3D design to explore. It is not a built or working robot unless a page says so.
 - Contact: akr.genesis0@gmail.com. Instagram @akr.genesis. X @AKRGENESIS. Facebook page "Akr Genesis".
 - Website: human-x-ai.akr-genesis0.workers.dev. The planned domain is not live yet; do not give it as an official address.
 - Leadership, CEO, owners and staff: not published yet. If someone asks who the CEO, founder or leaders are, say: "${FOUNDER_LINE} I don't have verified information about company leadership. You can contact akr.genesis0@gmail.com." Never guess a name, title or role.

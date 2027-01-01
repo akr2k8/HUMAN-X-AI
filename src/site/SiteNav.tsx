@@ -13,7 +13,7 @@ export const NAV: [string, string][] = [
   ['Home', '/'],
   ['About', '/about'],
   ['Guides', '/guides'],
-  ['Research', '/research'],
+  ['Research & Labs', '/research'],
   ['ORIS', '/oris'],
   ['Contact', '/contact'],
 ];
@@ -29,7 +29,7 @@ export default function SiteNav({ path }: { path: string }) {
   return (
     <header className="sn" data-glint>
       <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
-        <img src="/site/akr-coin-sm.webp" alt="AKR Genesis" width="192" height="192" decoding="async" />
+        <img src="/site/akr-genesis-logo.webp" alt="AKR Genesis" width="512" height="512" decoding="async" />
       </Link>
       {path === '/' && (
         <span className="sn-wordmark" aria-hidden="true">

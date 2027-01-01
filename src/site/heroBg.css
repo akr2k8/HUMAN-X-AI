@@ -1,0 +1,158 @@
+/* Homepage hero: orange glow, central handshake, five approved module cards. */
+
+.hxb {
+  --hxb-accent: #ff6a1f;
+  --hxb-accent-hi: #ff9a4d;
+  --hxb-hair: rgba(255, 255, 255, 0.12);
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050507;
+  color: #f4f5f7;
+  font-family: Inter, system-ui, sans-serif;
+}
+.hxb *, .hxb *::before, .hxb *::after { box-sizing: border-box; }
+:where(.hxb) a { color: inherit; text-decoration: none; }
+.hxb h1, .hxb h2, .hxb p { margin: 0; }
+
+/* Orange light behind the handshake, fading into black at the edges */
+.hxb-glow {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 42% at 50% 62%, rgba(255, 106, 31, 0.5) 0%, rgba(255, 106, 31, 0.16) 45%, rgba(5, 5, 7, 0) 72%),
+    linear-gradient(180deg, #050507 0%, #0b0706 40%, #1a0c06 70%, #050507 100%);
+}
+
+/* Left vertical dock */
+.hxb-rail {
+  position: absolute; left: 22px; top: 50%; transform: translateY(-50%); z-index: 4;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 12px 8px; border-radius: 999px;
+  background: rgba(20, 20, 26, 0.62); border: 1px solid var(--hxb-hair);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.hxb-rail-item {
+  position: relative; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  color: rgba(255, 255, 255, 0.72); transition: background 0.35s, color 0.35s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hxb-rail-item:hover { color: #fff; transform: scale(1.06); }
+.hxb-rail-item:first-child { background: var(--hxb-accent); color: #fff; box-shadow: 0 8px 24px rgba(255, 106, 31, 0.4); }
+.hxb-rail-dot { display: none; }
+.hxb-rail-item:focus-visible, .hxb-pill:focus-visible, .hxb-card:focus-visible { outline: 2px solid var(--hxb-accent-hi); outline-offset: 3px; }
+
+/* Top block: tagline, badge, copy, buttons */
+.hxb-top {
+  position: absolute; left: 50%; top: clamp(28px, 4vh, 48px); transform: translateX(-50%); z-index: 3;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: min(92vw, 820px);
+}
+.hxb-tagline { font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.3em; color: rgba(255, 255, 255, 0.82); }
+.hxb-tagline b { color: var(--hxb-accent); font-weight: 500; margin: 0 8px; }
+
+/* Placeholder badge: replaced when the metallic HUMAN X AI badge is supplied */
+.hxb-hud {
+  display: inline-flex; align-items: center; gap: 0.22em; margin-top: 14px;
+  padding: 0.22em 0.5em; border-radius: 14px;
+  background: linear-gradient(180deg, #23252e, #0a0b0f);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font: 800 clamp(30px, 5vw, 64px)/1 Inter, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.hxb-w { color: #fff; }
+.hxb-x { color: #e5202e; font-weight: 900; transform: skewX(-8deg); }
+.hxb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hxb-lead { margin-top: 14px; max-width: 54ch; font-size: clamp(14.5px, 1.3vw, 17px); line-height: 1.6; color: rgba(255, 255, 255, 0.86); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); }
+.hxb-support { margin-top: 6px; font: 600 13px/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hxb-accent-hi); }
+.hxb-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+.hxb-pill {
+  display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(10, 11, 15, 0.5);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font: 500 14px/1 Inter, sans-serif; color: #fff; cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s;
+}
+.hxb-pill:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.5); }
+.hxb-pill-accent { background: linear-gradient(180deg, var(--hxb-accent-hi), var(--hxb-accent)); border-color: transparent; box-shadow: 0 14px 40px rgba(255, 106, 31, 0.4); }
+.hxb-arrow { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hxb-pill:hover .hxb-arrow { transform: translate(2px, -2px); }
+
+/* Handshake: centre, behind the cards, moves slightly with the mouse */
+.hxb-stage { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); z-index: 1; width: min(60vw, 880px); pointer-events: none; }
+.hxb-handshake {
+  display: block; width: 100%; height: auto;
+  transform: translate3d(calc(var(--hxb-px, 0) * -12px), calc(var(--hxb-py, 0) * -8px), 0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  filter: drop-shadow(0 30px 60px rgba(255, 106, 31, 0.25));
+  /* Fade the artwork's left and right edges so the arms don't stop at a hard line */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Five module cards along the bottom edge */
+.hxb-modules {
+  position: absolute; left: clamp(72px, 6vw, 110px); right: clamp(16px, 3vw, 48px); bottom: clamp(16px, 3vh, 32px); z-index: 3;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+}
+.hxb-card {
+  position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  min-height: 112px; padding: 16px 18px; border-radius: 18px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(12, 13, 18, 0.74));
+  border: 1px solid var(--hxb-hair);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 14px 30px -18px rgba(255, 106, 31, 0.55), 0 20px 50px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.4s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hxb-card::before {
+  content: ""; position: absolute; top: -1px; left: 18px; right: 18px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 106, 31, 0), var(--hxb-accent), rgba(255, 106, 31, 0));
+}
+.hxb-card:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateY(-3px); }
+.hxb-card h2 { font: 700 13px/1.2 Inter, sans-serif; letter-spacing: 0.04em; color: #fff; margin-bottom: 6px; }
+.hxb-card p { font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
+.hxb-go {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg, var(--hxb-accent-hi), var(--hxb-accent)); color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 106, 31, 0.35);
+}
+.hxb-go .hxb-arrow { width: 14px; height: 14px; }
+
+/* Desktop: fill the screen below the 34px utility bar and the 131px site nav */
+@media (min-width: 761px) {
+  .hxb { height: calc(100svh - 165px); }
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .hxb-modules { grid-template-columns: repeat(3, minmax(0, 1fr)); left: 20px; right: 20px; }
+  .hxb-rail { display: none; }
+}
+
+/* Phone, 375px: everything stacks, nothing clips, the handshake stays visible */
+@media (max-width: 760px) {
+  .hxb { height: auto; min-height: 100svh; display: flex; flex-direction: column; padding: 32px 16px 20px; }
+  .hxb-glow { position: absolute; }
+  .hxb-top { position: relative; left: auto; top: auto; transform: none; width: 100%; }
+  .hxb-tagline { font-size: 10px; letter-spacing: 0.18em; }
+  .hxb-tagline b { margin: 0 4px; }
+  .hxb-hud { font-size: clamp(28px, 10vw, 42px); padding: 0.2em 0.42em; }
+  .hxb-lead { font-size: 14px; }
+  .hxb-stage { position: relative; left: auto; top: auto; transform: none; width: 100%; margin: 12px 0 0; }
+  .hxb-modules { position: relative; left: auto; right: auto; bottom: auto; grid-template-columns: 1fr; margin-top: 20px; }
+  .hxb-card { min-height: 84px; }
+  .hxb-card p { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hxb-handshake { transform: none; transition: none; }
+}
+
+/* Planet horizon artwork (supplied). Dim and blended so the handshake stays the focus. */
+.hxb-planet {
+  position: absolute; left: 50%; bottom: 0; width: min(1200px, 100%); height: auto;
+  transform: translateX(-50%); z-index: -1; opacity: 0.45; mix-blend-mode: screen;
+  pointer-events: none; user-select: none;
+}
+@media (max-width: 760px) { .hxb-planet { opacity: 0.3; } }

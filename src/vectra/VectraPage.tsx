@@ -12,7 +12,7 @@ const CARDS = [
 ];
 
 const SPECS: [string, string][] = [
-  ['Product', 'VECTRA UNIT 1A'],
+  ['Product', 'VECTRA UNIT A1'],
   ['Manufacturer', 'AKR Genesis'],
   ['Classification', 'Humanoid robot concept'],
   ['Status', 'Concept stage'],
@@ -33,7 +33,7 @@ export default function VectraPage() {
   const [hint, setHint] = useState(true);
 
   useEffect(() => {
-    document.title = 'VECTRA UNIT 1A | AKR Genesis';
+    document.title = 'VECTRA UNIT A1 | AKR Genesis';
     const el = host.current; if (!el) return;
     let v: Viewer | undefined;
     try {
@@ -55,14 +55,14 @@ export default function VectraPage() {
 
   return (
     <div className="vp">
-      <section className="vp-stage" aria-label="VECTRA UNIT 1A 3D presentation">
+      <section className="vp-stage" aria-label="VECTRA UNIT A1 3D presentation">
         <div ref={host} className="vp-canvas" />
-        {!ready && !err && <div className="vp-load" role="status"><div className="vp-bar"><i style={{ width: `${Math.max(6, progress * 100)}%` }} /></div><span>Loading VECTRA UNIT 1A…</span></div>}
+        {!ready && !err && <div className="vp-load" role="status"><div className="vp-bar"><i style={{ width: `${Math.max(6, progress * 100)}%` }} /></div><span>Loading VECTRA UNIT A1…</span></div>}
         {err && <div className="vp-load" role="alert"><span>{err}</span></div>}
 
         <div className="vp-copy">
           <p className="vp-eyebrow">AKR Genesis · Robotics concept</p>
-          <h1>VECTRA<span>UNIT 1A</span></h1>
+          <h1>VECTRA<span>UNIT A1</span></h1>
           <p className="vp-lead">Our first humanoid robot concept. Turn it, zoom in and look at it from every side. This is a 3D model of a design, not a finished machine.</p>
           <div className="vp-nums">
             <div><b>01</b><span>Interactive<br />3D model</span></div>
@@ -85,7 +85,7 @@ export default function VectraPage() {
       <section className="vp-cards" aria-label="Design details">
         {CARDS.map((c) => (
           <article key={c.title} className="vp-card">
-            <img src={c.img} alt={`Render of VECTRA UNIT 1A: ${c.title.toLowerCase()}`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} />
+            <img src={c.img} alt={`Render of VECTRA UNIT A1: ${c.title.toLowerCase()}`} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} />
             <div><h3>{c.title}</h3><p>{c.text}</p></div>
           </article>
         ))}
@@ -94,7 +94,7 @@ export default function VectraPage() {
       <section className="vp-sides">
         <div className="vp-sides-text">
           <h2>Seen from every side</h2>
-          <p>VECTRA UNIT 1A is shown here as a 3D model. We separate what works today from what is still an idea, so nothing on this page is guessed.</p>
+          <p>VECTRA UNIT A1 is shown here as a 3D model. We separate what works today from what is still an idea, so nothing on this page is guessed.</p>
           <ul className="vp-status">
             <li><b className="ok">Working now</b>Rotate, zoom and view the model from any side.</li>
             <li><b className="ok">Working now</b>Text commands for camera views. A fixed list of demo commands, not an AI.</li>
@@ -104,7 +104,7 @@ export default function VectraPage() {
         </div>
         <div className="vp-views">
           {(['front', 'side', 'rear'] as const).map((n) => (
-            <figure key={n}><img src={`/vectra/${n}.webp`} alt={`Render of VECTRA UNIT 1A, ${n} view`} loading="lazy" decoding="async" /><figcaption>{n.toUpperCase()}</figcaption></figure>
+            <figure key={n}><img src={`/vectra/${n}.webp`} alt={`Render of VECTRA UNIT A1, ${n} view`} loading="lazy" decoding="async" /><figcaption>{n.toUpperCase()}</figcaption></figure>
           ))}
         </div>
         <aside className="vp-specs" aria-label="Product information">

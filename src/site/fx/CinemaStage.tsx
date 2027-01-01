@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 // top bar, progress line, slide counter). Images are ours; nothing new is claimed.
 const SLIDES = [
   { src: '/site/hero-wide.webp', alt: 'AKR Genesis humanoid robot' },
-  { src: '/vectra/face.webp', alt: 'VECTRA UNIT 1A head design' },
-  { src: '/vectra/side.webp', alt: 'VECTRA UNIT 1A side view' },
+  { src: '/vectra/face.webp', alt: 'VECTRA UNIT A1 head design' },
+  { src: '/vectra/side.webp', alt: 'VECTRA UNIT A1 side view' },
   { src: '/research/art/embodied-intelligence.jpg', alt: 'Embodied intelligence artwork' },
 ];
 const STEP_MS = 6000;

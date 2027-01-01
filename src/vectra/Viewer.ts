@@ -42,7 +42,7 @@ export class Viewer {
     this.r.toneMappingExposure = 1.05;
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.r.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;outline:none';
-    this.r.domElement.setAttribute('aria-label', '3D view of VECTRA UNIT 1A. Drag to rotate, scroll or pinch to zoom.');
+    this.r.domElement.setAttribute('aria-label', '3D view of VECTRA UNIT A1. Drag to rotate, scroll or pinch to zoom.');
     el.appendChild(this.r.domElement);
 
     this.scene.background = new THREE.Color(BG);

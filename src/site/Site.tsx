@@ -3,16 +3,18 @@ import OrisHelp from '../oris/OrisHelp';
 import SiteNav, { NAV } from './SiteNav';
 import SiteHome from './SiteHome';
 import SiteFooter from './SiteFooter';
+import SiteUtilityBar from './SiteUtilityBar';
+import DemoPage from './DemoPage';
 import SitePage from './SitePage';
 import { findArticle } from './guides/shared';
 import { useScrollFx } from './fx/useScrollFx';
 import { useGlint } from './fx/useGlint';
 import SiteBackdrop from './fx/SiteBackdrop';
-const HomeScene = lazy(() => import('./scene/HomeScene'));
 import ScrollBar from './fx/ScrollBar';
 import { usePath } from './router';
 import { lazy, Suspense } from 'react';
 import './site.css';
+import './chrome.css';
 
 const Oris = lazy(() => import('../oris/OrisApp'));
 const Vectra = lazy(() => import('../vectra/VectraPage'));
@@ -34,11 +36,12 @@ export default function Site() {
   if (guideArticle) return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><GuideArticle path={path} /></Suspense>;
   return (
     <div className="site">
-      {path === '/' ? <Suspense fallback={null}><HomeScene /></Suspense> : <SiteBackdrop />}
+      {path === '/' ? null : <SiteBackdrop />}
       <ScrollBar />
+      <SiteUtilityBar />
       <SiteNav path={path} />
       <main>
-        {path === '/' ? <SiteHome /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
+        {path === '/' ? <SiteHome /> : path === '/demo' ? <DemoPage /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
       </main>
       <SiteFooter />
     </div>

@@ -1,0 +1,108 @@
+/* Homepage only. Every rule is scoped under .hx so other pages are not touched. */
+
+.hx {
+  --hx-ink: #050507;
+  --hx-panel: #0d0e13;
+  --hx-glass: rgba(255, 255, 255, 0.045);
+  --hx-hair: rgba(255, 255, 255, 0.1);
+  --hx-text: #f4f5f7;
+  --hx-muted: #a4a9b8;
+  --hx-accent: #ff6a1f;
+  --hx-accent-hi: #ff9a4d;
+  --hx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color: var(--hx-text);
+  background: var(--hx-ink);
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.hx *, .hx *::before, .hx *::after { box-sizing: border-box; }
+:where(.hx) a { color: inherit; text-decoration: none; }
+.hx h1, .hx h2, .hx h3, .hx p { margin: 0; }
+.hx-mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; }
+.hx-wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+
+/* ---------- Marquee band ---------- */
+.hx-band { background: #0a0b0f; color: #fff; overflow: hidden; border-top: 1px solid var(--hx-hair); border-bottom: 1px solid var(--hx-hair); }
+.hx-band-track { display: flex; width: max-content; padding: 18px 0; animation: hx-marquee 38s linear infinite; }
+.hx-band-track span { font: 600 clamp(16px, 2.2vw, 24px)/1 Inter, sans-serif; letter-spacing: 0.08em; white-space: nowrap; padding-right: 0.8em; }
+.hx-band-track i { font-style: normal; color: var(--hx-accent); padding: 0 0.8em; }
+@keyframes hx-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---------- Below the fold: dark sections ---------- */
+.hx-about { padding: clamp(72px, 10vw, 128px) 0; background: var(--hx-ink); }
+.hx-section-head { max-width: 760px; margin-bottom: clamp(36px, 5vw, 56px); }
+.hx-section-head h2 { margin: 14px 0 18px; font: 700 clamp(28px, 4vw, 50px)/1.1 Inter, sans-serif; letter-spacing: -0.02em; }
+.hx-section-head p:last-child { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.7; color: var(--hx-muted); }
+.hx-kicker { color: var(--hx-accent-hi); font-size: 11px; }
+
+.hx-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--hx-hair);
+  border-radius: 20px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.4s, transform 0.5s var(--hx-ease);
+}
+.hx-card:hover { border-color: rgba(255, 255, 255, 0.22); }
+
+.hx-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "oris oris vec res" "gui gui vec res"; grid-auto-rows: minmax(200px, auto); gap: 14px; margin-bottom: 14px; }
+.hx-tile { display: flex; flex-direction: column; justify-content: space-between; padding: 26px; min-height: 200px; }
+.hx-tile-oris { grid-area: oris; }
+.hx-tile-vectra { grid-area: vec; }
+.hx-tile-research { grid-area: res; }
+.hx-tile-guides { grid-area: gui; }
+.hx-tile h3 { font: 600 clamp(18px, 2vw, 24px)/1.2 Inter, sans-serif; color: #fff; margin-bottom: 10px; }
+.hx-tile p { font-size: 15px; line-height: 1.65; color: var(--hx-muted); max-width: 42ch; }
+.hx-tag-num { color: var(--hx-accent-hi); }
+.hx-tile .hx-arrow { position: absolute; top: 24px; right: 24px; color: var(--hx-muted); }
+.hx-tile:hover .hx-arrow { color: #fff; }
+.hx-badge {
+  align-self: flex-start; margin-top: 18px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 106, 31, 0.4); color: var(--hx-accent-hi);
+  font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.hx-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.hx-pillars article { padding: 28px; }
+.hx-pillars p:not(.hx-kicker) { font-size: 15px; line-height: 1.7; color: #c7cbd6; margin-top: 12px; }
+.hx-pillars ul { margin: 12px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: #c7cbd6; }
+.hx-pillars li { margin-bottom: 6px; }
+.hx-motto { margin-top: clamp(48px, 7vw, 80px); text-align: center; font: 300 clamp(18px, 2.4vw, 28px)/1.4 Inter, sans-serif; color: #e8eaf0; }
+
+/* ---------- Process ---------- */
+.hx-process { background: var(--hx-panel); padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--hx-hair); }
+.hx-process-title { font: 700 clamp(28px, 4vw, 50px)/1.15 Inter, sans-serif; letter-spacing: -0.02em; max-width: 18em; }
+.hx-process-title b { color: var(--hx-accent); font-weight: 700; }
+.hx-steps { list-style: none; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--hx-hair); }
+.hx-step { padding: 22px 22px 0 0; position: relative; }
+.hx-step::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 2px; background: var(--hx-accent); transform-origin: left; }
+.hx-step span { display: block; color: var(--hx-accent-hi); margin-bottom: 14px; }
+.hx-step strong { font: 600 clamp(18px, 2.2vw, 26px)/1.2 Inter, sans-serif; color: #fff; }
+
+/* ---------- CTA ---------- */
+.hx-cta { padding: clamp(84px, 11vw, 140px) 0; text-align: center; background: radial-gradient(ellipse at 50% 120%, rgba(255, 106, 31, 0.3) 0%, var(--hx-ink) 65%); }
+.hx-cta-inner { display: flex; flex-direction: column; align-items: center; }
+.hx-cta h2 { margin: 16px 0 28px; font: 700 clamp(28px, 4.6vw, 58px)/1.1 Inter, sans-serif; letter-spacing: -0.02em; max-width: 16em; }
+.hx-cta .hx-kicker { color: var(--hx-accent-hi); }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 960px) {
+  .hx-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "oris oris" "vec res" "gui gui"; }
+  .hx-tile-oris, .hx-tile-guides { grid-column: span 2; }
+  .hx-pillars { grid-template-columns: 1fr; }
+  .hx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+}
+@media (max-width: 560px) {
+  .hx-bento { grid-template-columns: 1fr; grid-template-areas: none; }
+  .hx-tile-oris, .hx-tile-vectra, .hx-tile-research, .hx-tile-guides { grid-area: auto; }
+  .hx-steps { grid-template-columns: 1fr; }
+}
+
+/* ---------- Reduced motion: no marquee, no transitions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hx-band-track { animation: none; }
+  .hx *, .hx *::before, .hx *::after { transition: none !important; }
+}
