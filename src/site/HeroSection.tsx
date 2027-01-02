@@ -31,10 +31,10 @@ const RAIL: { to: string; label: string; d: string }[] = [
 ];
 
 // The five approved homepage modules, in the approved order.
-const MODULES: { to: string; title: string; text: string; external?: boolean }[] = [
+const MODULES: { to: string; title: string; text: string; art?: string; external?: boolean }[] = [
   { to: '#about', title: 'HUMAN X AI', text: 'Exploring human–AI coexistence.' },
   { to: '/oris', title: 'ORIS AI', text: 'Your intelligent AI platform.' },
-  { to: '/vectra', title: 'VECTRA UNIT A1', text: 'Exploring the future of embodied robotics.' },
+  { to: '/vectra', title: 'VECTRA UNIT A1', text: 'Exploring the future of embodied robotics.', art: '/vectra/vectra-unit-a1-official.webp' },
   { to: '/research', title: 'RESEARCH & LABS', text: 'Research, discoveries and emerging technologies.' },
   { to: '#about', title: 'AKR GENESIS', text: 'An independent technology initiative building intelligent digital experiences.' },
 ];
@@ -117,6 +117,7 @@ export default function HeroSection({ onAsk }: { onAsk: () => void }) {
                 <h2>{m.title}</h2>
                 <p>{m.text}</p>
               </div>
+              {m.art && <img className="hxb-art" src={m.art} alt="VECTRA UNIT A1 official reference" width="64" height="64" loading="lazy" decoding="async" />}
               <span className="hxb-go" aria-hidden="true"><Arrow /></span>
             </>
           );
