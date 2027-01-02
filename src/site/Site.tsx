@@ -27,7 +27,7 @@ export default function Site() {
   const path = usePath();
   useScrollFx([path]);
   useGlint();
-  const page = NAV.find(([, to]) => to === path);
+  const page = NAV.find((n) => n.to === path);
   if (path === '/oris/about') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisAbout /></Suspense>;
   if (path === '/oris/help') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisHelp /></Suspense>;
   if (path === '/oris' || path === '/login') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
@@ -42,7 +42,7 @@ export default function Site() {
       <SiteUtilityBar />
       <SiteNav path={path} />
       <main>
-        {path === '/' ? <SiteHome /> : path === '/demo' ? <DemoPage /> : path === '/solutions' ? <SolutionsPage /> : path === '/pricing' ? <PricingPage /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
+        {path === '/' ? <SiteHome /> : path === '/demo' ? <DemoPage /> : path === '/solutions' ? <SolutionsPage /> : path === '/pricing' ? <PricingPage /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page.label : 'Page not found'} />}
       </main>
       <SiteFooter />
     </div>

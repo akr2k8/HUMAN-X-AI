@@ -1,68 +1,148 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from './router';
+import { AKR_LOGO_SRC, ORIS_PLATFORM } from './brand';
 
-const JOIN_HREF =
-  'mailto:akr.genesis0@gmail.com?subject=' +
-  encodeURIComponent('Join Our Team - AKR Genesis') +
-  '&body=' +
-  encodeURIComponent(
-    'Hello AKR Genesis team,\n\nI would like to join your team.\n\nName:\nRole I am interested in:\nMy skills:\nLinks (portfolio / GitHub / LinkedIn):\nWhy I want to join:\n',
-  );
+type Child = { label: string; to?: string; href?: string };
+type Item = { label: string; to: string; children?: Child[] };
 
-// Required header items. Pages such as About, Guides and Contact stay reachable from the footer,
-// the utility bar and the homepage.
-export const NAV: [string, string][] = [
-  ['Home', '/'],
-  ['Solutions', '/solutions'],
-  ['HUMAN X AI', '/solutions#human-x-ai'],
-  ['ORIS AI', '/oris'],
-  ['VECTRA', '/vectra'],
-  ['Research & Labs', '/research'],
-  ['Pricing', '/pricing'],
+// Header items, with dropdown contents from the approved section list.
+export const NAV: Item[] = [
+  { label: 'Home', to: '/' },
+  {
+    label: 'Solutions',
+    to: '/solutions',
+    children: [
+      { label: 'Artificial Intelligence', to: '/oris' },
+      { label: 'Robotics', to: '/vectra' },
+      { label: 'Research & Innovation', to: '/research' },
+      { label: 'Intelligent Digital Experiences', to: '/about' },
+    ],
+  },
+  {
+    label: 'HUMAN X AI',
+    to: '/solutions#human-x-ai',
+    children: [
+      { label: 'Human–AI Coexistence', to: '/solutions#human-x-ai' },
+      { label: 'Our Vision', to: '/about' },
+      { label: 'Coexistence Research', to: '/research' },
+      { label: 'Future of Human–AI Collaboration', to: '/solutions#human-x-ai' },
+    ],
+  },
+  {
+    label: 'ORIS AI',
+    to: '/oris',
+    children: [
+      { label: 'About ORIS', to: '/oris' },
+      { label: 'ORIS Capabilities', to: '/oris' },
+      { label: 'Launch ORIS', href: ORIS_PLATFORM },
+      { label: 'ORIS Guides', to: '/guides' },
+    ],
+  },
+  {
+    label: 'VECTRA',
+    to: '/vectra',
+    children: [
+      { label: 'VECTRA UNIT A1', to: '/vectra' },
+      { label: 'Robotics Development', to: '/vectra' },
+      { label: 'Concept Overview', to: '/vectra' },
+      { label: 'Future Robotics Projects', to: '/vectra' },
+    ],
+  },
+  { label: 'Research & Labs', to: '/research' },
+  { label: 'Pricing', to: '/pricing' },
 ];
 
-const navItem = (label: string, to: string, className: string, onClick?: () => void) =>
-  to.includes('#')
-    ? <a key={to} href={to} className={className} onClick={onClick}>{label}</a>
-    : <Link key={to} to={to} className={className} aria-current={className === 'on' ? 'page' : undefined} onClick={onClick}>{label}</Link>;
-
-const Arrow = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14M13 6l6 6-6 6" />
+const Chev = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6 9l6 6 6-6" />
   </svg>
 );
 
+const Arrow = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 17L17 7M9 7h8v8" />
+  </svg>
+);
+
+function ChildLink({ c, onDone }: { c: Child; onDone?: () => void }) {
+  if (c.href) {
+    return <a href={c.href} target="_blank" rel="noopener noreferrer" onClick={onDone}>{c.label}</a>;
+  }
+  if (c.to!.includes('#')) {
+    return <a href={c.to} onClick={onDone}>{c.label}</a>;
+  }
+  return <Link to={c.to!} onClick={onDone}>{c.label}</Link>;
+}
+
 export default function SiteNav({ path }: { path: string }) {
-  const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [menu, setMenu] = useState<string | null>(null);
+  const wrap = useRef<HTMLElement>(null);
+
+  // Close an open dropdown on Escape or a click outside it.
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(null); };
+    const click = (e: MouseEvent) => { if (wrap.current && !wrap.current.contains(e.target as Node)) setMenu(null); };
+    document.addEventListener('keydown', key);
+    document.addEventListener('mousedown', click);
+    return () => { document.removeEventListener('keydown', key); document.removeEventListener('mousedown', click); };
+  }, []);
+
+  const isOn = (to: string) => (to.includes('#') ? false : path === to);
+
   return (
-    <header className="sn" data-glint>
-      <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setOpen(false)}>
-        <img src="/site/akr-genesis-logo.webp" alt="AKR Genesis" width="512" height="512" decoding="async" />
+    <header className="sn" ref={wrap}>
+      <Link to="/" className="sn-logo" aria-label="AKR Genesis home" onClick={() => setSheet(false)}>
+        {AKR_LOGO_SRC ? <img src={AKR_LOGO_SRC} alt="AKR Genesis" width="512" height="512" decoding="async" /> : null}
+        <span className="sn-brand">AKR GENESIS</span>
       </Link>
-      {path === '/' && (
-        <span className="sn-wordmark" aria-hidden="true">
-          <b>AKR <span>GENESIS</span></b>
-          <small>INNOVATION <i>•</i> INTELLIGENCE <i>•</i> INFINITY</small>
-        </span>
-      )}
+
       <nav className="sn-links" aria-label="Main">
-        {NAV.map(([label, to]) => navItem(label, to, path === to ? 'on' : ''))}
+        {NAV.map((item) => (
+          <div key={item.label} className={`sn-item${item.children ? ' has-menu' : ''}${menu === item.label ? ' open' : ''}`}
+            onMouseEnter={() => item.children && setMenu(item.label)}
+            onMouseLeave={() => item.children && setMenu(null)}>
+            {item.to.includes('#')
+              ? <a href={item.to} className="sn-link">{item.label}</a>
+              : <Link to={item.to} className={`sn-link${isOn(item.to) ? ' on' : ''}`} aria-current={isOn(item.to) ? 'page' : undefined}>{item.label}</Link>}
+            {item.children && (
+              <button type="button" className="sn-caret" aria-label={`${item.label} menu`} aria-haspopup="menu" aria-expanded={menu === item.label}
+                onClick={() => setMenu(menu === item.label ? null : item.label)}>
+                <Chev />
+              </button>
+            )}
+            {item.children && (
+              <div className="sn-menu" role="menu">
+                {item.children.map((c) => (
+                  <div role="none" key={c.label}><ChildLink c={c} onDone={() => setMenu(null)} /></div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
       </nav>
-      {/* The homepage has its own single ORIS button in the first section; other pages keep this one. */}
-      {path !== '/' && <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>}
-      <a className="sn-join" href={JOIN_HREF} data-glint>
-        Join Our Team <Arrow />
-      </a>
-      <button className="sn-burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+
+      <div className="sn-cta">
+        <a className="sn-red" href={ORIS_PLATFORM} target="_blank" rel="noopener noreferrer">Launch Platform <Arrow /></a>
+        <Link className="sn-outline" to="/demo">Request Demo</Link>
+      </div>
+
+      <button className="sn-burger" aria-label="Menu" aria-expanded={sheet} onClick={() => setSheet(!sheet)}>
         <span /><span /><span />
       </button>
-      {open && (
+
+      {sheet && (
         <div className="sn-sheet">
-          {NAV.map(([label, to]) => navItem(label, to, path === to ? 'on' : '', () => setOpen(false)))}
-          {path !== '/' && <Link to="/oris" className="sn-oris" onClick={() => setOpen(false)}><i aria-hidden="true" />Meet ORIS</Link>}
-          <a className="sn-join" href={JOIN_HREF}>
-            Join Our Team <Arrow />
-          </a>
+          {NAV.map((item) => (
+            <div key={item.label} className="sn-sheet-group">
+              {item.to.includes('#')
+                ? <a href={item.to} onClick={() => setSheet(false)}>{item.label}</a>
+                : <Link to={item.to} onClick={() => setSheet(false)}>{item.label}</Link>}
+              {item.children && item.children.map((c) => <div className="sn-sub" key={c.label}><ChildLink c={c} onDone={() => setSheet(false)} /></div>)}
+            </div>
+          ))}
+          <a className="sn-red" href={ORIS_PLATFORM} target="_blank" rel="noopener noreferrer">Launch Platform <Arrow /></a>
+          <Link className="sn-outline" to="/demo" onClick={() => setSheet(false)}>Request Demo</Link>
         </div>
       )}
     </header>

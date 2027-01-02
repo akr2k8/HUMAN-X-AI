@@ -31,12 +31,36 @@ const RAIL: { to: string; label: string; d: string }[] = [
 ];
 
 // The five approved homepage modules, in the approved order.
-const MODULES: { to: string; title: string; text: string; art?: string; external?: boolean }[] = [
-  { to: '#about', title: 'HUMAN X AI', text: 'Exploring human–AI coexistence.' },
-  { to: '/oris', title: 'ORIS AI', text: 'Your intelligent AI platform.' },
-  { to: '/vectra', title: 'VECTRA UNIT A1', text: 'Exploring the future of embodied robotics.', art: '/vectra/vectra-unit-a1-official.webp' },
-  { to: '/research', title: 'RESEARCH & LABS', text: 'Research, discoveries and emerging technologies.' },
-  { to: '#about', title: 'AKR GENESIS', text: 'An independent technology initiative building intelligent digital experiences.' },
+type CardAction = { label: string; to?: string; href?: string };
+type Card = { tag: string; title: string; subtitle: string; text: string; art: string; artAlt: string; actions: CardAction[] };
+
+// Five cards in the mockup's order. Labels and destinations are from the approved lists only.
+const CARDS: Card[] = [
+  {
+    tag: 'LIVE', title: 'HUMAN X AI', subtitle: 'Cognitive Coexistence',
+    text: 'Exploring human–AI coexistence.', art: '/cards/network.svg', artAlt: '',
+    actions: [{ label: 'Learn More', to: '/solutions#human-x-ai' }, { label: 'Read Guides', to: '/guides' }],
+  },
+  {
+    tag: 'ACTIVE', title: 'ORIS AI', subtitle: 'Neural Core',
+    text: 'Your intelligent AI platform.', art: '/cards/planet.svg', artAlt: '',
+    actions: [{ label: 'Explore ORIS AI', to: '/oris' }, { label: 'Launch ORIS', href: ORIS_PLATFORM }],
+  },
+  {
+    tag: 'CONCEPT', title: 'VECTRA UNIT A1', subtitle: 'Robotics Concept',
+    text: 'VECTRA UNIT A1 is a concept design, not a manufactured robot.', art: '/cards/vectra-unit-a1.webp', artAlt: 'VECTRA UNIT A1 concept robot',
+    actions: [{ label: 'Discover VECTRA', to: '/vectra' }, { label: 'Learn More', to: '/vectra' }],
+  },
+  {
+    tag: 'INITIATIVE', title: 'AKR GENESIS', subtitle: 'Independent Technology Initiative',
+    text: 'Building intelligent digital experiences.', art: '/cards/network.svg', artAlt: '',
+    actions: [{ label: 'Contact Us', to: '/contact' }, { label: 'Learn More', to: '/about' }],
+  },
+  {
+    tag: 'LABS', title: 'RESEARCH & LABS', subtitle: 'Next-Gen Research',
+    text: 'Research, discoveries and emerging technologies.', art: '/cards/atom.svg', artAlt: '',
+    actions: [{ label: 'Explore Research', to: '/research' }, { label: 'Learn More', to: '/research' }],
+  },
 ];
 
 export default function HeroSection({ onAsk }: { onAsk: () => void }) {
@@ -110,21 +134,31 @@ export default function HeroSection({ onAsk }: { onAsk: () => void }) {
       </div>
 
       <div className="hxb-modules">
-        {MODULES.map((m) => {
-          const inner = (
-            <>
+        {CARDS.map((c) => (
+          <article key={c.title} className="hxb-card" data-tilt>
+            <div className="hxb-card-top">
+              <span className="hxb-dot" aria-hidden="true" />
+              <b>{c.title}</b>
+              <em>[{c.tag}]</em>
+            </div>
+            <div className="hxb-card-body">
               <div>
-                <h2>{m.title}</h2>
-                <p>{m.text}</p>
+                <h2>{c.subtitle}</h2>
+                <p>{c.text}</p>
+                <div className="hxb-card-actions">
+                  {c.actions.map((a) =>
+                    a.href
+                      ? <a key={a.label} className="hxb-btn" href={a.href} target="_blank" rel="noopener noreferrer">{a.label}</a>
+                      : a.to!.includes('#')
+                        ? <a key={a.label} className="hxb-btn" href={a.to}>{a.label}</a>
+                        : <Link key={a.label} className="hxb-btn" to={a.to!}>{a.label}</Link>,
+                  )}
+                </div>
               </div>
-              {m.art && <img className="hxb-art" src={m.art} alt="VECTRA UNIT A1 official reference" width="64" height="64" loading="lazy" decoding="async" />}
-              <span className="hxb-go" aria-hidden="true"><Arrow /></span>
-            </>
-          );
-          return m.to.startsWith('#')
-            ? <a key={m.title} href={m.to} className="hxb-card">{inner}</a>
-            : <Link key={m.title} to={m.to} className="hxb-card">{inner}</Link>;
-        })}
+              <img className="hxb-card-art" src={c.art} alt={c.artAlt} width="160" height="120" loading="lazy" decoding="async" />
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -80,7 +80,7 @@
 .hxb-pill:hover .hxb-arrow { transform: translate(2px, -2px); }
 
 /* Handshake: centre, behind the cards, moves slightly with the mouse */
-.hxb-stage { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 1; width: 100vw; pointer-events: none; }
+.hxb-stage { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); z-index: 1; width: 100vw; pointer-events: none; }
 .hxb-handshake {
   display: block; width: 100%; height: auto;
   transform: translate3d(calc(var(--hxb-px, 0) * -12px), calc(var(--hxb-py, 0) * -8px), 0);
@@ -174,3 +174,6 @@
 /* Optional artwork thumbnail in a module card (VECTRA UNIT A1 official reference). */
 .hxb-art { position: absolute; top: 12px; right: 12px; width: 52px; height: 52px; object-fit: cover; object-position: 50% 30%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); }
 @media (max-width: 760px) { .hxb-art { width: 44px; height: 44px; top: 10px; right: 10px; } }
+
+/* Card height: keep the handshake fingers clear of the cards */
+@media (min-width: 761px) { .hxb-card { min-height: 170px; } .hxb-card h2 { font-size: 15.5px; } }
