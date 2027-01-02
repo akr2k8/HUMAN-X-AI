@@ -177,3 +177,15 @@
 
 /* Card height: keep the handshake fingers clear of the cards */
 @media (min-width: 761px) { .hxb-card { min-height: 170px; } .hxb-card h2 { font-size: 15.5px; } }
+
+/* Shorter cards so the handshake clasp stays visible (desktop). */
+@media (min-width: 761px) {
+  .hxb-card { min-height: 0; padding: 12px 14px 12px; }
+  .hxb-card-top { font-size: 11px; }
+  .hxb-card-body { margin-top: 6px; }
+  .hxb-card h2 { font-size: 14.5px; line-height: 1.25; margin: 0 0 3px; }
+  .hxb-card p { font-size: 11.5px; line-height: 1.35; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hxb-card-actions { gap: 5px; }
+  .hxb-btn { padding: 4px 10px; font-size: 11px; }
+  .hxb-card-art { width: 64px; height: 50px; }
+}

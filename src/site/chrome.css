@@ -138,3 +138,11 @@
 .sn-link::after, .sn-links a.on::after, .sn-links a::after { content: none !important; display: none !important; }
 @media (max-width: 1180px) { .sn-cta { display: none; } }
 @media (max-width: 1180px) { .sn-links { display: none; } }
+
+/* Tighter header, no gap under the top bar, and clear nav pills */
+.sub + .sn { top: 34px; padding-top: 12px !important; padding-bottom: 12px !important; }
+.sn-links .sn-link { padding: 7px 12px; font-size: 14px; }
+.sn-links .sn-link.on { color: #ff3933; }
+/* Left rail: black with red active item (mockup) */
+.hxb-rail { background: rgba(8, 8, 8, 0.86) !important; border: 1px solid rgba(225, 6, 0, 0.45) !important; }
+.hxb-rail-item:first-child { background: #E10600 !important; box-shadow: none !important; }
