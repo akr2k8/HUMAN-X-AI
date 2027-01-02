@@ -1,12 +1,19 @@
-import LogoScene from './fx/LogoScene';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import OrisDrawer from './OrisDrawer';
 import { Link } from './router';
 import { useTilt } from './fx/useTilt';
-import { useHeroParallax } from './fx/useHeroParallax';
+import HeroSection from './HeroSection';
+import './heroBg.css';
+import './home.css';
 
-// Homepage: 1) identity, 2) who we are, 3) closing line (the footer follows).
-// Every company statement below is the founder's own About text. Do not add claims here.
+gsap.registerPlugin(ScrollTrigger);
+
+// Homepage. Every company statement is the founder's own text, copied unchanged.
+// Routes used: /, /oris, /oris/about, /vectra, /research, /guides, /contact, and #about.
+// The ORIS button opens the existing ORIS drawer. No statistics are shown: none are verified yet.
+
 const MISSION = [
   'Develop innovative artificial intelligence technologies.',
   'Build intelligent products that solve real-world problems.',
@@ -16,160 +23,147 @@ const MISSION = [
   'Continuously learn, experiment, research and innovate.',
 ];
 
-const Arr = () => (
-  <svg className="hm-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const PROCESS = ['Explore', 'Build', 'Validate', 'Scale'];
+
+const Arrow = () => (
+  <svg className="hx-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
 
-const Ic = ({ d }: { d: string }) => (
-  <svg className="hm-ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={d} />
-  </svg>
-);
-
 export default function SiteHome() {
-  const about = useRef<HTMLElement>(null);
-  const hero = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const [askOpen, setAskOpen] = useState(false);
   const closeAsk = useCallback(() => setAskOpen(false), []);
   useTilt([]);
-  useHeroParallax(hero);
 
-  // Cards rise gently when they come into view.
-  useEffect(() => {
-    const items = about.current?.querySelectorAll('.rv') ?? [];
-    if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('in')); return; }
-    const io = new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    items.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+  // Entrance and scroll motion. GSAP animates only transform and opacity.
+  // Reduced motion: everything is shown at once with no animation.
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = gsap.context(() => {
+      if (reduce) return;
+      gsap.utils.toArray<HTMLElement>('.hx-card').forEach((card, i) => {
+        gsap.from(card, {
+          y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', delay: (i % 3) * 0.08,
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true },
+        });
+      });
+      gsap.utils.toArray<HTMLElement>('.hx-step').forEach((step, i) => {
+        gsap.from(step, {
+          x: -18, opacity: 0, duration: 0.7, ease: 'power2.out', delay: i * 0.08,
+          scrollTrigger: { trigger: step, start: 'top 90%', once: true },
+        });
+      });
+    }, el);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <>
-    <>
-      <section className="hm hm-bg" id="top" ref={hero} aria-label="AKR Genesis">
-        <svg className="hm-ribbons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="hm-rib" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#FF6B00" stopOpacity="0" />
-              <stop offset=".5" stopColor="#FF8C24" stopOpacity=".95" />
-              <stop offset="1" stopColor="#FFB36B" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M-100 700 C 300 380, 700 820, 1000 420 S 1500 120, 1700 260" fill="none" stroke="url(#hm-rib)" strokeWidth="58" opacity=".5" />
-          <path d="M-100 830 C 400 520, 800 900, 1100 540 S 1550 260, 1750 420" fill="none" stroke="url(#hm-rib)" strokeWidth="16" opacity=".75" />
-          <path d="M980 -40 C 1150 180, 1400 90, 1720 -20" fill="none" stroke="url(#hm-rib)" strokeWidth="9" opacity=".45" />
-        </svg>
+    <div className="hx" ref={root}>
+      <HeroSection onAsk={() => setAskOpen(true)} />
 
-        <div className="hm-copy">
-          <p className="hm-kicker">Built by Humans. Accelerated by AI.</p>
-          <h1 className="hm-title"><span>AKR </span><span className="hm-o">GENESIS</span></h1>
-          <p className="hm-tag">INNOVATION <b>•</b> INTELLIGENCE <b>•</b> INFINITY</p>
-          <p className="hm-lead"><strong>Building Tomorrow, Starting Today.</strong> An independent technology initiative exploring artificial intelligence, robotics, research and intelligent digital experiences.</p>
-          <div className="hm-btns">
-            <button type="button" className="hm-pill" onClick={() => setAskOpen(true)} aria-haspopup="dialog" data-glint>
-              <span className="hm-pill-ico" aria-hidden="true"><img src="/site/oris-mark.webp" alt="" width="640" height="640" /></span>
-              <span className="hm-pill-txt">ORIS AI</span>
-              <Arr />
-            </button>
-            <Link to="/guides" className="hm-pill hm-guides" data-glint>
-              <span className="hm-pill-txt">Guides</span>
-              <Arr />
-            </Link>
-          </div>
-        </div>
-
-        <div className="hm-visual">
-          <Link to="/vectra" className="hm-vectra">VECTRA<small>UNIT A1</small></Link>
-        </div>
-
-        <div className="hm-strip">
-          <Link to="/oris" className="hm-card" data-glint>
-            <Ic d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M7 7h10v10H7z" />
-            <span><h3>ORIS AI</h3><p>Your Intelligent Companion</p></span>
-            <Arr />
-          </Link>
-          <div className="hm-card">
-            <Ic d="M4 20h4l2-8 4-3 3 2M14 6l3-3 3 3-3 3M9 12l-3-4" />
-            <span><h3>Robotics Development</h3><p>Building the Next Era</p></span>
-          </div>
-          <Link to="/research" className="hm-card" data-glint>
-            <Ic d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9" />
-            <span><h3>Research &amp; Innovation</h3><p>Exploring the Unknown</p></span>
-            <Arr />
-          </Link>
-        </div>
-
-        <a className="hm-scroll" href="#about">Scroll to Explore</a>
-      </section>
-
-      <div className="kw" aria-hidden="true">
-        <div className="kw-track">
+      <section className="hx-band" aria-label="Topics">
+        <div className="hx-band-track">
           {[0, 1].map((k) => (
-            <span key={k}>INNOVATION<span>INTELLIGENCE</span>INFINITY<span>ROBOTICS</span>ARTIFICIAL INTELLIGENCE<span>HUMAN × AI</span></span>
+            <span key={k}>INNOVATION<i>INTELLIGENCE</i>INFINITY<i>ROBOTICS</i>ARTIFICIAL INTELLIGENCE<i>HUMAN × AI</i></span>
           ))}
         </div>
-      </div>
+      </section>
 
-      <LogoScene />
-
-      <section className="ab" id="about" ref={about} aria-labelledby="ab-title">
-        <div className="ab-in">
-          <header className="ab-head rv">
-            <p className="ab-eyebrow">About AKR Genesis</p>
-            <h2 id="ab-title">Who we are</h2>
+      <section className="hx-about" id="about" aria-labelledby="hx-about-title">
+        <div className="hx-wrap">
+          <header className="hx-section-head">
+            <p className="hx-mono hx-kicker">About AKR Genesis</p>
+            <h2 id="hx-about-title">Who we are</h2>
             <p>AKR GENESIS is an independent technology initiative founded with a vision to explore, develop and build the next generation of intelligent technologies.</p>
           </header>
 
-          <div className="ab-focus">
-            <Link to="/vectra" data-tilt className="ab-field ab-link rv" aria-label="Open VECTRA UNIT 1A: 3D model and details">
-              <img src="/vectra/face.webp" alt="3D design of the VECTRA UNIT 1A robot head" width="900" height="700" loading="lazy" decoding="async" />
+          <div className="hx-bento">
+            <Link to="/oris" className="hx-card hx-tile hx-tile-oris" data-tilt data-glint>
+              <span className="hx-mono hx-tag-num">01</span>
               <div>
-                <p className="ab-eyebrow">Robotics</p>
-                <h3>VECTRA UNIT 1A</h3>
-                <p>Our humanoid robot concept. Today it is a 3D design you can explore, not a built machine.</p>
-                <span className="ab-open">Open 3D model <span aria-hidden="true">→</span></span>
+                <h3>ORIS AI</h3>
+                <p>Your Intelligent Companion. Our first AI assistant. It is an early version that we keep testing and improving.</p>
               </div>
+              <span className="hx-badge">Early version</span>
+              <Arrow />
             </Link>
-            <Link to="/oris/about" data-tilt className="ab-field ai ab-link rv" aria-label="Open the ORIS page: what it does and how to use it">
-              <div className="ab-orb"><img src="/site/oris-mark.webp" alt="ORIS logo" width="640" height="640" loading="lazy" decoding="async" /></div>
+            <Link to="/vectra" className="hx-card hx-tile hx-tile-vectra" data-tilt data-glint>
+              <span className="hx-mono hx-tag-num">02</span>
               <div>
-                <p className="ab-eyebrow">Artificial Intelligence</p>
-                <h3>ORIS</h3>
-                <p>Our first AI assistant. It is an early version that we keep testing and improving.</p>
-                <span className="ab-open">Explore ORIS <span aria-hidden="true">→</span></span>
+                <h3>VECTRA UNIT A1</h3>
+                <p>Our humanoid robot concept. Today it is a 3D design you can explore, not a built machine.</p>
               </div>
+              <span className="hx-badge">Concept stage</span>
+              <Arrow />
+            </Link>
+            <Link to="/research" className="hx-card hx-tile hx-tile-research" data-tilt data-glint>
+              <span className="hx-mono hx-tag-num">03</span>
+              <div>
+                <h3>Research &amp; Innovation</h3>
+                <p>Exploring the Unknown.</p>
+              </div>
+              <Arrow />
+            </Link>
+            <Link to="/guides" className="hx-card hx-tile hx-tile-guides" data-tilt data-glint>
+              <span className="hx-mono hx-tag-num">04</span>
+              <div>
+                <h3>Guides</h3>
+                <p>Open the guides hub.</p>
+              </div>
+              <Arrow />
             </Link>
           </div>
 
-          <div className="ab-cols">
-            <article className="rv" data-tilt>
-              <h3>Our Vision</h3>
+          <div className="hx-pillars">
+            <article className="hx-card" data-tilt>
+              <p className="hx-mono hx-kicker">Our Vision</p>
               <p>To become a global technology company that contributes to the future of intelligence, innovation and human progress.</p>
               <p>We aim to explore possibilities beyond conventional limits and transform ambitious ideas into meaningful technological developments.</p>
             </article>
-            <article className="rv" data-tilt>
-              <h3>Our Mission</h3>
+            <article className="hx-card" data-tilt>
+              <p className="hx-mono hx-kicker">Our Mission</p>
               <ul>{MISSION.map((m) => <li key={m}>{m}</li>)}</ul>
             </article>
-            <article className="rv" data-tilt>
-              <h3>Our Approach</h3>
+            <article className="hx-card" data-tilt>
+              <p className="hx-mono hx-kicker">Our Approach</p>
               <p>We believe meaningful innovation requires more than imagination. It requires research, experimentation, engineering, creativity and continuous improvement.</p>
               <p>We are committed to exploring possibilities while maintaining a focus on usefulness, responsibility and the people who interact with our technologies.</p>
             </article>
           </div>
 
-          <p className="ab-motto rv">Built on curiosity. Driven by innovation. Inspired by the future.</p>
+          <p className="hx-motto">Built on curiosity. Driven by innovation. Inspired by the future.</p>
         </div>
       </section>
 
-      <section className="cl" aria-label="Our direction">
-        <span aria-hidden="true" />
-        <h2>Building the Future with <b>Robotics &amp; AI.</b></h2>
+      <section className="hx-process" aria-labelledby="hx-process-title">
+        <div className="hx-wrap">
+          <h2 id="hx-process-title" className="hx-process-title">Building the Future with <b>Robotics &amp; AI.</b></h2>
+          <ol className="hx-steps">
+            {PROCESS.map((p, i) => (
+              <li key={p} className="hx-step">
+                <span className="hx-mono">0{i + 1}</span>
+                <strong>{p}</strong>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
-    </>
+
+      <section className="hx-cta" aria-label="Contact">
+        <div className="hx-wrap hx-cta-inner">
+          <p className="hx-mono hx-kicker">Get in touch</p>
+          <h2>Let’s build what comes next.</h2>
+          <Link to="/contact" className="hx-pill hx-pill-accent" data-glint>
+            <span>Let’s Talk</span><Arrow />
+          </Link>
+        </div>
+      </section>
+
       <OrisDrawer open={askOpen} onClose={closeAsk} />
-    </>
+    </div>
   );
 }

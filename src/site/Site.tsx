@@ -3,16 +3,20 @@ import OrisHelp from '../oris/OrisHelp';
 import SiteNav, { NAV } from './SiteNav';
 import SiteHome from './SiteHome';
 import SiteFooter from './SiteFooter';
+import SiteUtilityBar from './SiteUtilityBar';
+import DemoPage from './DemoPage';
+import { SolutionsPage, PricingPage } from './SolutionsPage';
+import HomeArtboard from './home3/HomeArtboard';
 import SitePage from './SitePage';
 import { findArticle } from './guides/shared';
 import { useScrollFx } from './fx/useScrollFx';
 import { useGlint } from './fx/useGlint';
 import SiteBackdrop from './fx/SiteBackdrop';
-const HomeScene = lazy(() => import('./scene/HomeScene'));
 import ScrollBar from './fx/ScrollBar';
 import { usePath } from './router';
 import { lazy, Suspense } from 'react';
 import './site.css';
+import './chrome.css';
 
 const Oris = lazy(() => import('../oris/OrisApp'));
 const Vectra = lazy(() => import('../vectra/VectraPage'));
@@ -24,7 +28,9 @@ export default function Site() {
   const path = usePath();
   useScrollFx([path]);
   useGlint();
-  const page = NAV.find(([, to]) => to === path);
+  const page = NAV.find((n) => n.to === path);
+  // Homepage: the supplied artboard includes its own header and footer, so the site chrome is not shown here.
+  if (path === '/') return <HomeArtboard />;
   if (path === '/oris/about') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisAbout /></Suspense>;
   if (path === '/oris/help') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisHelp /></Suspense>;
   if (path === '/oris' || path === '/login') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
@@ -34,11 +40,12 @@ export default function Site() {
   if (guideArticle) return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><GuideArticle path={path} /></Suspense>;
   return (
     <div className="site">
-      {path === '/' ? <Suspense fallback={null}><HomeScene /></Suspense> : <SiteBackdrop />}
+      {path === '/' ? null : <SiteBackdrop />}
       <ScrollBar />
+      <SiteUtilityBar />
       <SiteNav path={path} />
       <main>
-        {path === '/' ? <SiteHome /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page[0] : 'Page not found'} />}
+        {path === '/' ? <SiteHome /> : path === '/demo' ? <DemoPage /> : path === '/solutions' ? <SolutionsPage /> : path === '/pricing' ? <PricingPage /> : path === '/research' || path.startsWith('/research/') ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Research path={path} /></Suspense> : vectra ? <Suspense fallback={<div style={{ minHeight: '100svh' }} />}><Vectra /></Suspense> : <SitePage path={path} title={page ? page.label : 'Page not found'} />}
       </main>
       <SiteFooter />
     </div>

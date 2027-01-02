@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Network nodes">
+  <defs>
+    <linearGradient id="nm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7a7f88"/></linearGradient>
+  </defs>
+  <g stroke="#5b5f66" stroke-width="1.4" fill="none" opacity=".9">
+    <path d="M210 160 L96 92 M210 160 L330 92 M210 160 L96 228 M210 160 L330 228 M210 160 L210 50 M210 160 L210 270 M96 92 L210 50 M330 92 L210 50 M96 228 L210 270 M330 228 L210 270 M96 92 L96 228 M330 92 L330 228"/>
+  </g>
+  <g stroke="#E10600" stroke-width="1.6" fill="none" opacity=".9">
+    <path d="M210 160 L330 92 M210 160 L96 228"/>
+  </g>
+  <circle cx="210" cy="160" r="22" fill="#080808" stroke="#E10600" stroke-width="2.5"/>
+  <circle cx="210" cy="160" r="7" fill="#E10600"/>
+  <g fill="url(#nm)" stroke="#2a2d33" stroke-width="1.2">
+    <circle cx="96" cy="92" r="10"/><circle cx="330" cy="92" r="10"/><circle cx="96" cy="228" r="10"/><circle cx="330" cy="228" r="10"/>
+    <circle cx="210" cy="50" r="8"/><circle cx="210" cy="270" r="8"/>
+  </g>
+  <g fill="#E10600"><circle cx="330" cy="92" r="3.2"/><circle cx="96" cy="228" r="3.2"/></g>
+</svg>

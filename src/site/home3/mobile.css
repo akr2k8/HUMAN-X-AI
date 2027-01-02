@@ -1,0 +1,35 @@
+/* Phone layout for the homepage (used only at widths up to 760px). */
+.mh { width: 100%; max-width: 100%; overflow-x: hidden; min-height: 100svh; background: #0b0808; color: #fff; font-family: Inter, system-ui, sans-serif; padding-bottom: 24px; box-sizing: border-box; }
+.mh-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #080808; border-bottom: 1px solid rgba(225,6,0,.5); position: sticky; top: 0; z-index: 5; }
+.mh-brand { font-family: Michroma, sans-serif; letter-spacing: .08em; font-size: 15px; }
+.mh-burger { background: none; border: 0; width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 0 10px; cursor: pointer; }
+.mh-burger span { display: block; height: 2px; background: #fff; border-radius: 2px; }
+.mh-menu { display: grid; gap: 4px; padding: 12px 16px; background: #0d0d0d; border-bottom: 1px solid rgba(225,6,0,.4); }
+.mh-menu a { color: #f4f4f4; text-decoration: none; padding: 10px 4px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.mh-hero { position: relative; padding: 32px 16px 28px; background-size: cover; background-position: 50% 60%; text-align: center; min-height: 520px; box-sizing: border-box; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mh-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,8,.25), rgba(8,8,8,.75) 70%, #0b0808); }
+.mh-hero > * { position: relative; }
+.mh-tag { margin: 0; font-size: 10px; letter-spacing: .14em; max-width: 100%; color: #ffb27a; }
+.mh-wordmark { margin: 8px 0 0; font-family: Michroma, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .04em; color: #e8eaee; max-width: 100%; }
+.mh-badge { margin: 6px 0 0; display: inline-block; padding: 10px 14px; border-radius: 10px; background: #101010; border: 1px solid #8a8a8a; font-size: 20px; max-width: 100%; box-sizing: border-box; font-weight: 700; letter-spacing: .06em; }
+.mh-badge b { color: #ff3b1f; }
+.mh-lead { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #f1e7df; max-width: 100%; }
+.mh-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 100%; }
+.mh-btn { max-width: 100%; white-space: normal; text-align: center; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: #171717; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+.mh-btn--red { background: #E10600; border-color: #E10600; }
+.mh-btn:active { transform: scale(.97); }
+.mh-btn[aria-disabled="true"] { opacity: .6; }
+.mh-btn:focus-visible, .mh-menu a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.mh-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; max-width: 100%; }
+.mh-pill { max-width: 100%; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,154,92,.45); background: rgba(194,74,18,.55); font-size: 12px; color: #fff; }
+.mh-cards { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; padding: 16px; box-sizing: border-box; max-width: 100%; }
+.mh-card { min-width: 0; max-width: 100%; box-sizing: border-box; padding: 16px; border-radius: 14px; background: linear-gradient(145deg,#171717,#080808); border: 1px solid rgba(225,6,0,.48); }
+.mh-card-top { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.mh-card-top i { width: 8px; height: 8px; background: #E10600; border-radius: 2px; display: inline-block; }
+.mh-card-top em { color: #ff3933; font-style: normal; }
+.mh-card h2 { margin: 10px 0 4px; font-size: 18px; font-weight: 600; }
+.mh-card p { margin: 0 0 12px; font-size: 13px; color: #b8b8b8; line-height: 1.45; }
+.mh-foot { padding: 20px 16px; border-top: 1px solid rgba(225,6,0,.45); font-size: 13px; color: #b8b8b8; }
+.mh-foot nav { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0; }
+.mh-foot nav a { color: #d8d8d8; text-decoration: none; }
+.mh-ticker { font-size: 11px; color: #8a8a8a; }

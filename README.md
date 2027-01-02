@@ -16,7 +16,7 @@ npm test          # security + ORIS prompt tests
 ## Pages
 - Intro film (`src/pages/Intro.tsx`, do not change)
 - `/` homepage, plus About, Services, Privacy, Terms, Contact (placeholders until written)
-- `/vectra` VECTRA UNIT 1A 3D viewer (in progress)
+- `/vectra` VECTRA UNIT A1 3D viewer (in progress)
 - `/oris` ORIS AI chat (in progress)
 
 The old HUMAN X AI / ALLY website is kept in Git history (branch `archive-human-x-ai`).
