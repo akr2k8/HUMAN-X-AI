@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { go } from '../router';
 import { destFor } from './links';
+import { ARTBOARD_SCRIPTS } from './artboard';
 
 // Mobile layout (phone widths only). Same text and links as the desktop artboard, stacked for a small screen.
 // The desktop artboard is not changed.
@@ -28,6 +29,29 @@ function Btn({ label, href, primary }: { label: string; href: string; primary?: 
 }
 
 export default function HomeMobile() {
+  const heroRef = useRef<HTMLElement>(null);
+  const glRef = useRef<HTMLCanvasElement>(null);
+
+  // Same WebGL wind-sway and sleeve ripple as the desktop artboard (shared script).
+  // It stays off when the visitor has reduce-motion on, and the still photo shows instead.
+  useEffect(() => {
+    try { new Function(ARTBOARD_SCRIPTS[1])(); } catch (err) { console.error('homepage motion', err); }
+    const hero = heroRef.current;
+    const gl = glRef.current;
+    if (!hero || !gl) return;
+    // Cover-fit the 2400x1130 artwork to the hero, like background-size: cover.
+    const fit = () => {
+      const w = hero.clientWidth, h = hero.clientHeight;
+      const k = Math.max(w / 2400, h / 1130);
+      gl.style.width = 2400 * k + 'px';
+      gl.style.height = 1130 * k + 'px';
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(hero);
+    return () => ro.disconnect();
+  }, []);
+
   const [open, setOpen] = useState(false);
   return (
     <div className="mh">
@@ -41,7 +65,8 @@ export default function HomeMobile() {
         </nav>
       )}
 
-      <section className="mh-hero" style={{ backgroundImage: `url(${BG})` }}>
+      <section className="mh-hero" ref={heroRef} style={{ backgroundImage: `url(${BG})` }}>
+        <canvas id="gl" ref={glRef} className="mh-gl" width={2400} height={1130} aria-hidden="true" />
         <p className="mh-tag">INNOVATION • INTELLIGENCE • INFINITY</p>
         <h1 className="mh-wordmark">AKR GENESIS</h1>
         <p className="mh-badge">HUMAN <b>x</b> AI</p>
