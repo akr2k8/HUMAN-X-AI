@@ -6,6 +6,7 @@ import SiteFooter from './SiteFooter';
 import SiteUtilityBar from './SiteUtilityBar';
 import DemoPage from './DemoPage';
 import { SolutionsPage, PricingPage } from './SolutionsPage';
+import HomeArtboard from './home3/HomeArtboard';
 import SitePage from './SitePage';
 import { findArticle } from './guides/shared';
 import { useScrollFx } from './fx/useScrollFx';
@@ -28,6 +29,8 @@ export default function Site() {
   useScrollFx([path]);
   useGlint();
   const page = NAV.find((n) => n.to === path);
+  // Homepage: the supplied artboard includes its own header and footer, so the site chrome is not shown here.
+  if (path === '/') return <HomeArtboard />;
   if (path === '/oris/about') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisAbout /></Suspense>;
   if (path === '/oris/help') return <Suspense fallback={<div style={{ minHeight: '100dvh' }} />}><OrisHelp /></Suspense>;
   if (path === '/oris' || path === '/login') return <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#07080c' }} />}><Oris /></Suspense>;
