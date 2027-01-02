@@ -4,7 +4,7 @@ import ContactScene from './fx/ContactScene';
 
 type Block = [string, string];
 const PAGES = data as unknown as Record<string, { title: string; blocks: Block[] }>;
-const KEY: Record<string, string> = { '/about': 'about', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms', '/guides': 'guides', '/guides/what-is-robotics': 'guide-what-is-robotics', '/guides/how-ai-helps-robots': 'guide-how-ai-helps-robots', '/guides/how-to-start-learning': 'guide-how-to-start-learning', '/guides/safety-and-responsibility': 'guide-safety-and-responsibility' };
+const KEY: Record<string, string> = { '/partners': 'partners', '/enterprise': 'enterprise', '/newsroom': 'newsroom', '/careers': 'careers', '/keynote': 'keynote', '/developers/sdk': 'developers-sdk', '/architecture': 'architecture', '/security': 'security', '/legal/service-level-agreement': 'sla', '/status': 'status', '/about': 'about', '/contact': 'contact', '/privacy': 'privacy', '/terms': 'terms', '/guides': 'guides', '/guides/what-is-robotics': 'guide-what-is-robotics', '/guides/how-ai-helps-robots': 'guide-how-ai-helps-robots', '/guides/how-to-start-learning': 'guide-how-to-start-learning', '/guides/safety-and-responsibility': 'guide-safety-and-responsibility' };
 
 const ABOUT_ICONS: Record<string, string> = { 'Our Vision': '/site/about/icon-vision.png', 'Our Mission': '/site/about/icon-mission.png' };
 
@@ -33,6 +33,9 @@ function GuideBack() {
   );
 }
 
+// Section headings get an id so links like /security#compliance can jump to them.
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
 export default function SitePage({ path, title }: { path: string; title: string }) {
   // Guides are found by their address: /guides/<name> reads the page 'guide-<name>' in pages.json.
   const key = KEY[path] ?? (path.startsWith('/guides/') ? 'guide-' + path.slice('/guides/'.length) : '');
@@ -53,7 +56,7 @@ export default function SitePage({ path, title }: { path: string; title: string 
     flush(i);
     if (t === 'h2') {
       const icon = key === 'about' ? ABOUT_ICONS[s] : undefined;
-      out.push(<h2 key={i} className={icon ? 'sp-h2-icon' : undefined}>{icon && <img src={icon} alt="" aria-hidden="true" loading="lazy" decoding="async" />}{s}</h2>);
+      out.push(<h2 key={i} id={slug(s)} className={icon ? 'sp-h2-icon' : undefined}>{icon && <img src={icon} alt="" aria-hidden="true" loading="lazy" decoding="async" />}{s}</h2>);
     }
     else if (t === 'h3') out.push(<h3 key={i}>{s}</h3>);
     else if (t === 'meta') out.push(<p key={i} className="sp-meta">{s}</p>);

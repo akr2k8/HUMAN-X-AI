@@ -11,7 +11,7 @@ const CARDS = [
   { tag: '[ACTIVE]', title: 'ORIS AI', sub: 'Neural Core', text: 'Smarter. More Human, Deep reasoning.', a: ['Run Benchmarks', '#run-benchmarks'], b: ['Architecture', '#architecture'] },
   { tag: '[v2.4]', title: 'VECTRA', sub: 'Embodied Robotics', text: 'The future of intelligent humanoid robotics.', a: ['View Specs', '#view-specs'], b: ['Deploy Unit', '#deploy-unit'] },
   { tag: '[ENTERPRISE]', title: 'AKR GENESIS', sub: 'Global Infrastructure', text: 'Scalable enterprise foundation.', a: ['Access Cluster', '#access-cluster'], b: ['SLA Docs', '#sla-docs'] },
-  { tag: '[LABS]', title: 'QUANTUM', sub: 'Next-Gen Compute', text: 'Sub-millisecond distributed training.', a: ['View Labs', '#view-labs'], b: ['SDK', '#sdk'] },
+  { tag: '[LABS]', title: 'QUANTUM', sub: 'Next-Gen Compute', text: 'Distributed training.', a: ['View Labs', '#view-labs'], b: ['SDK', '#sdk'] },
 ] as const;
 const PILLS = ['Deploy Platform', 'Watch Keynote', 'Developer SDK', 'Compute Architecture', 'Read Whitepaper', 'Schedule Consultation'];
 const MENU: [string, string][] = [
@@ -70,14 +70,14 @@ export default function HomeMobile() {
         <p className="mh-tag">INNOVATION • INTELLIGENCE • INFINITY</p>
         <h1 className="mh-wordmark">AKR GENESIS</h1>
         <p className="mh-badge">HUMAN <b>x</b> AI</p>
-        <p className="mh-lead">The World&apos;s Most Advanced Autonomous Intelligence &amp; Embodied Robotics Ecosystem.</p>
+        <p className="mh-lead">Exploring the Next Frontier of Human–AI Innovation.</p>
         <div className="mh-row">
           <Btn label="Launch Platform" href="#launch-platform" primary />
           <Btn label="Request Demo" href="#request-demo" />
         </div>
         <div className="mh-pills">
           {PILLS.map((p) => <span key={p} className="mh-pill" aria-disabled="true" data-todo="1">{p}</span>)}
-          <span className="mh-pill" aria-disabled="true" data-todo="1">System Status: 99.50%</span>
+          <span className="mh-pill" aria-disabled="true" data-todo="1">System Status: Not yet monitored</span>
         </div>
       </section>
 
@@ -110,7 +110,7 @@ export default function HomeMobile() {
           <a href="https://x.com/AKRGENESIS" target="_blank" rel="noopener noreferrer">X</a>
           <a href="mailto:akr.genesis0@gmail.com">Email</a>
         </nav>
-        <p className="mh-ticker">NASDAQ: AKR +2.4% • TOKYO • FRANKFURT • SAN FRANCISCO • BENGALURU</p>
+        <p className="mh-ticker">BENGALURU</p>
       </footer>
     </div>
   );

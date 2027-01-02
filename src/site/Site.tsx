@@ -14,7 +14,7 @@ import { useGlint } from './fx/useGlint';
 import SiteBackdrop from './fx/SiteBackdrop';
 import ScrollBar from './fx/ScrollBar';
 import { usePath } from './router';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import './site.css';
 import './chrome.css';
 
@@ -28,6 +28,13 @@ export default function Site() {
   const path = usePath();
   useScrollFx([path]);
   useGlint();
+  // Links like /research#quantum-computing scroll to that section after the page draws.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return () => window.clearTimeout(t);
+  }, [path]);
   const page = NAV.find((n) => n.to === path);
   // Homepage: the supplied artboard includes its own header and footer, so the site chrome is not shown here.
   if (path === '/') return <HomeArtboard />;

@@ -107,11 +107,23 @@ export default function VectraPage() {
             <figure key={n}><img src={`/vectra/${n}.webp`} alt={`Render of VECTRA UNIT A1, ${n} view`} loading="lazy" decoding="async" /><figcaption>{n.toUpperCase()}</figcaption></figure>
           ))}
         </div>
-        <aside className="vp-specs" aria-label="Product information">
+        <aside className="vp-specs" id="specifications" aria-label="Product information">
           <h3>Product information</h3>
           <dl>{SPECS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           <p>We will add real specifications only when they are real.</p>
         </aside>
+      </section>
+
+      <section id="benchmarks" className="vp-note">
+        <h2>Benchmarks</h2>
+        <p>Benchmark tests for VECTRA UNIT A1 are planned. The physical robot has not been built, so no benchmarks have been run on it.</p>
+        <p>Completed, verified test results: none are published yet. We will publish results only when they are measured.</p>
+      </section>
+
+      <section id="architecture" className="vp-note">
+        <h2>Architecture</h2>
+        <p>VECTRA UNIT A1 is a concept. Its design is shown in the 3D model above. No architecture has been verified in hardware.</p>
+        <p>What exists today: the 3D model, the rotating views and the demo controls on this page.</p>
       </section>
 
       <section className="vp-end">

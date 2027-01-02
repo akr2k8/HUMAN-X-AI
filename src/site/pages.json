@@ -2643,5 +2643,283 @@
     "Back to the guides.|/guides"
    ]
   ]
+ },
+ "partners": {
+  "title": "Partners",
+  "blocks": [
+   [
+    "meta",
+    "Partnerships"
+   ],
+   [
+    "p",
+    "AKR Genesis is an independent technology initiative. We are open to conversations with organisations that share our interest in artificial intelligence, robotics and research."
+   ],
+   [
+    "p",
+    "The partnership application form is being set up. Until it opens, please write to akr.genesis0@gmail.com with your organisation, the type of partnership you have in mind, and a short message."
+   ],
+   [
+    "link",
+    "Contact us|/contact"
+   ]
+  ]
+ },
+ "enterprise": {
+  "title": "Enterprise",
+  "blocks": [
+   [
+    "meta",
+    "For organisations"
+   ],
+   [
+    "p",
+    "AKR Genesis works across artificial intelligence, robotics, research and intelligent digital experiences."
+   ],
+   [
+    "h2",
+    "What we work on"
+   ],
+   [
+    "li",
+    "ORIS AI: an AI experience designed to make advanced technology more accessible, useful and interactive."
+   ],
+   [
+    "li",
+    "VECTRA: a humanoid robotics concept (VECTRA UNIT A1). It is a concept, not a commercially deployable robot."
+   ],
+   [
+    "li",
+    "Research and labs: exploration of artificial intelligence, robotics and emerging scientific concepts."
+   ],
+   [
+    "p",
+    "We do not currently publish an enterprise plan or a service-level commitment. For enterprise enquiries, please get in touch."
+   ],
+   [
+    "link",
+    "Contact us about enterprise|/contact"
+   ]
+  ]
+ },
+ "newsroom": {
+  "title": "Newsroom",
+  "blocks": [
+   [
+    "meta",
+    "Official announcements, product updates and research news"
+   ],
+   [
+    "p",
+    "No announcements have been published yet."
+   ],
+   [
+    "p",
+    "When we publish official news, it will appear here. Until then, you can follow us on Instagram, Facebook and X."
+   ]
+  ]
+ },
+ "careers": {
+  "title": "Careers",
+  "blocks": [
+   [
+    "meta",
+    "Join our team"
+   ],
+   [
+    "p",
+    "We are not advertising any open roles at the moment. We do not list vacancies that do not exist."
+   ],
+   [
+    "p",
+    "An application form for future opportunities is being set up. Until it opens, send your introduction, your area of interest and your portfolio or resume to akr.genesis0@gmail.com."
+   ]
+  ]
+ },
+ "keynote": {
+  "title": "Keynote",
+  "blocks": [
+   [
+    "meta",
+    "Coming soon"
+   ],
+   [
+    "p",
+    "The AKR Genesis keynote has not been published yet. When the official video is available, it will appear on this page."
+   ]
+  ]
+ },
+ "developers-sdk": {
+  "title": "Developer SDK",
+  "blocks": [
+   [
+    "meta",
+    "No public API is currently available"
+   ],
+   [
+    "p",
+    "AKR Genesis does not currently provide a public API or a published SDK. No endpoints or credentials are issued."
+   ],
+   [
+    "h2",
+    "What is planned"
+   ],
+   [
+    "li",
+    "An SDK for integrating ORIS AI capabilities into applications. Plans are not final."
+   ],
+   [
+    "li",
+    "Integration documentation and getting-started guides, published once the SDK is ready."
+   ],
+   [
+    "h2",
+    "Available today"
+   ],
+   [
+    "link",
+    "Read the guides|/guides"
+   ],
+   [
+    "p",
+    "To ask about integration, write to akr.genesis0@gmail.com."
+   ]
+  ]
+ },
+ "architecture": {
+  "title": "Compute Architecture",
+  "blocks": [
+   [
+    "meta",
+    "Technology ecosystem"
+   ],
+   [
+    "p",
+    "This page describes the parts of the AKR Genesis ecosystem that exist today or are documented. It does not describe hardware or performance that has not been verified."
+   ],
+   [
+    "h2",
+    "ORIS AI"
+   ],
+   [
+    "p",
+    "ORIS AI is the AI experience in the AKR Genesis platform. Launch it from the platform link on the homepage."
+   ],
+   [
+    "h2",
+    "VECTRA"
+   ],
+   [
+    "p",
+    "VECTRA UNIT A1 is a concept for a humanoid robot. The physical robot has not been built or tested."
+   ],
+   [
+    "h2",
+    "Research"
+   ],
+   [
+    "p",
+    "Research areas include artificial intelligence, robotics, emerging scientific concepts and quantum computing. Quantum computing is a research topic, not an operational service."
+   ]
+  ]
+ },
+ "security": {
+  "title": "Security",
+  "blocks": [
+   [
+    "meta",
+    "How we protect the platform"
+   ],
+   [
+    "h2",
+    "Current practices"
+   ],
+   [
+    "li",
+    "Sign-in and accounts are handled by the platform's existing authentication."
+   ],
+   [
+    "li",
+    "Privileged keys and service credentials are kept on the server side and are never placed in the public website code."
+   ],
+   [
+    "li",
+    "Forms are validated before they are sent."
+   ],
+   [
+    "h2",
+    "Data protection"
+   ],
+   [
+    "p",
+    "Our Privacy Policy explains what personal data we collect and how it is used."
+   ],
+   [
+    "link",
+    "Privacy Policy|/privacy"
+   ],
+   [
+    "h2",
+    "Responsible disclosure"
+   ],
+   [
+    "p",
+    "If you find a security issue, please email akr.genesis0@gmail.com with the details. Please do not publish the issue before we have had a chance to respond."
+   ],
+   [
+    "h2",
+    "Compliance"
+   ],
+   [
+    "p",
+    "AKR Genesis has not obtained SOC 2 certification, MPAA certification or any other third-party security certification. We do not display certification badges. We will publish a certification here only once it is actually obtained."
+   ]
+  ]
+ },
+ "sla": {
+  "title": "Service Level Information",
+  "blocks": [
+   [
+    "meta",
+    "Service level information"
+   ],
+   [
+    "p",
+    "No formal service-level agreement (SLA) is currently in place."
+   ],
+   [
+    "p",
+    "No uptime guarantee, service credit or contractual availability commitment is offered at this time."
+   ],
+   [
+    "p",
+    "Service status will be published on the status page once monitoring is connected."
+   ],
+   [
+    "link",
+    "Status|/status"
+   ],
+   [
+    "link",
+    "Contact us about enterprise terms|/contact"
+   ]
+  ]
+ },
+ "status": {
+  "title": "System Status",
+  "blocks": [
+   [
+    "meta",
+    "Monitoring"
+   ],
+   [
+    "p",
+    "Live monitoring is not connected yet. No uptime figure is shown until it is measured."
+   ],
+   [
+    "p",
+    "This page will show the live status of the AKR Genesis website and the ORIS platform."
+   ]
+  ]
  }
 }

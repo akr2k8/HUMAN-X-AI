@@ -132,6 +132,13 @@ export function ResearchHub() {
           {list.length === 0 && <p className="rs-muted">No papers in this pillar yet.</p>}
         </div>
       </section>
+
+      <section className="rs-in rs-explore" id="quantum-computing">
+        <p className="rs-kicker">Research topic</p>
+        <h2 className="rs-h2">Quantum Computing</h2>
+        <p className="rs-muted">Quantum computing is a research area we are exploring. It is not an operational service, and AKR Genesis does not currently offer quantum computing compute.</p>
+        <p className="rs-muted">Published research papers are listed above.</p>
+      </section>
     </div>
   );
 }
